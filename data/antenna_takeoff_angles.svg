@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" width="22.22222in" height="12.5in" version="1.1" viewBox="0 0 1600 900">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0, .st1, .st2 {
+        fill: none;
+      }
+
+      .st3 {
+        font-family: ArialMT, Arial;
+      }
+
+      .st3, .st4, .st5, .st6, .st7, .st8, .st9, .st10, .st11, .st12, .st13, .st14 {
+        isolation: isolate;
+      }
+
+      .st3, .st10, .st12 {
+        font-size: 36px;
+      }
+
+      .st1 {
+        stroke: #0865e8;
+      }
+
+      .st1, .st2 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 7px;
+      }
+
+      .st4 {
+        font-size: 52px;
+      }
+
+      .st4, .st6, .st7, .st8, .st9, .st10, .st11, .st12, .st13, .st14 {
+        font-family: Arial-BoldMT, Arial;
+        font-weight: 700;
+      }
+
+      .st4, .st15, .st7 {
+        fill: #fff;
+      }
+
+      .st16 {
+        fill: #85d5f7;
+      }
+
+      .st6, .st8 {
+        font-size: 29px;
+      }
+
+      .st6, .st12, .st14 {
+        fill: #b9141d;
+      }
+
+      .st17 {
+        fill: #0865e8;
+      }
+
+      .st7 {
+        font-size: 45px;
+      }
+
+      .st8, .st9, .st10 {
+        fill: #124da5;
+      }
+
+      .st18, .st13 {
+        fill: #103e78;
+      }
+
+      .st19 {
+        fill: #e21b26;
+      }
+
+      .st2 {
+        stroke: #e21b26;
+      }
+
+      .st20 {
+        fill: #fff0f0;
+        stroke: #b9141d;
+      }
+
+      .st20, .st21, .st22 {
+        stroke-width: 3px;
+      }
+
+      .st9, .st11, .st14 {
+        font-size: 25px;
+      }
+
+      .st21 {
+        fill: #eaf4ff;
+        stroke: #124da5;
+      }
+
+      .st22 {
+        fill: #f7f8fa;
+        stroke: #8693a1;
+      }
+
+      .st13 {
+        font-size: 48px;
+      }
+
+      .st23 {
+        fill: #d7d5fa;
+      }
+    </style>
+  </defs>
+  <g>
+    <rect class="st15" width="1600" height="900"/>
+    <rect class="st18" x="90" y="12.08398" width="1420" height="78" rx="22" ry="22"/>
+    <text class="st7" transform="translate(362.16577 61.91602)"><tspan x="0" y="0">The Importance of Antenna Takeoff Angle</tspan></text>
+    <path class="st23" d="M0,405c533.33331-383.33333,1066.66663-383.33333,1600,0v75C1066.66663,96.66666,533.33331,96.66666,0,480v-75Z"/>
+    <text class="st13" transform="translate(670.64844 176)"><tspan x="0" y="0">Ionosphere</tspan></text>
+    <path id="Earth" class="st16" d="M0,690c533.33331-226.66666,1066.66663-226.66666,1600,0v45H0v-45Z"/>
+    <text id="Earth_Label" class="st4" transform="translate(734.86011 714.88216)"><tspan x="0" y="0">Earth</tspan></text>
+    <g>
+      <path class="st2" d="M150,590l65-175,35-86.60001,130,238.50003,40-161.90002,45-161.5,165,284.20001"/>
+      <path class="st1" d="M150,590l190-170.39999,190-194.40001,370,297.50002,170-119.5,180-119.70001,240,363"/>
+      <g marker-end="url(#redArrow)">
+        <path class="st0" d=""/>
+        <path class="st19" d="M187.8802,447.52107l22.60052-21.66141,3.76881,31.07726-26.36933-9.41585Z"/>
+        <path class="st19" d="M190,425"/>
+        <path class="st0" d=""/>
+        <path class="st19" d="M330.73754,446.56721l1.11732,31.28501-25.6984-17.87715,24.58108-13.40786Z"/>
+        <path class="st19" d="M325,466"/>
+        <path class="st0" d=""/>
+        <path class="st19" d="M399.75884,429.24116l20.37299-23.76849,6.791,30.55949-27.16399-6.791Z"/>
+        <path class="st19" d="M419,410"/>
+        <path class="st0" d=""/>
+        <path class="st19" d="M560.36118,379.79129l1.98648,31.24186-26.18538-17.15594,24.1989-14.08593Z"/>
+        <path class="st19" d="M560,407"/>
+      </g>
+      <g marker-end="url(#blueArrow)">
+        <path class="st0" d=""/>
+        <path class="st17" d="M268.83575,464.49327l30.17774-8.3249-11.44673,29.13713-18.73101-20.81224Z"/>
+        <path class="st17" d="M300,455"/>
+        <path class="st0" d=""/>
+        <path class="st17" d="M706.57254,349.47418l13.06613,28.44778-30.5979-6.61576,17.53177-21.83202Z"/>
+        <path class="st17" d="M716,375"/>
+        <path class="st0" d=""/>
+        <path class="st17" d="M1027.86631,416.05114l30.94296-4.74693-14.76823,27.60253-16.17473-22.85559Z"/>
+        <path class="st17" d="M1055,414"/>
+        <path class="st0" d=""/>
+        <path class="st17" d="M1383.79816,460.81544l3.77722,31.07624-27.12732-15.62397,23.3501-15.45227Z"/>
+        <path class="st17" d="M1385,488"/>
+      </g>
+    </g>
+    <g class="st5">
+      <text class="st11" transform="translate(41.2771 507)"><tspan x="0" y="0">Radio</tspan></text>
+      <text class="st11" transform="translate(35.0271 536)"><tspan x="0" y="0">station</tspan></text>
+    </g>
+    <g id="Bounce_Labels">
+      <path class="st0" d=""/>
+      <path class="st19" d="M220,370" marker-end="url(#redArrow)"/>
+      <rect id="High_takeoff_rect" class="st20" x="34.15607" y="234.24203" width="218" height="86" rx="17" ry="17"/>
+      <g id="High_takeoff" class="st5">
+        <text class="st6" transform="translate(68.24176 268.24203)"><tspan x="0" y="0">High-angle</tspan></text>
+        <text class="st6" transform="translate(95.62042 301.24203)"><tspan x="0" y="0">takeoff</tspan></text>
+      </g>
+      <path class="st0" d=""/>
+      <rect id="Low_takeoff_rect" class="st21" x="389.46027" y="118.55416" width="236" height="86" rx="17" ry="17"/>
+      <g id="Low_takeoff" class="st5">
+        <text class="st8" transform="translate(435.7674 152.55414)"><tspan x="0" y="0">Low-angle</tspan></text>
+        <text class="st8" transform="translate(459.92463 185.55414)"><tspan x="0" y="0">takeoff</tspan></text>
+      </g>
+      <path class="st0" d=""/>
+      <path class="st19" d="M628,532" marker-end="url(#redArrow)"/>
+      <rect id="Nearer_Rect" class="st20" x="261.1529" y="577.20063" width="295" height="79" rx="17" ry="17" transform="translate(-134.93513 114.87505) rotate(-13.75745)"/>
+      <g id="Nearer_Text" class="st5">
+        <text class="st6" transform="translate(307.53011 632.70806) rotate(-13.75745)"><tspan x="0" y="0">Nearer landing</tspan></text>
+        <text class="st14" transform="translate(311.20601 664.75323) rotate(-13.75745)"><tspan x="0" y="0">(shorter distance)</tspan></text>
+      </g>
+      <path id="What_is_this" class="st0" d=""/>
+      <path class="st17" d="M1488,649" marker-end="url(#blueArrow)"/>
+      <rect id="Farther_Rect" class="st21" x="781.7023" y="537.43473" width="290" height="76" rx="17" ry="17" transform="translate(46.82025 -69.32093) rotate(4.39487)"/>
+      <g id="Farther" class="st5">
+        <text class="st8" transform="translate(822.0902 559.37134) rotate(4.39487)"><tspan x="0" y="0">Farther landing</tspan></text>
+        <text class="st9" transform="translate(824.45141 591.64716) rotate(4.39487)"><tspan x="0" y="0">(longer distance)</tspan></text>
+      </g>
+    </g>
+    <rect id="Bottom_Text_Rect" class="st22" x="26" y="755" width="1548" height="116" rx="20" ry="20"/>
+    <g id="Bottom_Text">
+      <path class="st0" d=""/>
+      <path class="st19" d="M92,777l24,12-24,12v-24Z"/>
+      <path class="st19" d="M112,789" marker-end="url(#redArrow)"/>
+      <g class="st5">
+        <text class="st12" transform="translate(137 799)"><tspan x="0" y="0">High-angle takeoff:</tspan></text>
+        <text class="st3" transform="translate(474.0268 799)"><tspan x="0" y="0">Steeper launch angle, shorter-distance hops.</tspan></text>
+      </g>
+      <path class="st0" d=""/>
+      <path class="st17" d="M92,828l24,12-24,12v-24Z"/>
+      <path class="st17" d="M112,840" marker-end="url(#blueArrow)"/>
+      <g class="st5">
+        <text class="st10" transform="translate(137 850)"><tspan x="0" y="0">Low-angle takeoff:</tspan></text>
+        <text class="st3" transform="translate(475.94865 850)"><tspan x="0" y="0">Shallower launch angle, longer-distance hops.</tspan></text>
+      </g>
+    </g>
+  </g>
+  <path id="Tower" d="M147.42709,591.61453c-3.50882,0-6.30053,2.79172-6.30053,6.30053s2.79172,6.30053,6.30053,6.30053,6.30054-2.79172,6.30054-6.30053-2.79171-6.30053-6.30054-6.30053ZM141.85297,607.64854l-31.84286,103.4893,4.71239,1.44954,3.60195-11.70701,29.10264-6.71523,29.10264,6.71551,3.60195,11.70701,4.71239-1.44954-31.84286-103.48958c-1.44079.83256-3.05,1.33127-4.7091,1.45941l13.60084,44.20426-14.46586,4.82195-14.46614-4.82195,13.60112-44.20398c-1.65912-.12822-3.26834-.62703-4.7091-1.45968h0ZM131.51086,658.02513l8.1215,2.70763-9.97808,3.32612,1.85658-6.03375h0ZM163.34331,658.02513l1.85658,6.03375-9.97808-3.32612,8.1215-2.70763ZM147.42709,663.33082l14.42204,4.80716-14.42204,5.24433-14.42149-5.2446,14.42149-4.80688ZM127.41121,671.3496l12.80267,4.65596-16.02881,5.82886,3.22614-10.48482h0ZM167.44295,671.3496l3.22614,10.48455-16.02935-5.82886,12.80321-4.65569h0ZM147.42709,678.62772l17.62736,6.4101-17.62736,4.06815-17.62763-4.06814,17.62763-6.41011ZM122.18332,688.33928l14.28289,3.29598-16.46624,3.79998,2.18308-7.09598h.00028ZM172.6703,688.33928l2.1839,7.09542-16.4657-3.79916,14.28179-3.29626h0Z"/>
+</svg>

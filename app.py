@@ -1,0 +1,140 @@
+"""Embeddable Ham Fact of the Day widget, implemented as a WSGI app."""
+import json
+import mimetypes
+import os
+from pathlib import Path
+import re
+import secrets
+from urllib.parse import parse_qs, urlsplit
+
+ROOT = Path(__file__).resolve().parent
+FACTS_PATH = ROOT / "data" / "facts.json"
+IMAGE_NAME = re.compile(r"^[\w.-]+\.(?:png|jpe?g|gif|webp)$", re.I)
+
+
+def image_for(item):
+    """Return a safe, present catalog image filename, or no image."""
+    name = item.get("image", "")
+    if not isinstance(name, str) or not name or Path(name).name != name:
+        return None
+    if not IMAGE_NAME.fullmatch(name) or not (FACTS_PATH.parent / name).is_file():
+        return None
+    return name
+
+
+def reference_for(item):
+    ref = item.get("ref")
+    if not isinstance(ref, dict):
+        return None
+    address = ref.get("url")
+    if not isinstance(address, str) or not address or any(c.isspace() or ord(c) < 32 for c in address):
+        return None
+    try:
+        url = urlsplit(address)
+        if url.scheme.lower() in ("http", "https") and url.hostname and "\\" not in address:
+            title = ref.get("title")
+            return {"url": address, "title": title if isinstance(title, str) and title.strip() else None}
+    except ValueError:
+        pass
+    return None
+
+
+def facts():
+    """Return validated facts from the editable catalog."""
+    with FACTS_PATH.open(encoding="utf-8") as source:
+        catalog = json.load(source)
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("vetted"), list):
+        raise ValueError("The fact catalog must contain a vetted list.")
+    valid = []
+    for item in catalog["vetted"]:
+        if not isinstance(item, dict):
+            continue
+        if not all(isinstance(item.get(key), str) and item[key].strip()
+                   for key in ("id", "category", "fact")):
+            continue
+        detail = item.get("detail", "")
+        if not isinstance(detail, str):
+            continue
+        valid.append({"id": item["id"], "category": item["category"],
+                      "fact": item["fact"], "detail": detail,
+                      "image": image_for(item), "ref": reference_for(item)})
+    if not valid:
+        raise ValueError("No usable facts are available.")
+    return valid
+
+
+def categories(catalog=None):
+    catalog = catalog if catalog is not None else facts()
+    return list(dict.fromkeys(item["category"] for item in catalog))
+
+
+def choose_fact(category=None, previous=None, image_only=False):
+    catalog = facts()
+    available_categories = categories(catalog)
+    if category is not None and category not in available_categories:
+        raise ValueError("Invalid category.")
+    choices = [item for item in catalog if category is None or item["category"] == category]
+    if image_only:
+        choices = [item for item in choices if item["image"]]
+    if not choices:
+        qualifier = " image-enabled" if image_only else ""
+        raise ValueError(f"No usable{qualifier} facts are available.")
+    alternatives = [item for item in choices if item["id"] != previous]
+    return secrets.choice(alternatives or choices)
+
+
+def application(environ, start_response):
+    path = environ.get("PATH_INFO", "/")
+    if path == "" and environ.get("SCRIPT_NAME"):
+        location = environ["SCRIPT_NAME"] + "/"
+        if environ.get("QUERY_STRING"):
+            location += "?" + environ["QUERY_STRING"]
+        start_response("302 Found", [("Location", location), ("Content-Length", "0")])
+        return [b""]
+    query = parse_qs(environ.get("QUERY_STRING", ""), keep_blank_values=True)
+    status, content_type = "200 OK", "text/html; charset=utf-8"
+    headers = [("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff")]
+    try:
+        if path in ("", "/"):
+            body = (ROOT / "templates" / "index.html").read_bytes()
+        elif path == "/api/categories":
+            content_type = "application/json; charset=utf-8"
+            body = json.dumps({"categories": categories()}).encode()
+        elif path == "/api/fact":
+            content_type = "application/json; charset=utf-8"
+            category = query.get("category", [None])[0] or None
+            image_only = query.get("imageonly", ["false"])[0].lower()
+            if image_only not in ("true", "false"):
+                raise ValueError("Invalid imageonly parameter.")
+            body = json.dumps(choose_fact(category, query.get("previous", [None])[0], image_only == "true")).encode()
+        elif path.startswith("/images/"):
+            name = path.removeprefix("/images/")
+            if "/" in name or not IMAGE_NAME.fullmatch(name):
+                raise FileNotFoundError
+            image_path = FACTS_PATH.parent / name
+            if not image_path.is_file():
+                raise FileNotFoundError
+            body = image_path.read_bytes()
+            content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
+        elif path in ("/static/app.js", "/static/style.css"):
+            body = (ROOT / path.lstrip("/")).read_bytes()
+            content_type = "text/javascript; charset=utf-8" if path.endswith(".js") else "text/css; charset=utf-8"
+        else:
+            raise FileNotFoundError
+    except ValueError as exc:
+        status, content_type = "400 Bad Request", "application/json; charset=utf-8"
+        body = json.dumps({"error": str(exc)}).encode()
+    except (FileNotFoundError, OSError, json.JSONDecodeError):
+        status, content_type = "404 Not Found", "text/plain; charset=utf-8"
+        body = b"Resource unavailable."
+    headers += [("Content-Type", content_type), ("Content-Length", str(len(body)))]
+    start_response(status, headers)
+    return [body]
+
+
+if __name__ == "__main__":
+    from wsgiref.simple_server import make_server
+    port = int(os.environ.get("PORT", "8001"))
+    with make_server("127.0.0.1", port, application) as server:
+        print(f"Ham Fact of the Day running at http://127.0.0.1:{port}/", flush=True)
+        server.serve_forever()

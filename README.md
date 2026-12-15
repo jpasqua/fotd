@@ -1,0 +1,103 @@
+# Ham Fact of the Day
+
+A dependency-free Python WSGI application that serves an embeddable amateur-radio fact from an editable catalog. Python 3.9 or newer is required. The standard-library development server is for local testing only.
+
+## Run locally
+
+```sh
+cd apps/fotd
+python3 app.py
+```
+
+Open <http://127.0.0.1:8001/>. To use a different port, set `PORT` before starting. Run checks with:
+
+```sh
+make check
+make test
+```
+
+## Embed
+
+```html
+<iframe
+  src="https://kr4ml.net/fotd/"
+  title="Ham Fact of the Day"
+  width="100%"
+  height="260"
+  style="border: 0;"
+></iframe>
+```
+
+Replace the URL with the actual deployment URL. The host page controls the iframe's width and height; no host-side JavaScript is required.
+
+Optional query parameters:
+
+- `category` selects an initial category, such as `Antennas`. An absent or invalid category uses the first available category.
+- `background`, `text`, and `accent` set colors using six hexadecimal digits, without `#`. For example: `?background=ffffff&text=243746&accent=166d78`. Choose colors with adequate contrast, including accent text on the background.
+- `feedback` adds a **Suggest a fact or correction** link. It accepts an `https://`, `http://`, or `mailto:` URL. For example: `?feedback=https%3A%2F%2Fkr4ml.net%2Fcontact%2F`.
+- `imageonly=true` limits selection to facts with a valid local image. This is useful for testing, for example: `http://127.0.0.1:8001/?category=Antennas&imageonly=true`.
+
+Visitors get a randomly selected fact from the initial category, can switch freely between categories, and can use **New fact** to draw another fact in the selected category. All state remains only while the frame is open; reloading starts over.
+
+## Facts and maintenance
+
+Facts live in `data/facts.json`, a JSON object with `vetted` and `under_review` arrays. The widget draws facts and categories only from `vetted`; move a fact there when it is ready to appear. Each fact is an object with these fields:
+
+- `id` — a stable, unique identifier, such as `antennas-010`.
+- `category` — the visible category name.
+- `fact` — the concise fact shown in the widget.
+- `detail` — optional supporting context shown below the fact.
+- `ref` — optional object with a required `url` (an absolute HTTP or HTTPS URL) and an optional `title`. The link appears after the detail, opens in a new tab or window, and defaults to `[learn more]` when no title is supplied. For example: `"ref": {"url": "https://example.org/topic", "title": "Read about this topic"}`.
+- `image` — optional local image filename, such as `antenna_takeoff_angles.jpg`.
+
+Categories are discovered from vetted facts in first-appearance order, so adding a category requires no code change. Keep IDs stable and unique so **New fact** can avoid immediately repeating the current fact. Images live beside `facts.json` in `data/` and may use `.png`, `.jpg`, `.jpeg`, `.gif`, or `.webp` extensions. Their filename must not contain a path. When an image is supplied and present, the widget shows a thumbnail that expands on click to its natural size or the width of the widget, whichever is smaller. After editing the catalog or adding an image, run `make test` before deploying it.
+
+The catalog includes facts inspired by recurring concepts from U.S. amateur exam pools. Rules, regulations, technical standards, and operating conventions can change; review affected facts against current authoritative sources before publishing changes. The `feedback` query parameter is intended to connect the widget to the site's chosen correction or suggestion form.
+
+## Namecheap Shared Hosting deployment
+
+As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger, with the application root outside the domain's document root. The following example uses `kr4ml.net`, `/fotd`, and `~/python_apps/kr4ml-fotd`; substitute the actual settings and repository URL as needed.
+
+1. In cPanel **Domains**, add the domain if needed without sharing the primary domain's document root. Point it to Namecheap Web Hosting DNS and wait for it to resolve.
+2. In cPanel **Terminal**, clone the public repository outside the document root:
+
+   ```sh
+   mkdir -p ~/python_apps
+   cd ~/python_apps
+   git clone <FOTD_REPOSITORY_URL> kr4ml-fotd
+   ```
+
+   This creates `~/python_apps/kr4ml-fotd`. If that directory already exists and is not empty, do not overwrite it; preserve its contents and reconcile them before cloning.
+3. Under **Software → Setup Python App**, create an application. Choose Python 3.13 when available (3.9 or newer is required), and configure:
+
+   | Setting | Example value |
+   | --- | --- |
+   | Application root | `python_apps/kr4ml-fotd` |
+   | Application URL domain | `kr4ml.net` |
+   | Application URL path | `/fotd` |
+   | Application startup file | `passenger_wsgi.py` |
+   | Application entry point | `application` |
+
+   Use the public domain, not cPanel's internal addon subdomain. Confirm that the repository's `passenger_wsgi.py` remains in the application root; preserve any cPanel-generated file separately if cPanel creates one.
+4. No third-party dependencies or database are required. Use the activation command shown by Setup Python App. It will be similar to:
+
+   ```sh
+   source /home/BASE_DOMAIN_ID/virtualenv/python_apps/kr4ml-fotd/3.13/bin/activate && cd /home/BASE_DOMAIN_ID/python_apps/kr4ml-fotd
+   ```
+
+5. Check `python --version` if verifying the selected environment.
+6. Save the startup settings and click **Restart** in Setup Python App. Once the domain certificate is installed, test the public HTTPS URL and use cPanel's **Namecheap SSL** tool to enable an HTTPS redirect. Verify the widget inside an iframe too: web server headers must permit framing, without conflicting `X-Frame-Options` or CSP `frame-ancestors` restrictions.
+7. For a 500 error, reproduce it and check **Metrics → Errors** in cPanel for Passenger/Python messages.
+
+### Updating the app
+
+For a Git-based installation, in cPanel **Terminal** run the following from the application root, using the actual branch name:
+
+```bash
+cd ~/python_apps/kr4ml-fotd
+git pull origin main
+mkdir -p tmp
+touch tmp/restart.txt
+```
+
+The last command requests a Passenger restart on the next request. If files are uploaded instead, update the relevant files in the same application root and request the same restart. Test the public page and its embedded view after updating. If future versions introduce dependencies, install them in the application's cPanel virtual environment before restarting.
