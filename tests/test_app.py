@@ -10,6 +10,21 @@ import app
 
 
 class AppTests(unittest.TestCase):
+    def test_catalog_ids_are_numeric_and_unique_per_category(self):
+        with app.FACTS_PATH.open(encoding="utf-8") as source:
+            catalog = json.load(source)
+        seen = set()
+        for state in ("vetted", "under_review"):
+            for category, entries in catalog[state]["category"].items():
+                for entry in entries:
+                    fact_id = entry.get("id")
+                    with self.subTest(state=state, category=category, fact_id=fact_id):
+                        self.assertIsInstance(fact_id, str)
+                        self.assertRegex(fact_id, r"^[0-9]+$")
+                        key = (category, fact_id)
+                        self.assertNotIn(key, seen, f"Duplicate ID {fact_id!r} in category {category!r}")
+                        seen.add(key)
+
     def test_reference_is_returned_only_for_valid_web_urls(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "facts.json"
@@ -17,7 +32,7 @@ class AppTests(unittest.TestCase):
                 for ref, expected in [({"url": "https://example.org/topic"}, {"url": "https://example.org/topic", "title": None}),
                                       ({"url": "https://example.org/topic", "title": "More information"}, {"url": "https://example.org/topic", "title": "More information"}),
                                       ({"url": "javascript:alert(1)"}, None), ({"url": "https://"}, None), ({"title": "Missing URL"}, None), (None, None)]:
-                    path.write_text(json.dumps({"vetted": [{"id": "one", "category": "Test", "fact": "Fact", "ref": ref}], "under_review": []}))
+                    path.write_text(json.dumps({"vetted": {"category": {"Test": [{"id": "one", "fact": "Fact", "ref": ref}]}}, "under_review": {"category": {}}}))
                     status, body = self.request("/api/fact", "category=Test")
                     self.assertEqual(status[0], "200 OK")
                     self.assertEqual(json.loads(body)["ref"], expected)
@@ -31,8 +46,8 @@ class AppTests(unittest.TestCase):
     def test_catalog_has_expected_categories(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "facts.json"
-            path.write_text(json.dumps({"vetted": [{"id": "v", "category": "Visible", "fact": "Ready"}],
-                                        "under_review": [{"id": "u", "category": "Pending", "fact": "Not ready"}]}))
+            path.write_text(json.dumps({"vetted": {"category": {"Visible": [{"id": "v", "fact": "Ready"}]}},
+                                        "under_review": {"category": {"Pending": [{"id": "u", "fact": "Not ready"}]}}}))
             with patch.object(app, "FACTS_PATH", path):
                 status, body = self.request("/api/categories")
                 self.assertEqual(json.loads(body)["categories"], ["Visible"])
@@ -50,7 +65,7 @@ class AppTests(unittest.TestCase):
         self.assertEqual(json.loads(body)["category"], "Antennas")
 
     def test_fact_image_is_included_and_served(self):
-        fact = next(item for item in app.facts() if item["id"] == "antennas-010")
+        fact = next(item for item in app.facts() if item["category"] == "Antennas" and item["id"] == "010")
         self.assertEqual(fact["image"], "antenna_takeoff_angles.jpg")
         status, body = self.request("/images/antenna_takeoff_angles.jpg")
         self.assertEqual(status[0], "200 OK")
@@ -60,7 +75,7 @@ class AppTests(unittest.TestCase):
 
     def test_image_only_selects_an_image_enabled_fact(self):
         fact = app.choose_fact("Antennas", image_only=True)
-        self.assertEqual(fact["id"], "antennas-010")
+        self.assertEqual(fact["id"], "010")
         status, body = self.request("/api/fact", "category=Antennas&imageonly=true")
         self.assertEqual(status[0], "200 OK")
         self.assertEqual(json.loads(body)["image"], "antenna_takeoff_angles.jpg")

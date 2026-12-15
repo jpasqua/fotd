@@ -43,21 +43,24 @@ def facts():
     """Return validated facts from the editable catalog."""
     with FACTS_PATH.open(encoding="utf-8") as source:
         catalog = json.load(source)
-    if not isinstance(catalog, dict) or not isinstance(catalog.get("vetted"), list):
-        raise ValueError("The fact catalog must contain a vetted list.")
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("vetted"), dict) or not isinstance(catalog["vetted"].get("category"), dict):
+        raise ValueError("The fact catalog must contain vetted category groups.")
     valid = []
-    for item in catalog["vetted"]:
-        if not isinstance(item, dict):
+    for category, items in catalog["vetted"]["category"].items():
+        if not isinstance(category, str) or not category.strip() or not isinstance(items, list):
             continue
-        if not all(isinstance(item.get(key), str) and item[key].strip()
-                   for key in ("id", "category", "fact")):
-            continue
-        detail = item.get("detail", "")
-        if not isinstance(detail, str):
-            continue
-        valid.append({"id": item["id"], "category": item["category"],
-                      "fact": item["fact"], "detail": detail,
-                      "image": image_for(item), "ref": reference_for(item)})
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            if not all(isinstance(item.get(key), str) and item[key].strip()
+                       for key in ("id", "fact")):
+                continue
+            detail = item.get("detail", "")
+            if not isinstance(detail, str):
+                continue
+            valid.append({"id": item["id"], "category": category,
+                          "fact": item["fact"], "detail": detail,
+                          "image": image_for(item), "ref": reference_for(item)})
     if not valid:
         raise ValueError("No usable facts are available.")
     return valid

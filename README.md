@@ -41,16 +41,30 @@ Visitors get a randomly selected fact from the initial category, can switch free
 
 ## Facts and maintenance
 
-Facts live in `data/facts.json`, a JSON object with `vetted` and `under_review` arrays. The widget draws facts and categories only from `vetted`; move a fact there when it is ready to appear. Each fact is an object with these fields:
+Facts live in `data/facts.json`, grouped by category under `vetted` and `under_review`. The widget draws facts and categories only from `vetted`; move a fact into the corresponding vetted category when it is ready to appear. Category names are the labels displayed in the widget:
 
-- `id` — a stable, unique identifier, such as `antennas-010`.
-- `category` — the visible category name.
+```json
+{
+  "vetted": {
+    "category": {
+      "Electronics / RF": [
+        {"id": "005", "fact": "A fact.", "detail": "More context."}
+      ]
+    }
+  },
+  "under_review": {"category": {}}
+}
+```
+
+Each fact is an object with these fields:
+
+- `id` — a stable string containing only digits, such as `"010"`. IDs must be unique within each category across both `vetted` and `under_review`; different categories may reuse the same ID. Preserve leading zeros.
 - `fact` — the concise fact shown in the widget.
 - `detail` — optional supporting context shown below the fact.
 - `ref` — optional object with a required `url` (an absolute HTTP or HTTPS URL) and an optional `title`. The link appears after the detail, opens in a new tab or window, and defaults to `[learn more]` when no title is supplied. For example: `"ref": {"url": "https://example.org/topic", "title": "Read about this topic"}`.
 - `image` — optional local image filename, such as `antenna_takeoff_angles.jpg`.
 
-Categories are discovered from vetted facts in first-appearance order, so adding a category requires no code change. Keep IDs stable and unique so **New fact** can avoid immediately repeating the current fact. Images live beside `facts.json` in `data/` and may use `.png`, `.jpg`, `.jpeg`, `.gif`, or `.webp` extensions. Their filename must not contain a path. When an image is supplied and present, the widget shows a thumbnail that expands on click to its natural size or the width of the widget, whichever is smaller. After editing the catalog or adding an image, run `make test` before deploying it.
+Categories are discovered from vetted facts in first-appearance order, so adding a category requires no code change. Keep IDs stable and unique within each category so **New fact** can avoid immediately repeating the current fact. Images live beside `facts.json` in `data/` and may use `.png`, `.jpg`, `.jpeg`, `.gif`, or `.webp` extensions. Their filename must not contain a path. When an image is supplied and present, the widget shows a thumbnail that expands on click to its natural size or the width of the widget, whichever is smaller. The expanded image has a link to open the original in a new tab; sandboxed iframes need `allow-popups` for that link. After editing the catalog or adding an image, run `make test` before deploying it.
 
 The catalog includes facts inspired by recurring concepts from U.S. amateur exam pools. Rules, regulations, technical standards, and operating conventions can change; review affected facts against current authoritative sources before publishing changes. The `feedback` query parameter is intended to connect the widget to the site's chosen correction or suggestion form.
 

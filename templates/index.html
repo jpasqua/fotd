@@ -19,9 +19,12 @@
     <section id="fact-area" aria-live="polite" aria-busy="true">
       <p id="fact">Loading a fact…</p>
       <p id="detail" hidden></p>
-      <button id="image-button" type="button" hidden aria-expanded="false">
-        <img id="fact-image" alt="" decoding="async">
-      </button>
+      <div id="image-container" hidden>
+        <button id="image-button" type="button" hidden aria-expanded="false">
+          <img id="fact-image" alt="" decoding="async">
+        </button>
+        <a id="open-image" hidden target="_blank" rel="noopener noreferrer" aria-label="Open image in a new tab" title="Open image in a new tab">↗</a>
+      </div>
     </section>
     <a id="feedback" hidden target="_blank" rel="noopener noreferrer">Suggest a fact or correction</a>
     <noscript>This widget requires JavaScript to be enabled.</noscript>

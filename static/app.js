@@ -9,6 +9,8 @@
   const factText = document.getElementById('fact');
   const detail = document.getElementById('detail');
   const imageButton = document.getElementById('image-button');
+  const imageContainer = document.getElementById('image-container');
+  const openImage = document.getElementById('open-image');
   const factImage = document.getElementById('fact-image');
   const feedback = document.getElementById('feedback');
   let currentFact = null;
@@ -25,6 +27,8 @@
     factText.textContent = message;
     detail.hidden = true;
     imageButton.hidden = true;
+    imageContainer.hidden = true;
+    openImage.hidden = true;
   }
   async function loadFact() {
     const token = ++requestId;
@@ -32,6 +36,9 @@
     factText.textContent = 'Loading a fact…';
     detail.hidden = true;
     imageButton.hidden = true;
+    imageContainer.hidden = true;
+    openImage.hidden = true;
+    openImage.removeAttribute('href');
     imageButton.classList.remove('image-expanded');
     imageButton.setAttribute('aria-expanded', 'false');
     const query = new URLSearchParams();
@@ -59,8 +66,10 @@
       detail.hidden = !data.detail && !data.ref;
       if (data.image) {
         factImage.src = `images/${encodeURIComponent(data.image)}`;
+        openImage.href = factImage.src;
         factImage.alt = `Illustration for: ${data.fact}`;
         imageButton.hidden = false;
+        imageContainer.hidden = false;
         imageButton.setAttribute('aria-label', 'Expand fact image');
       } else {
         factImage.removeAttribute('src');
@@ -89,6 +98,7 @@
     const expanded = imageButton.classList.toggle('image-expanded');
     imageButton.setAttribute('aria-expanded', String(expanded));
     imageButton.setAttribute('aria-label', expanded ? 'Collapse fact image' : 'Expand fact image');
+    openImage.hidden = !expanded;
   });
   setup();
 })();
