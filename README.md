@@ -43,6 +43,8 @@ Visitors get a randomly selected fact from the initial category, can switch free
 
 Count vetted and under-review facts separately with `scripts/count-facts` from the project directory. The script counts catalog entries, including any that the application would skip as invalid.
 
+To regenerate the standing-wave animation, install Pillow in a local Python environment and run `python3 scripts/create-standing-wave.py data/standing-wave.gif`. The generator refuses to overwrite an existing file; supply a different output path when trying variations. Pillow is needed only for image generation, not for running the widget.
+
 Facts live in `data/facts.json`, grouped by category under `vetted` and `under_review`. The widget draws facts and categories only from `vetted`; move a fact into the corresponding vetted category when it is ready to appear. Category names are the labels displayed in the widget:
 
 ```json
