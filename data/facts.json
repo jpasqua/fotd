@@ -3,23 +3,31 @@
     "category": {
       "Emergency Communications": [
         {
-          "id": "010",
+          "id": "001",
           "fact": "SKYWARN volunteers report hazardous weather to the National Weather Service.",
           "detail": "Trained spotters provide local, on-the-ground observations that help forecasters issue and improve warnings. Training is free and typically takes about two hours.",
           "ref": {
             "url": "https://www.weather.gov/skywarn/"
           }
+        },
+        {
+          "id": "002",
+          "fact": "In an emergency, pass the essential information first: who you are, where you are, what happened, and what help is needed.",
+          "detail": "Keep the initial report concise so the receiving station can quickly relay or act on it.",
+          "ref": {
+            "url": "https://www.dummies.com/article/technology/digital-audio-radio/ham-radio/how-to-operate-a-ham-radio-in-an-emergency-160429/"
+          }
         }
       ],
       "Antennas": [
         {
-          "id": "010",
+          "id": "001",
           "fact": "The takeoff angle of an antenna is important for long-distance contacts.",
           "detail": "Lower angles travel farther per ionospheric bounce for long-distance (DX) communication, while higher angles return closer to the transmitter for short-range coverage.",
           "image": "antenna_takeoff_angles.jpg"
         },
         {
-          "id": "006",
+          "id": "002",
           "fact": "Height above ground strongly affects an antenna's radiation pattern.",
           "detail": "Raising a horizontal HF antenna generally lowers its takeoff angle, improving long-distance communication while helping it clear nearby obstructions.",
           "ref": {
@@ -34,7 +42,7 @@
       ],
       "Radios": [
         {
-          "id": "003",
+          "id": "001",
           "fact": "Your radio’s S-meter indicates received signal strength. Ideally, each S-unit represents 6 dB, or a 4x change in signal power.",
           "detail": "S-meter calibration varies between radios, so readings are best used for relative comparisons. Signals above S9 are reported in dB over S9.",
           "ref": {
@@ -48,35 +56,41 @@
           "image": "att_button.jpg"
         },
         {
-          "id": "006",
+          "id": "003",
           "fact": "Squelch keeps your FM radio quiet when no signal is being received.",
           "detail": "Turn it up just enough to silence the background noise. If you set it too high, you might miss weak stations.",
           "image": "squelch_knob.jpg"
         },
         {
-          "id": "001",
+          "id": "004",
           "fact": "A receiver's selectivity is its ability to receive a desired signal while rejecting signals on nearby frequencies.",
           "detail": "Better selectivity helps reduce interference from adjacent channels. Using a narrower receive filter can improve selectivity, but if the filter is too narrow, voices may sound less natural or become harder to understand."
         },
         {
-          "id": "004",
+          "id": "005",
           "fact": "Your radio's RF gain control adjusts how strongly the receiver responds to incoming signals.",
           "detail": "If strong signals or noise are overwhelming the receiver, try turning RF gain down. It can make listening more comfortable, but too little gain can make weak stations harder to hear."
         },
         {
-          "id": "011",
+          "id": "006",
           "fact": "A receiver's sensitivity is its ability to detect and receive weak signals.",
           "detail": "Better sensitivity helps you hear distant or low-power stations. While sensitivity determines how weak a signal you can receive, selectivity determines how well you can separate that signal from others on nearby frequencies."
         },
         {
-          "id": "012",
+          "id": "007",
           "fact": "An external RF power amplifier can increase the transmit power of a low-power transceiver.",
           "detail": "The amplifier takes the relatively low-power signal from your transceiver and delivers a higher-power version to your antenna, potentially allowing you to reach more distant stations. It is important to match the transceiver's output power to the amplifier's input requirements to avoid distortion or damage. A power amplifier does not improve your ability to receive weak signals."
+        },
+        {
+          "id": "008",
+          "fact": "A waterfall display shows received signals by frequency, strength, and time.",
+          "detail": "A waterfall shows how signals change over time, using color or brightness to indicate signal strength. It helps you identify activity, estimate a signal's bandwidth, and find a clear frequency before transmitting.",
+          "image": "waterfall.png"
         }
       ],
       "Electronics / RF": [
         {
-          "id": "004",
+          "id": "001",
           "fact": "A filter lets some frequencies pass while blocking others.",
           "detail": "High pass filters suppress low frequencies, and pass high frequencies. Low pass filters do the opposite. Band pass filters are like a combination. They allow only frequencies in a specific range (band) pass through.",
           "image": "filters.png"
@@ -91,17 +105,115 @@
           }
         },
         {
-          "id": "008",
+          "id": "003",
           "fact": "Inductors and capacitors complement each other in the way they store energy and respond to changes in electrical signals.",
           "detail": "Inductors store energy in a magnetic field and oppose changes in current. Capacitors store energy in an electric field and oppose changes in voltage. When combined, they can form circuits that select, block, or generate specific frequencies, making them essential building blocks in radio electronics.",
-          "img": "Capacitor_Inductor.png"
+          "image": "Capacitor_Inductor.png"
+        },
+
+        {
+          "id": "004",
+          "fact": "Frequency and wavelength are inversely related: as frequency increases, wavelength decreases.",
+          "detail": "A handy approximation is to divide 300 by the frequency in MHz to get the wavelength in meters. This is where amateur radio bands get their names: a 14 MHz signal has a wavelength of approximately 21 meters, while a 146 MHz signal has a wavelength of approximately 2 meters. This relationship also explains why antennas for higher frequencies are generally smaller.",
+          "image": "wavelength.png"
+        },
+        {
+          "id": "005",
+          "fact": "Impedance describes the opposition a circuit presents to alternating current and includes both resistance and reactance.",
+          "detail": "Like resistance, impedance is measured in ohms. However, the effects of capacitance and inductance vary with frequency, so a circuit's impedance can change significantly from one band to another. Most modern amateur radio transceivers and coaxial feed lines are designed for a characteristic operating impedance of 50 ohms."
+        },
+        {
+          "id": "006",
+          "fact": "A harmonic is a signal whose frequency is a whole-number multiple of a fundamental frequency.",
+          "detail": "For example, a transmitter operating at 7 MHz may also produce unwanted signals at 14, 21, and 28 MHz. These are its second, third, and fourth harmonics. Radios use filters to suppress unwanted harmonics and prevent interference to stations operating on other frequencies."
+        },
+        {
+          "id": "007",
+          "fact": "Standing-wave ratio (SWR) is a measure of how well the impedance of a load matches that of its transmission line.",
+          "detail": "An impedance mismatch causes some of the transmitted RF power to be reflected. An SWR of 1:1 represents a perfect match, while higher values indicate increasing mismatch. However, a low SWR does not necessarily mean an antenna radiates efficiently: a dummy load can have a nearly perfect SWR while radiating virtually no signal."
+        },
+        {
+          "id": "008",
+          "fact": "An oscillator is an electronic circuit that generates a repeating electrical signal without requiring a repeating input signal.",
+          "detail": "Oscillators are fundamental building blocks of radio equipment, generating transmit frequencies, local oscillator signals used in receivers, and timing references for digital circuits. Quartz crystals provide highly stable frequency references, while modern frequency synthesizers allow radios to generate many different frequencies from a single stable reference."
+        },
+        {
+          "id" : "009",
+          "fact": "A radio's battery runtime depends on its current consumption, battery capacity, and how much time you spend transmitting.",
+          "detail": "Battery capacity is commonly expressed in amp-hours (Ah). A 10 Ah battery can theoretically supply 2 amps for 5 hours or 5 amps for 2 hours. Since radios typically draw considerably more current when transmitting than receiving, your operating habits can have a significant effect on battery life. Actual runtime also depends on battery chemistry, temperature, and the radio's minimum operating voltage."
+        },
+        {
+          "id" : "010",
+          "fact": "Lithium iron phosphate (LiFePO4) batteries are particularly well suited to portable amateur radio operation.",
+          "detail": "A nominal 12.8-volt LiFePO4 battery is compatible with many radios designed for a 13.8-volt power supply. Compared with lead-acid batteries, LiFePO4 batteries are generally lighter for the same capacity, maintain a more consistent voltage during discharge, and withstand more charge cycles. Use a compatible charger and ensure that the battery can supply the radio's maximum transmit current."
+        },
+        {
+          "id" : "011",
+          "fact": "A battery should have a fuse in its positive power lead as close to the battery terminal as practical.",
+          "detail": "Even a small battery can deliver extremely high current if its terminals or power leads are accidentally shorted. A properly rated fuse protects the wiring from overheating and potentially causing a fire. Choose wire and connectors that can safely handle the radio's maximum current consumption, and size the fuse accordingly."
         }
       ],
       "History": [
         {
-          "id": "006",
+          "id": "001",
+          "fact": "Radio amateurs were among the first to demonstrate reliable communication on wavelengths once considered too short for long-distance use.",
+          "detail": "Their experiments helped establish the usefulness of what later became the HF spectrum.",
+          "ref": {
+            "url": "https://rsgb.org/main/activity/transatlantic-tests/tests-4/"
+          }
+        },
+        {
+          "id": "002",
           "fact": "Morse code (CW) dominated long-distance radio communication before voice became widespread.",
           "detail": "Its narrow bandwidth makes it effective even in noisy conditions, allowing communication over thousands of miles with just a few watts of power."
+        },
+        {
+          "id": "003",
+          "fact": "The American Radio Relay League (ARRL) was founded in 1914 to create a network of radio amateurs who could relay messages over long distances.",
+          "detail": "The idea came from Hiram Percy Maxim, who discovered that he could reach a distant station by asking an intermediate station to relay his message. By the end of 1916, the ARRL had established a network connecting more than 150 cities. Today, the ARRL supports amateur radio through education, publications, advocacy, technical research, and public service.",
+          "ref": {
+            "url": "https://nts2.arrl.org/nts-history/"
+          }
+        },
+        {
+          "id": "004",
+          "fact": "Radio amateurs built and launched their first satellite, OSCAR-1, in December 1961, just four years after Sputnik.",
+          "detail": "OSCAR stands for Orbiting Satellite Carrying Amateur Radio. OSCAR-1 transmitted the greeting 'HI' in Morse code, which radio amateurs around the world could receive. OSCAR-2 followed in June 1962. These pioneering satellites laid the foundation for later amateur satellites capable of supporting two-way voice and data communications.",
+          "ref": {
+            "url": "https://www.amsat.org/what-is-asmat/"
+          }
+        },
+        {
+          "id": "005",
+          "fact": "Single-sideband (SSB) gradually replaced conventional AM as the predominant voice mode on the amateur HF bands during the 1950s and 1960s.",
+          "detail": "SSB eliminates the carrier and one sideband of an AM signal, halving its bandwidth and making more efficient use of transmitter power. Pioneering experiments at Stanford in 1947 and commercial radios such as the Collins KWM-1 in 1957 helped popularize SSB, which eventually became the standard for HF voice communications.",
+          "ref": {
+            "url": "https://www.arrl.org/files/file/Technology/pdf/McElroy.pdf"
+          }
+        },
+        {
+          "id": "006",
+          "fact": "Radio amateurs have been providing emergency communications during natural disasters for more than a century.",
+          "detail": "Amateur operators provided communications during Midwest floods in 1913 and the Long Beach, California earthquake in 1933. The ARRL established what became the Amateur Radio Emergency Service (ARES) in 1935 to organize volunteers for emergency communications. Today, independently powered amateur stations can supplement conventional communications systems when they become overloaded, damaged, or unavailable.",
+          "ref": {
+            "url": "https://www.arrl.org/aresletterissue?issue=2014-08-20",
+            "title": "ARES history"
+          }
+        },
+        {
+          "id": "007",
+          "fact": "In 1912, the U.S. government generally restricted radio amateurs to wavelengths of 200 meters or shorter, which were considered of little value for long-distance communication.",
+          "detail": "A wavelength of 200 meters corresponds to a frequency of approximately 1.5 MHz. At the time, longer wavelengths were favored for commercial and government communications. Radio amateurs went on to demonstrate the remarkable long-distance capabilities of much shorter wavelengths. The restriction helped drive experimentation that changed the world's understanding of radio propagation."
+        },
+        {
+          "id": "008",
+          "fact": "Radio amateurs have been experimenting with live television transmission for much of television's history.",
+          "detail": "The British Amateur Television Club was founded in 1949, and by the early 1950s, American radio amateurs were building their own equipment to transmit television signals. Unlike Slow Scan Television (SSTV), which sends individual still images, conventional Amateur Television (ATV) transmits live video. The hobby has evolved from black-and-white analog pictures to digital television, microwave video links, and even video transmissions from space."
+        },
+        {
+          "id": "009",
+          "fact": "Radio amateurs were building wireless computer networks long before the widespread adoption of Wi-Fi.",
+          "detail": "Amateur packet radio experiments began in the late 1970s. In the early 1980s, Tucson Amateur Packet Radio (TAPR) developed affordable devices called Terminal Node Controllers (TNCs) that allowed computers to exchange digital information over ordinary amateur radios. Packet radio networks supported electronic mail, bulletin board systems, and automatic message relaying. The technology remains in use today in applications such as APRS and Winlink."
         }
       ],
       "Digital Modes": [
@@ -113,17 +225,73 @@
           "ref": {
             "url": "https://wsjt.sourceforge.io/wsjtx-doc/wsjtx-main-2.6.0.html?utm_source=chatgpt.com"
           }
+        },
+        {
+          "id": "002",
+          "fact": "Many amateur digital modes use a computer sound card as the interface between software and radio audio.",
+          "detail": "Correct audio levels are important; excessive drive can produce a distorted, wide signal."
+        },
+        {
+          "id": "003",
+          "fact": "Some digital modes can recover signals that are too weak to hear clearly through your radio's speaker.",
+          "detail": "Modes such as FT8, FT4, and WSPR use sophisticated signal processing to extract information from very weak signals. This allows stations with modest antennas and low transmit power to communicate over surprisingly long distances, even when band conditions are poor."
+        },
+        {
+          "id": "004",
+          "fact": "Some digital modes require your computer's clock to be accurately synchronized.",
+          "detail": "Modes such as FT8 and FT4 use precisely timed transmission and reception periods. If your computer's clock is off by even a few seconds, you may have difficulty decoding other stations or completing contacts. Internet time synchronization or a GPS-based time source can help keep your clock accurate."
+        },
+        {
+          "id": "005",
+          "fact": "APRS allows amateur radio operators to share their location, weather conditions, messages, and other information over the air.",
+          "detail": "The Automatic Packet Reporting System (APRS) is commonly used to track vehicles, report local weather conditions, and exchange short messages. APRS digipeaters can relay packets to extend their range, while internet gateways (IGates) connect radio-based APRS activity to a worldwide network. Websites such as aprs.fi allow anyone to view much of this activity on an interactive map.",
+          "ref": {
+            "url": "https://aprs.fi",
+            "title": "aprs.fi"
+          }
+        },
+        {
+          "id": "006",
+          "fact": "Digital voice modes can carry both voice and additional information in a single radio transmission.",
+          "detail": "Modes such as DMR, D-STAR, and System Fusion convert your voice into digital data before transmitting it. Depending on the system, transmissions can also include callsigns, GPS locations, and other information. Internet-linked repeaters and personal hotspots can connect operators around the world, even when using a low-power handheld radio."
+        },
+        {
+          "id": "007",
+          "fact": "Digital modes can place greater thermal demands on your radio than voice operation.",
+          "detail": "Unlike SSB voice transmissions, which vary in power as you speak, many digital modes transmit at a nearly constant power level for extended periods. Operating at reduced power and providing adequate ventilation can help prevent your radio and power amplifier from overheating. Check your equipment's ratings for continuous-duty operation."
+        },
+        {
+          "id": "008",
+          "fact": "WSPR allows you to discover how far your radio signals are traveling without making a conventional two-way contact.",
+          "detail": "The Weak Signal Propagation Reporter (WSPR) mode transmits short messages containing your callsign, approximate location, and transmit power. Receiving stations around the world automatically upload reception reports to an online database, allowing you to visualize propagation conditions, discover where your signals are being heard, and compare antenna performance.",
+          "ref": {
+            "url": "https://wspr.rocks/?action=fetch&view=map",
+            "title": "WSPR Rocks!"
+          }
+        },
+        {
+          "id": "009",
+          "fact": "Some digital modes allow you to exchange email over amateur radio without a local internet connection.",
+          "detail": "Systems such as Winlink allow amateur radio operators to send and receive email through radio gateways. This can be particularly useful in remote locations, aboard boats, and during emergencies when conventional communications infrastructure is unavailable. Some configurations also support direct radio-to-radio message exchanges.",
+          "ref": {
+            "url": "https://winlink.org/"
+          }
+        },
+        {
+          "id": "010",
+          "fact": "Though it's not a digital mode, SSTV allows operators to exchange pictures over the air.",
+          "detail": "Slow Scan Television (SSTV) converts a picture into audio tones that can be transmitted using an ordinary voice-capable radio. Software at the receiving station reconstructs the picture, typically over a period of seconds to a few minutes. The International Space Station occasionally holds SSTV events during which anyone with suitable receiving equipment can collect images."
         }
       ],
       "Rules and Regulations": [
         {
-          "id": "007",
+          "id": "001",
           "fact": "One of the main differences between Ham license classes (Technician, General, Amateur Extra) is the portions of the bands you can use.",
           "detail": "There is a huge jump in allowed spectrum from Technician to General - most of the HF bands.",
-          "img": "Spectrum_by_class.png"
+          "image": "Spectrum_by_class.png"
         },
         {
-          "id": "003",
+          "id": "002",
           "fact": "Your license class determines the U.S. amateur frequencies and modes you may use.",
           "detail": "Band charts are convenient references, but current FCC rules are authoritative.",
           "ref": {
@@ -132,7 +300,7 @@
           }
         },
         {
-          "id": "004",
+          "id": "003",
           "fact": "You don't need a ham radio license to talk on the air under the supervision of a licensed amateur radio operator.",
           "detail": "This is known as third-party communication. Children, friends, and other unlicensed individuals can participate in conversations as long as a licensed control operator is present, continuously supervises their participation, and ensures that all FCC rules are followed.",
           "ref": {
@@ -143,7 +311,7 @@
       ],
       "Propagation": [
         {
-          "id": "003",
+          "id": "001",
           "fact": "A solar flare can disturb the ionosphere and temporarily degrade HF radio communication.",
           "detail": "The effect is strongest on the sunlit side and may last from minutes to hours. Many sites provide \"space weather\" information.",
           "ref": {
@@ -151,13 +319,25 @@
           }
         },
         {
-          "id": "006",
+          "id": "002",
           "fact": "At the boundary between day and night (the gray-line), changing ionospheric conditions can favor long-distance paths.",
           "detail": "Reduced D-layer absorption around sunrise and sunset can briefly improve propagation, particularly on the lower HF bands. Conditions can be especially favorable when both stations are near the gray-line.",
           "ref": {
             "url": "https://dx.qsl.net/propagation/greyline.html?utm_source=chatgpt.com",
             "title": "where's the gray-line now?"
           }
+        },
+        {
+          "id": "003",
+          "fact": "Skywave propagation allows radio signals to travel far beyond the horizon by bending them back toward Earth through the ionosphere.",
+          "detail": "This is the primary means of long-distance communication on the HF bands. Signals can make multiple hops between the ionosphere and the Earth's surface, allowing even modest stations to communicate around the world. Skywave propagation conditions vary with frequency, time of day, season, and solar activity.",
+          "image": "wave_types.png"
+        },
+        {
+          "id": "004",
+          "fact": "Lower-frequency radio signals can follow the curvature of the Earth, while VHF and UHF signals generally travel along line-of-sight paths.",
+          "detail": "Groundwave propagation is most effective at LF and MF frequencies, particularly over electrically conductive surfaces such as seawater. At VHF and UHF frequencies, hills, buildings, and the curvature of the Earth can limit communication range. This is why placing antennas and repeaters at higher elevations can significantly extend their coverage.",
+          "image": "wave_types.png"
         }
       ],
       "Etiquette": [
@@ -165,10 +345,140 @@
           "id": "001",
           "fact": "It's up to you to avoid interrupting an ongoing contact or net.",
           "detail": "Before transmitting, listen long enough to determine whether the frequency is in use. On a repeater, a brief period of silence doesn't necessarily mean a conversation has ended. If a net is in progress, listen for instructions from the net control operator and follow the established procedures for checking in. When in doubt, listen a little longer."
+        },
+        {
+          "id": "002",
+          "fact": "Leaving a few seconds between transmissions gives other stations a chance to join the conversation or report an emergency.",
+          "detail": "When operating on a repeater, wait for the courtesy tone, if there is one, and allow a brief pause before transmitting. This also helps ensure that the repeater's timeout timer has reset. Avoid immediately pressing your push-to-talk button when another station finishes speaking."
+        },
+        {
+          "id": "003",
+          "fact": "Using the minimum transmit power needed for reliable communication is both good etiquette and an FCC requirement.",
+          "detail": "More power isn't always better. Excessive power can cause unnecessary interference to other stations, increase the likelihood of interference to nearby electronics, and waste energy. If you're reaching a local repeater reliably with 5 watts, there's little reason to use 50 watts.",
+          "ref": {
+            "url": "https://www.law.cornell.edu/cfr/text/47/97.313", "title": "the regulation"
+          }
+        },
+        {
+          "id": "004",
+          "fact": "Using standard phonetics helps other operators understand your call sign, especially when signals are weak or noisy.",
+          "detail": "The international phonetic alphabet uses words such as Alfa, Bravo, and Charlie to distinguish similar-sounding letters. Using standardized words rather than inventing your own is particularly helpful when communicating with operators whose native language is different from yours."
+        },
+        {
+          "id": "005",
+          "fact": "A directed net is managed by a net control operator who coordinates communication among participating stations.",
+          "detail": "Follow the net control operator's instructions for checking in, passing messages, and leaving the net. Address your communications through net control unless directed otherwise. This becomes particularly important during emergency operations, when orderly communication and prioritization of messages are essential."
+        },
+        {
+          "id": "006",
+          "fact": "When calling CQ, give other stations enough time to respond before repeating your call.",
+          "detail": "Keep your CQ calls reasonably short, identify yourself clearly, and pause to listen for responses. Other operators may need a moment to tune their radios or adjust their equipment. Listen carefully, as weaker stations may be difficult to hear.",
+          "ref": {
+            "url": "https://www.arrl.org/making-your-first-contact"
+          }
+        },
+        {
+          "id": "007",
+          "fact": "Give your complete call sign clearly when joining a conversation or responding to a CQ.",
+          "detail": "Speak at a comfortable pace and use standard phonetics when needed. If another operator acknowledges only part of your call sign, repeat the complete call sign rather than just the missing letters. Clear identification reduces confusion and unnecessary exchanges."
+        },
+        {
+          "id": "008",
+          "fact": "A repeater is a shared resource, and good operators are considerate of others who may want to use it.",
+          "detail": "Extended conversations are generally welcome when a repeater is quiet, but keep individual transmissions reasonably short and be receptive to other stations joining in. If you and another operator are within direct radio range, consider moving to a simplex frequency for a lengthy conversation, freeing the repeater for those who need it."
+        },
+        {
+          "id": "009",
+          "fact": "If you cannot understand another station's transmission, politely ask them to repeat the information you missed.",
+          "detail": "Be specific about what you need, such as the operator's call sign, name, or location, rather than asking them to repeat everything. If reception is particularly difficult, ask them to speak more slowly or use phonetics. Never confirm receipt of information that you did not actually understand, especially when handling important messages."
+        },
+        {
+          "id": "010",
+          "fact": "On a repeater, wait briefly after pressing the push-to-talk button before you begin speaking.",
+          "detail": "Repeaters, tone-controlled receivers, and internet-linked radio systems may take a moment to begin passing audio. Speaking too soon can cause the first part of your transmission to be cut off. A brief pause of about a second after pressing PTT can make a significant difference."
+        },
+        {
+          "id": "011",
+          "fact": "No amateur radio operator owns a frequency simply because they use it regularly.",
+          "detail": "Amateur radio frequencies are shared, and regular users of a frequency do not have exclusive rights to it. If a frequency is already occupied, find another clear frequency. Cooperate with other operators and avoid confrontations over frequency usage."
+        },
+        {
+          "id": "012",
+          "fact": "When several stations are calling a distant or sought-after station, listen carefully and follow that station's instructions.",
+          "detail": "A large group of stations attempting to contact the same station is known as a pileup. Give your complete call sign once and then listen. If the distant station responds to another operator or requests a specific call sign or geographic region, wait your turn. Repeatedly calling out of turn only makes communication more difficult."
+        },
+        {
+          "id": "013",
+          "fact": "Be patient and welcoming when you encounter an inexperienced amateur radio operator.",
+          "detail": "Everyone was a new operator at some point. If someone makes an operating mistake, offer friendly guidance rather than criticism or embarrassment. Experienced operators who mentor newcomers are traditionally known as Elmers, and they play an important role in keeping amateur radio welcoming and accessible."
+        }
+      ],
+      "Satellite / Space Operations": [
+        {
+          "id": "001",
+          "fact": "It is possible to speak directly with astronauts aboard the International Space Station (ISS) using amateur radio.",
+          "detail": "Many astronauts hold amateur radio licenses and occasionally make contacts with hams on Earth during their free time. A VHF radio, a suitable antenna, and knowledge of when the ISS will pass overhead can be enough to make contact. Opportunities are unpredictable, however, so patience and a little luck are needed."
+        },
+        {
+          "id": "002",
+          "fact": "The Doppler effect causes a satellite's received signal frequency to appear higher as it approaches your station and lower as it moves away.",
+          "detail": "The effect is more pronounced at higher frequencies, making frequency adjustments particularly important during UHF and microwave satellite communications. Some modern transceivers and satellite tracking applications will predict satellite passes, calculate Doppler shifts, and automatically adjust transmit and receive frequencies throughout a pass.",
+          "image": "space_doppler.png"
+        },
+        {
+          "id": "003",
+          "fact": "LEO is short for Low Earth Orbit. A LEO satellite is only above your horizon for a limited time during each pass.",
+          "detail": "A typical amateur radio LEO satellite pass provides about 5 to 15 minutes of operating time. Satellite tracking applications can predict when a satellite will rise above your horizon, where to point your antenna, and when it will disappear below the horizon. Having your radio and antenna ready before the pass begins helps you make the most of this short operating window."
+        },
+        {
+          "id": "004",
+          "fact": "A full-duplex radio is preferred for satellite operation, but it is not always required.",
+          "detail": "Full-duplex operation allows you to hear your own signal coming back through the satellite while transmitting, helping you confirm that you are reaching the satellite and not interfering with others. You can achieve this with a full-duplex transceiver or two separate radios, one for transmitting and one for receiving. It is also possible to work FM satellites with a single half-duplex radio, although you won't be able to monitor your own signal while transmitting."
+        },
+        {
+          "id": "005",
+          "fact": "Amateur radio satellites are shared resources with limited operating time, so brief, efficient contacts allow more stations to participate.",
+          "detail": "Listen before transmitting, keep exchanges concise, and leave pauses for other stations to make calls. On FM satellites, avoid monopolizing the single shared channel. On satellites with linear transponders, find a clear frequency within the passband and use only as much power as necessary to make a reliable contact."
+        },
+        {
+          "id": "006",
+          "fact": "A mismatch in polarization between your antenna and a satellite's antenna can significantly weaken the received signal.",
+          "detail": "As a satellite moves across the sky, its signal polarization relative to your antenna can change, causing the signal to fade or even disappear temporarily. If you're using a handheld Yagi antenna, rotating it can often bring a fading signal back. Circularly polarized antennas can help reduce these variations without requiring constant manual adjustment."
+        },
+        {
+          "id": "007",
+          "fact": "A linear transponder receives an entire range of frequencies (a passband) and retransmits it on another range of frequencies.",
+          "detail": "Unlike an FM satellite repeater, which typically supports only one conversation at a time, a linear transponder allows multiple simultaneous contacts using modes such as SSB and CW. Operators should find a clear frequency within the passband, compensate for Doppler shift, and use only as much transmit power as necessary. Excessive power can consume a disproportionate share of the satellite's limited power and weaken other stations' signals."
+        },
+        {
+          "id": "008",
+          "fact": "Satellite tracking systems can automatically point your antenna at a satellite as it moves across the sky.",
+          "detail": "Motorized antenna rotators can adjust both azimuth (compass direction) and elevation (angle above the horizon). When controlled by satellite tracking software, they keep your directional antenna aimed at the satellite throughout its pass, leaving your hands free to operate the radio. However, a handheld directional antenna, such as a lightweight Yagi, is often sufficient for working amateur radio satellites and is a much less expensive way to get started.",
+          "ref": {
+            "url": "https://www.youtube.com/watch?v=S9gen8hye_E",
+            "title": "timelapse video"
+          }
+        },
+        {
+          "id": "009",
+          "fact": "You don't need an amateur radio license to receive signals from amateur radio satellites or the International Space Station (ISS).",
+          "detail": "With a handheld radio or an inexpensive software-defined radio (SDR), a suitable antenna, and a satellite tracking app, anyone can listen to satellite communications. Some satellites also transmit telemetry that you can decode to learn about their onboard systems and operating conditions. Receiving satellite signals is a fun way to explore space communications before getting licensed or attempting your first satellite contact."
         }
       ]
     }
   },
+
+
+
+
+
+
+
+
+
+
+
+
   "under_review": {
     "category": {
       "Radios": [
@@ -252,11 +562,6 @@
           "detail": "A low SWR usually indicates a better match at the measurement point, but it does not by itself measure how well an antenna radiates."
         },
         {
-          "id": "007",
-          "fact": "A capacitor stores energy in an electric field and opposes rapid changes in voltage.",
-          "detail": "Its reactance decreases as frequency increases."
-        },
-        {
           "id": "009",
           "fact": "An oscillator generates a repeating electrical signal.",
           "detail": "In a radio, stable oscillators are used to create carrier, local-oscillator, and reference frequencies."
@@ -295,46 +600,6 @@
         }
       ],
       "Etiquette": [
-        {
-          "id": "002",
-          "fact": "Pausing briefly between transmissions gives others a chance to break in.",
-          "detail": "It also lets repeaters reset and can make room for priority traffic."
-        },
-        {
-          "id": "003",
-          "fact": "Use the minimum power needed for reliable communication.",
-          "detail": "It is good spectrum citizenship and can reduce the chance of causing interference."
-        },
-        {
-          "id": "004",
-          "fact": "Phonetics are most useful when communication is difficult or a call sign needs clarity.",
-          "detail": "The ITU phonetic alphabet is widely understood and avoids confusing similar-sounding letters."
-        },
-        {
-          "id": "005",
-          "fact": "On a directed net, let the net control operator call on you before you pass along your message.",
-          "detail": "This keeps nets orderly, especially when many stations are checking in."
-        },
-        {
-          "id": "006",
-          "fact": "If you call CQ, leave enough time after each call for distant stations to reply.",
-          "detail": "Propagation and operating modes can introduce delays, particularly on HF and digital modes."
-        },
-        {
-          "id": "007",
-          "fact": "Give your call sign clearly when joining a conversation or responding to a CQ.",
-          "detail": "A station that hears you should not have to guess who is calling."
-        },
-        {
-          "id": "008",
-          "fact": "Avoid using a repeater as a private full-duplex telephone channel.",
-          "detail": "Keep transmissions concise and leave pauses so the shared resource remains available to others."
-        },
-        {
-          "id": "009",
-          "fact": "If you cannot copy a station, say so politely and ask for the needed information again.",
-          "detail": "A simple request for a repeat is clearer and faster than pretending to understand."
-        }
       ],
       "Practical Operating Knowledge": [
         {
@@ -395,19 +660,9 @@
           "detail": "Its small bandwidth helped make it popular for conversational HF operation in crowded bands."
         },
         {
-          "id": "004",
-          "fact": "Many amateur digital modes use a computer sound card as the interface between software and radio audio.",
-          "detail": "Correct audio levels are important; excessive drive can produce a distorted, wide signal."
-        },
-        {
           "id": "005",
           "fact": "Digital operators normally synchronize their computer clocks before using time-sensitive modes.",
           "detail": "Some modes divide operation into short timed intervals, so even a small clock error can prevent decoding."
-        },
-        {
-          "id": "006",
-          "fact": "A waterfall display shows received signals by frequency, strength, and time.",
-          "detail": "It helps an operator see where activity is occurring and place a transmit signal within the intended passband."
         },
         {
           "id": "007",
@@ -426,11 +681,6 @@
         }
       ],
       "Propagation": [
-        {
-          "id": "001",
-          "fact": "The ionosphere can refract HF radio waves back toward Earth, enabling contacts beyond the horizon.",
-          "detail": "Its behavior changes with frequency, sunlight, season, geography, and solar activity."
-        },
         {
           "id": "002",
           "fact": "Ground-wave propagation follows the Earth's surface and is especially useful on lower frequencies.",
@@ -463,11 +713,6 @@
         }
       ],
       "Emergency Communications": [
-        {
-          "id": "001",
-          "fact": "In an emergency, pass the essential information first: who you are, where you are, what happened, and what help is needed.",
-          "detail": "Keep the initial report concise so the receiving station can quickly relay or act on it."
-        },
         {
           "id": "002",
           "fact": "A directed net uses a net control station to organize stations and traffic.",
@@ -510,93 +755,10 @@
         }
       ],
       "History": [
-        {
-          "id": "001",
-          "fact": "Radio amateurs were among the first to demonstrate reliable communication on wavelengths once considered too short for long-distance use.",
-          "detail": "Their experiments helped establish the usefulness of what later became the HF spectrum."
-        },
-        {
-          "id": "002",
-          "fact": "The ARRL was founded in 1914 to connect radio amateurs and relay messages.",
-          "detail": "It remains a major U.S. amateur-radio membership organization and publisher."
-        },
-        {
-          "id": "003",
-          "fact": "The first amateur satellites, OSCAR-1 and OSCAR-2, were launched in 1961 and demonstrated amateur radio from space.",
-          "detail": "OSCAR stands for Orbiting Satellite Carrying Amateur Radio."
-        },
-        {
-          "id": "004",
-          "fact": "Single-sideband voice became popular on HF because it uses spectrum and transmitter power more efficiently than conventional AM.",
-          "detail": "Its adoption transformed long-distance amateur voice operation in the mid-twentieth century."
-        },
-        {
-          "id": "005",
-          "fact": "Amateur radio operators have long participated in public-service communication during disasters and community events.",
-          "detail": "Their independent stations can provide supplemental links when normal systems are overloaded or unavailable."
-        },
-        {
-          "id": "007",
-          "fact": "The 2000-meter amateur band was among the earliest frequency allocations for radio amateurs in the United States.",
-          "detail": "Early amateurs often used wavelengths rather than frequencies to describe their operating bands."
-        },
-        {
-          "id": "008",
-          "fact": "Amateur television, often called ATV, has been used by radio amateurs to experiment with video transmission.",
-          "detail": "It reflects the amateur service's long tradition of technical experimentation beyond voice and Morse code."
-        },
-        {
-          "id": "009",
-          "fact": "Packet radio brought computer networking concepts to amateur radio using radio links.",
-          "detail": "It has supported messaging, position reporting, and data experiments in amateur service."
-        }
+
       ],
       "Satellite / Space Operations": [
-        {
-          "id": "001",
-          "fact": "An amateur satellite is often called an OSCAR, short for Orbiting Satellite Carrying Amateur Radio.",
-          "detail": "Many modern amateur satellites carry repeaters, linear transponders, or telemetry beacons."
-        },
-        {
-          "id": "002",
-          "fact": "A satellite's Doppler shift makes its received frequency change as it approaches and recedes from a station.",
-          "detail": "The effect is especially noticeable on UHF and microwave uplinks or downlinks."
-        },
-        {
-          "id": "003",
-          "fact": "A low-Earth-orbit amateur satellite is only above the horizon for a limited pass.",
-          "detail": "Pass-prediction software helps operators know when and where to point their antennas."
-        },
-        {
-          "id": "004",
-          "fact": "Satellite contacts require attention to both the uplink and downlink frequency.",
-          "detail": "Listen to the downlink so you can confirm that your signal is reaching the satellite without causing interference."
-        },
-        {
-          "id": "005",
-          "fact": "Satellite passbands are shared resources, so brief, efficient contacts let more stations participate.",
-          "detail": "Listen first and follow the conventions for that satellite or transponder."
-        },
-        {
-          "id": "006",
-          "fact": "Polarization can affect a satellite signal as it travels between the spacecraft and your antenna.",
-          "detail": "Circularly polarized antennas or adjustable polarization can help reduce signal fading on some passes."
-        },
-        {
-          "id": "007",
-          "fact": "A linear transponder receives one range of frequencies and retransmits it on another range.",
-          "detail": "Multiple stations can share it by keeping their individual signals narrow and properly spaced."
-        },
-        {
-          "id": "008",
-          "fact": "Satellite antennas may be mounted for azimuth and elevation movement to follow a pass.",
-          "detail": "For many strong, high-elevation passes, a hand-held directional antenna can also work well."
-        },
-        {
-          "id": "009",
-          "fact": "Satellite telemetry can report information such as a spacecraft's status, temperature, or power system behavior.",
-          "detail": "Amateurs may receive and decode telemetry to help satellite teams understand a spacecraft's condition."
-        }
+
       ]
     }
   }

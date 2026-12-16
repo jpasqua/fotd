@@ -41,6 +41,8 @@ Visitors get a randomly selected fact from the initial category, can switch free
 
 ## Facts and maintenance
 
+Count vetted and under-review facts separately with `scripts/count-facts` from the project directory. The script counts catalog entries, including any that the application would skip as invalid.
+
 Facts live in `data/facts.json`, grouped by category under `vetted` and `under_review`. The widget draws facts and categories only from `vetted`; move a fact into the corresponding vetted category when it is ready to appear. Category names are the labels displayed in the widget:
 
 ```json

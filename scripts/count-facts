@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Count entries in each fact catalog section."""
+
+import json
+from pathlib import Path
+import sys
+
+catalog_path = Path(__file__).resolve().parents[1] / "data" / "facts.json"
+try:
+    with catalog_path.open(encoding="utf-8") as source:
+        catalog = json.load(source)
+    counts = {}
+    for section in ("vetted", "under_review"):
+        categories = catalog[section]["category"]
+        if not isinstance(categories, dict) or not all(isinstance(items, list) for items in categories.values()):
+            raise ValueError(f"{section} categories must be arrays of facts")
+        counts[section] = sum(len(items) for items in categories.values())
+    print(f"Vetted facts: {counts['vetted']}")
+    print(f"Under review: {counts['under_review']}")
+except (OSError, ValueError, KeyError, TypeError) as exc:
+    print(f"Unable to count facts: {exc}", file=sys.stderr)
+    sys.exit(1)
