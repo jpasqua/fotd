@@ -2,9 +2,11 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
 .card { position: relative; max-width: 760px; min-height: 185px; margin: auto; padding: 14px 16px 32px; }
-h1 { margin: 0 0 11px; font-size: 1.2rem; }
+.heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; padding-right: 26px; margin-bottom: 11px; }
+h1 { margin: 0; font-size: 1.2rem; }
 a { color: var(--accent); } #refresh { white-space: nowrap; font-size: .92rem; }
 .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 10px; }
+.controls[hidden] { display: none; }
 .category-label { font-size: .86rem; font-weight: 600; }
 select { max-width: 100%; padding: 4px 26px 4px 7px; border: 1px solid color-mix(in srgb, var(--text) 40%, transparent); border-radius: 4px; background: var(--background); color: var(--text); font: inherit; }
 #fact-area { border-top: 1px solid color-mix(in srgb, var(--text) 20%, transparent); margin-top: 12px; }

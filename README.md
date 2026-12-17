@@ -40,12 +40,13 @@ Replace the URL with the actual deployment URL. The host page controls the ifram
 
 Optional query parameters:
 
-- `category` selects an initial category, such as `Antennas`. An absent or invalid category uses the first available category.
+- `category` selects an initial category, such as `Antennas`. An absent or invalid category selects a random available category.
+- `categories=no` hides the category selector and chooses facts from all categories. The default is `yes`; when hidden, `category` is ignored.
 - `background`, `text`, and `accent` set colors using six hexadecimal digits, without `#`. For example: `?background=ffffff&text=243746&accent=166d78`. Choose colors with adequate contrast, including accent text on the background.
 - `feedback` adds a **Suggest a fact or correction** link. It accepts an `https://`, `http://`, or `mailto:` URL. For example: `?feedback=https%3A%2F%2Fkr4ml.net%2Fcontact%2F`.
 - `imageonly=true` limits selection to facts with a valid local image. This is useful for testing, for example: `http://127.0.0.1:8001/?category=Antennas&imageonly=true`.
 
-Visitors get a randomly selected fact from the initial category, can switch freely between categories, and can use **New fact** to draw another fact in the selected category. All state remains only while the frame is open; reloading starts over.
+Visitors get a randomly selected fact from the initial category, can switch freely between categories, and can use **[refresh]** to draw another fact in the selected category. With `categories=no`, refresh draws from all categories. With `imageonly=true`, only categories with usable images are offered and only image-bearing facts are selected. All state remains only while the frame is open; reloading starts over.
 
 ## Facts and maintenance
 

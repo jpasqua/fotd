@@ -71,7 +71,7 @@ def categories(catalog=None):
     return list(dict.fromkeys(item["category"] for item in catalog))
 
 
-def choose_fact(category=None, previous=None, image_only=False):
+def choose_fact(category=None, previous=None, image_only=False, previous_category=None):
     catalog = facts()
     available_categories = categories(catalog)
     if category is not None and category not in available_categories:
@@ -82,7 +82,8 @@ def choose_fact(category=None, previous=None, image_only=False):
     if not choices:
         qualifier = " image-enabled" if image_only else ""
         raise ValueError(f"No usable{qualifier} facts are available.")
-    alternatives = [item for item in choices if item["id"] != previous]
+    alternatives = [item for item in choices if not (item["id"] == previous and
+                    (category is not None or previous_category is None or item["category"] == previous_category))]
     return secrets.choice(alternatives or choices)
 
 
@@ -104,14 +105,20 @@ def application(environ, start_response):
             body = (ROOT / "templates" / "image-view.html").read_bytes()
         elif path == "/api/categories":
             content_type = "application/json; charset=utf-8"
-            body = json.dumps({"categories": categories()}).encode()
+            image_only = query.get("imageonly", ["false"])[0].lower()
+            if image_only not in ("true", "false"):
+                raise ValueError("Invalid imageonly parameter.")
+            catalog = facts()
+            if image_only == "true":
+                catalog = [item for item in catalog if item["image"]]
+            body = json.dumps({"categories": categories(catalog)}).encode()
         elif path == "/api/fact":
             content_type = "application/json; charset=utf-8"
             category = query.get("category", [None])[0] or None
             image_only = query.get("imageonly", ["false"])[0].lower()
             if image_only not in ("true", "false"):
                 raise ValueError("Invalid imageonly parameter.")
-            body = json.dumps(choose_fact(category, query.get("previous", [None])[0], image_only == "true")).encode()
+            body = json.dumps(choose_fact(category, query.get("previous", [None])[0], image_only == "true", query.get("previous_category", [None])[0])).encode()
         elif path.startswith("/images/"):
             name = path.removeprefix("/images/")
             if "/" in name or not IMAGE_NAME.fullmatch(name):

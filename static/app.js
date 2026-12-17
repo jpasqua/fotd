@@ -15,7 +15,9 @@
   let requestId = 0;
 
   const feedbackUrl = params.get('feedback');
+  const showCategories = params.get('categories')?.toLowerCase() !== 'no';
   const imageonly = params.get('imageonly')?.toLowerCase() === 'true' ? 'true' : 'false';
+  document.getElementById('category-controls').hidden = !showCategories;
   if (feedbackUrl && /^(https?:\/\/|mailto:)/i.test(feedbackUrl)) {
     feedback.href = feedbackUrl;
     feedback.hidden = false;
@@ -34,9 +36,12 @@
     imageButton.hidden = true;
     imageButton.removeAttribute('href');
     const query = new URLSearchParams();
-    if (category.value) query.set('category', category.value);
+    if (showCategories && category.value) query.set('category', category.value);
     if (imageonly === 'true') query.set('imageonly', imageonly);
-    if (currentFact?.id) query.set('previous', currentFact.id);
+    if (currentFact?.id) {
+      query.set('previous', currentFact.id);
+      query.set('previous_category', currentFact.category);
+    }
     try {
       const response = await fetch(`api/fact?${query}`, { cache: 'no-store' });
       const data = await response.json();
@@ -73,12 +78,15 @@
   }
   async function setup() {
     try {
-      const response = await fetch('api/categories', { cache: 'no-store' });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Unable to load categories.');
-      data.categories.forEach(name => category.add(new Option(name, name)));
-      const requested = params.get('category');
-      if (requested && [...category.options].some(option => option.value === requested)) category.value = requested;
+      if (showCategories) {
+        const response = await fetch(`api/categories?imageonly=${imageonly}`, { cache: 'no-store' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Unable to load categories.');
+        if (!data.categories.length) throw new Error('No matching facts are available.');
+        data.categories.forEach(name => category.add(new Option(name, name)));
+        const requested = params.get('category');
+        category.value = data.categories.includes(requested) ? requested : data.categories[Math.floor(Math.random() * data.categories.length)];
+      }
       await loadFact();
     } catch (error) { renderError(error.message || 'Unable to load this widget.'); }
   }

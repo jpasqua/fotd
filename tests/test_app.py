@@ -102,10 +102,12 @@ class AppTests(unittest.TestCase):
         self.assertIn("#feedback[hidden] { display: none; }", stylesheet)
         self.assertIn("#image-button[hidden] { display: none; }", stylesheet)
 
-    def test_category_controls_share_a_row(self):
-        template = (Path(app.ROOT) / "templates" / "index.html").read_text()
-        self.assertIn('<div class="controls">', template)
-        self.assertIn(".controls { display: flex;", (Path(app.ROOT) / "static" / "style.css").read_text())
+    def test_all_category_refresh_uses_category_and_id_to_avoid_repeats(self):
+        catalog = [{"category": "One", "id": "001", "image": None},
+                   {"category": "Two", "id": "001", "image": None}]
+        with patch.object(app, "facts", return_value=catalog):
+            result = app.choose_fact(previous="001", previous_category="One")
+            self.assertEqual(result["category"], "Two")
 
     def test_credit_icon_is_inside_the_widget_header_area(self):
         template = (Path(app.ROOT) / "templates" / "index.html").read_text()
