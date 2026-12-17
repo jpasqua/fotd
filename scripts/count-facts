@@ -14,9 +14,16 @@ try:
         categories = catalog[section]["category"]
         if not isinstance(categories, dict) or not all(isinstance(items, list) for items in categories.values()):
             raise ValueError(f"{section} categories must be arrays of facts")
-        counts[section] = sum(len(items) for items in categories.values())
-    print(f"Vetted facts: {counts['vetted']}")
-    print(f"Under review: {counts['under_review']}")
+        counts[section] = {category: len(items) for category, items in categories.items()}
+    for section, title in (("vetted", "Vetted"), ("under_review", "Under review")):
+        print(f"{title}:")
+        for category, count in counts[section].items():
+            print(f"  {category}: {count}")
+        print()
+    print("Summary:")
+    print(f"  Vetted: {sum(counts['vetted'].values())}")
+    print(f"  Under review: {sum(counts['under_review'].values())}")
+    print(f"  Total: {sum(sum(categories.values()) for categories in counts.values())}")
 except (OSError, ValueError, KeyError, TypeError) as exc:
     print(f"Unable to count facts: {exc}", file=sys.stderr)
     sys.exit(1)

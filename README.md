@@ -4,8 +4,16 @@ A dependency-free Python WSGI application that serves an embeddable amateur-radi
 
 ## Run locally
 
+For a new local checkout, clone the public repository and enter the project directory:
+
 ```sh
-cd apps/fotd
+git clone https://github.com/jpasqua/fotd.git
+cd fotd
+```
+
+From an existing project checkout, start the application with:
+
+```sh
 python3 app.py
 ```
 
@@ -41,7 +49,7 @@ Visitors get a randomly selected fact from the initial category, can switch free
 
 ## Facts and maintenance
 
-Count vetted and under-review facts separately with `scripts/count-facts` from the project directory. The script counts catalog entries, including any that the application would skip as invalid.
+Count facts by category and review status with `scripts/count-facts` from the project directory. The script also shows totals for each section and the whole catalog. It counts catalog entries, including any that the application would skip as invalid.
 
 To regenerate the standing-wave animation, install Pillow in a local Python environment and run `python3 scripts/create-standing-wave.py data/standing-wave.gif`. The generator refuses to overwrite an existing file; supply a different output path when trying variations. Pillow is needed only for image generation, not for running the widget.
 
@@ -74,7 +82,7 @@ The catalog includes facts inspired by recurring concepts from U.S. amateur exam
 
 ## Namecheap Shared Hosting deployment
 
-As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger, with the application root outside the domain's document root. The following example uses `kr4ml.net`, `/fotd`, and `~/python_apps/kr4ml-fotd`; substitute the actual settings and repository URL as needed.
+As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger, with the application root outside the domain's document root. The following example uses `kr4ml.net`, `/fotd`, and `~/python_apps/kr4ml-fotd`; substitute the actual settings as needed.
 
 1. In cPanel **Domains**, add the domain if needed without sharing the primary domain's document root. Point it to Namecheap Web Hosting DNS and wait for it to resolve.
 2. In cPanel **Terminal**, clone the public repository outside the document root:
@@ -82,7 +90,7 @@ As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger
    ```sh
    mkdir -p ~/python_apps
    cd ~/python_apps
-   git clone <FOTD_REPOSITORY_URL> kr4ml-fotd
+   git clone https://github.com/jpasqua/fotd.git kr4ml-fotd
    ```
 
    This creates `~/python_apps/kr4ml-fotd`. If that directory already exists and is not empty, do not overwrite it; preserve its contents and reconcile them before cloning.

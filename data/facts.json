@@ -42,7 +42,10 @@
           "id": "007",
           "fact": "A local amateur radio club or ARES group can help you prepare to support emergency communications.",
           "detail": "A Technician license is enough to participate in many local VHF and UHF activities. Ask the group about its nets, equipment, training, and activation procedures. Exercises and public-service events provide practice setting up, relaying messages, and working with others before an emergency.",
-          "ref": {"url": "https://www.arrl.org/ares", "title": "about ARES"}
+          "ref": {
+            "url": "https://www.arrl.org/ares",
+            "title": "about ARES"
+          }
         },
         {
           "id": "008",
@@ -58,7 +61,10 @@
           "id": "010",
           "fact": "Winlink can exchange textual messages over radio, including when a local internet connection is unavailable.",
           "detail": "A station needs a compatible radio, computer or other supported device, software, and an appropriate radio path to another Winlink station. Set up your account and practice sending and receiving messages before you need the system.",
-          "ref": {"url": "https://winlink.org/", "title": "about Winlink"}
+          "ref": {
+            "url": "https://winlink.org/",
+            "title": "about Winlink"
+          }
         },
         {
           "id": "011",
@@ -69,7 +75,9 @@
           "id": "012",
           "fact": "Radio services such as MURS can complement amateur radio in a community emergency communications plan.",
           "detail": "In the United States, the Multi-Use Radio Service (MURS) provides five shared VHF channels for short-distance communication without an individual license. It may be useful for local communication among people who aren't amateur operators, including in rural communities. Use equipment certified for MURS, agree on channels in advance, and test coverage; amateur radios aren't automatically authorized for transmitting on MURS frequencies.",
-          "ref": {"url": "https://wiki.radioreference.com/index.php/Multi-Use_Radio_Service"}
+          "ref": {
+            "url": "https://wiki.radioreference.com/index.php/Multi-Use_Radio_Service"
+          }
         }
       ],
       "Antennas": [
@@ -114,7 +122,8 @@
           "fact": "A quarter-wave vertical antenna needs an effective electrical return path to operate efficiently.",
           "detail": "Radials or a counterpoise provide the return path for RF current and can significantly improve antenna performance. A vehicle-mounted vertical may use the metal body of the vehicle for this purpose, while a ground-mounted HF vertical typically uses wires laid on or buried beneath the ground. A ground rod alone is generally not an effective substitute for a radial system.",
           "ref": {
-            "url": "https://youtu.be/W5NEFxMq3oI?/", "title": "video deep dive"
+            "url": "https://youtu.be/W5NEFxMq3oI?/",
+            "title": "video deep dive"
           }
         },
         {
@@ -245,17 +254,17 @@
           "detail": "Oscillators are fundamental building blocks of radio equipment, generating transmit frequencies, local oscillator signals used in receivers, and timing references for digital circuits. Quartz crystals provide highly stable frequency references, while modern frequency synthesizers allow radios to generate many different frequencies from a single stable reference."
         },
         {
-          "id" : "009",
+          "id": "009",
           "fact": "A radio's battery runtime depends on its current consumption, battery capacity, and how much time you spend transmitting.",
           "detail": "Battery capacity is commonly expressed in amp-hours (Ah). A 10 Ah battery can theoretically supply 2 amps for 5 hours or 5 amps for 2 hours. Since radios typically draw considerably more current when transmitting than receiving, your operating habits can have a significant effect on battery life. Actual runtime also depends on battery chemistry, temperature, and the radio's minimum operating voltage."
         },
         {
-          "id" : "010",
+          "id": "010",
           "fact": "Lithium iron phosphate (LiFePO4) batteries are particularly well suited to portable amateur radio operation.",
           "detail": "A nominal 12.8-volt LiFePO4 battery is compatible with many radios designed for a 13.8-volt power supply. Compared with lead-acid batteries, LiFePO4 batteries are generally lighter for the same capacity, maintain a more consistent voltage during discharge, and withstand more charge cycles. Use a compatible charger and ensure that the battery can supply the radio's maximum transmit current."
         },
         {
-          "id" : "011",
+          "id": "011",
           "fact": "A battery should have a fuse in its positive power lead as close to the battery terminal as practical.",
           "detail": "Even a small battery can deliver extremely high current if its terminals or power leads are accidentally shorted. A properly rated fuse protects the wiring from overheating and potentially causing a fire. Choose wire and connectors that can safely handle the radio's maximum current consumption, and size the fuse accordingly."
         }
@@ -336,7 +345,8 @@
         {
           "id": "002",
           "fact": "Many amateur digital modes use a computer sound card as the interface between software and radio audio.",
-          "detail": "Correct audio levels are important; excessive drive can produce a distorted, wide signal."
+          "detail": "The radio's receive audio goes to the computer's audio input, and the computer's audio output feeds the radio's transmit audio input. Some radios provide both connections through a single USB cable; others use audio cables or an external interface. Transmit control (PTT) may use a USB or serial connection, a dedicated interface, or the radio's VOX function. Adjust audio levels carefully: excessive transmit drive can produce a distorted, wide signal.",
+          "image": "digimodes_connections.png"
         },
         {
           "id": "003",
@@ -414,6 +424,105 @@
             "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.115",
             "title": "the full rules"
           }
+        },
+        {
+          "id": "004",
+          "fact": "An unlicensed guest using your station may not be able to talk to every foreign station you can contact.",
+          "detail": "International third-party communications normally require an arrangement between the United States and the other station's country. Check the applicable arrangement before inviting an unlicensed guest to speak with a foreign station. Emergency and disaster-relief communications have a separate provision, and the rule also specifies identification requirements for international third-party exchanges.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.115",
+            "title": "FCC third-party communication rules"
+          }
+        },
+        {
+          "id": "005",
+          "fact": "Amateur radio generally cannot be used to conduct your employer's business.",
+          "detail": "FCC rules generally prohibit communications in which the station licensee or control operator has a financial interest, including communications on behalf of an employer. There are specific exceptions, including certain emergency preparedness drills; check their conditions rather than assuming all work-related traffic is permitted.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
+        },
+        {
+          "id": "006",
+          "fact": "You can occasionally tell other hams that you have amateur radio equipment for sale or trade.",
+          "detail": "The FCC permits notices about apparatus normally used in an amateur station, provided the activity is not conducted on a regular basis. This exception does not turn amateur frequencies into a general marketplace for unrelated goods or routine commercial sales.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
+        },
+        {
+          "id": "007",
+          "fact": "Amateur radio is generally not a private channel for encrypted conversations.",
+          "detail": "FCC rules generally prohibit messages encoded to obscure their meaning. Digital modes and ordinary data encoding are not necessarily encryption, but don't assume a digital signal is private. The rules provide limited exceptions, such as certain control commands for space stations and radio-controlled craft.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
+        },
+        {
+          "id": "008",
+          "fact": "Playing music over an amateur voice transmission is generally prohibited, even as background audio.",
+          "detail": "Keep a nearby broadcast radio or music player from being picked up by your microphone. The FCC rules contain narrow exceptions, but casual music playing is not ordinary amateur voice communication.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
+        },
+        {
+          "id": "009",
+          "fact": "A ham station is not a general-purpose broadcast station.",
+          "detail": "Amateur stations generally may not broadcast or make one-way transmissions, but the rules specifically allow certain one-way transmissions, including brief station adjustments, calls to establish contact, Morse code practice, and information bulletins. Check the rules before planning a one-way transmission.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.111",
+            "title": "FCC authorized transmissions"
+          }
+        },
+        {
+          "id": "010",
+          "fact": "A brief on-air test still needs proper station identification.",
+          "detail": "The FCC permits brief transmissions to adjust a station, but it does not permit unidentified signals. When checking a radio or antenna on the air, transmit only as needed and identify according to the station identification rules. A suitable dummy load can be used for many transmitter tests without radiating a signal.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.119",
+            "title": "FCC station identification rules"
+          }
+        },
+        {
+          "id": "011",
+          "fact": "No amateur station has exclusive ownership of a frequency.",
+          "detail": "Even if a net or group regularly meets on a frequency, operators must cooperate in selecting channels and making effective use of the bands. Listen before transmitting, and if a frequency is occupied, find a clear alternative.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.101",
+            "title": "FCC general operating standards"
+          }
+        },
+        {
+          "id": "012",
+          "fact": "A repeater can be restricted to specific users, even though amateur frequencies are shared.",
+          "detail": "The FCC permits a repeater to limit which stations may use it. Before using an unfamiliar repeater, check its published access policy and operating practices; being able to hear it or access it with a tone does not necessarily mean it is open to everyone.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-C/section-97.205",
+            "title": "FCC repeater rules"
+          }
+        },
+        {
+          "id": "013",
+          "fact": "Stations handling emergency communications have priority on amateur frequencies.",
+          "detail": "If you hear actual emergency traffic, stop transmitting and keep the frequency clear unless you can assist. FCC rules require control operators to give priority to emergency communications; the rule also specifies an exception involving RACES training drills and tests.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.101",
+            "title": "FCC general operating standards"
+          }
+        },
+        {
+          "id": "014",
+          "fact": "FCC amateur radio rules do not specifically ban discussing religion or politics, but they do prohibit obscene or indecent language.",
+          "detail": "A respectful conversation about either subject is not prohibited simply because of its topic. Part 97 specifically prohibits obscene or indecent words or language; other federal law also addresses profane language over radio. Avoid profanity, and remember that advice to steer clear of controversial subjects is an operating convention, not a blanket FCC ban on those topics.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
         }
       ],
       "Propagation": [
@@ -421,7 +530,10 @@
           "id": "001",
           "fact": "A solar flare can disturb the ionosphere and temporarily degrade HF radio communication.",
           "detail": "The effect is strongest on the sunlit side and may last from minutes to hours. Many sites provide \"space weather\" information.",
-          "ref": { "url": "https://www.solarham.com", "title": "solarham" }
+          "ref": {
+            "url": "https://www.solarham.com",
+            "title": "solarham"
+          }
         },
         {
           "id": "002",
@@ -454,7 +566,10 @@
           "fact": "For a given skywave communication path, there is a range of frequencies that can be used effectively, bounded by the Lowest Usable Frequency (LUF) and Maximum Usable Frequency (MUF).",
           "detail": "Below the LUF, signals are absorbed by the ionosphere to the point where reliable communication becomes difficult. Above the MUF, signals pass through the ionosphere rather than being bent back toward Earth. Both limits change with time of day, season, solar activity, and the location of the stations. Choosing a band somewhat below the MUF often provides good long-distance communication.",
           "image": "muf_luf.png",
-          "ref": { "url": "https://www.qsl.net/4x4xm/Propagation/MUF-Propagation-Map.htm", "title": "muf map" }
+          "ref": {
+            "url": "https://www.qsl.net/4x4xm/Propagation/MUF-Propagation-Map.htm",
+            "title": "muf map"
+          }
         },
         {
           "id": "007",
@@ -469,13 +584,17 @@
           "id": "008",
           "fact": "A quiet 80-meter band during the day doesn't necessarily mean your antenna has stopped working.",
           "detail": "Sunlight creates ionization in the lower ionosphere's D region, which absorbs HF signals and generally has a greater effect on lower frequencies. As darkness reduces this absorption, 80 meters often improves for longer-distance contacts. If the band seems unproductive during the day, try another band and check again after sunset.",
-          "ref": { "url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/8312011.pdf" }
+          "ref": {
+            "url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/8312011.pdf"
+          }
         },
         {
           "id": "009",
           "fact": "Propagation beacons let you check whether signals are reaching you from different parts of the world.",
           "detail": "The NCDXF/IARU International Beacon Project transmits a repeating sequence on 20, 17, 15, 12, and 10 meters. Listen on a beacon frequency and use the online schedule to identify the station you hear. Comparing reception on different bands can help you choose where to call, although hearing a beacon doesn't guarantee a two-way contact.",
-          "ref": { "url": "https://www.ncdxf.org/beacon/" }
+          "ref": {
+            "url": "https://www.ncdxf.org/beacon/"
+          }
         },
         {
           "id": "010",
@@ -509,7 +628,8 @@
           "fact": "Using the minimum transmit power needed for reliable communication is both good etiquette and an FCC requirement.",
           "detail": "More power isn't always better. Excessive power can cause unnecessary interference to other stations, increase the likelihood of interference to nearby electronics, and waste energy. If you're reaching a local repeater reliably with 5 watts, there's little reason to use 50 watts.",
           "ref": {
-            "url": "https://www.law.cornell.edu/cfr/text/47/97.313", "title": "the regulation"
+            "url": "https://www.law.cornell.edu/cfr/text/47/97.313",
+            "title": "the regulation"
           }
         },
         {
@@ -624,7 +744,8 @@
           "fact": "A repeater receives on one frequency and retransmits on another. The difference between these frequencies is called the repeater offset.",
           "detail": "A 600 kHz offset is standard on 2-meter. For example, a 2-meter repeater with an output frequency of 146.940 MHz might have a negative 600 kHz offset, meaning it receives on 146.340 MHz. Your radio listens on the output frequency and automatically switches to the input frequency when you transmit. Use a repeater directory (e.g. RepeaterBook) to find frequencies, offsets, and access tones.",
           "ref": {
-            "url": "https://www.repeaterbook.com/", "title": "repeaterbook"
+            "url": "https://www.repeaterbook.com/",
+            "title": "repeaterbook"
           }
         },
         {
@@ -648,7 +769,8 @@
           "fact": "When an HF band seems quiet, try another band rather than assuming propagation conditions are poor everywhere.",
           "detail": "Ionospheric conditions change with time of day, season, and solar activity. Higher-frequency bands, such as 10 and 15 meters, often support long-distance communication during daylight, while lower-frequency bands, such as 40 and 80 meters, can be particularly effective at night. Online tools such as PSK Reporter let you see which bands are currently supporting distant contacts.",
           "ref": {
-            "url": "https://pskreporter.info/pskmap.html", "title": "unlock your repeater"
+            "url": "https://pskreporter.info/pskmap.html",
+            "title": "unlock your repeater"
           }
         },
         {
@@ -674,7 +796,8 @@
           "fact": "A frequency that your radio can receive is not necessarily one on which you are authorized to transmit.",
           "detail": "Before transmitting, verify that your frequency, operating mode, and power level are appropriate for your license privileges. When operating near a band edge, remember that your entire transmitted signal must remain within the permitted frequency range, not just the frequency shown on your radio's display. Keep a copy of the amateur radio band chart handy.",
           "ref": {
-            "url": "https://www.arrl.org/files/file/Regulatory/Band%20Chart/Hambands4_Color_11x8_5.pdf", "title": "band plan"
+            "url": "https://www.arrl.org/files/file/Regulatory/Band%20Chart/Hambands4_Color_11x8_5.pdf",
+            "title": "band plan"
           }
         },
         {
@@ -777,70 +900,41 @@
       ]
     }
   },
-
-
-
-
-
-
-
-
-
-
-
-
   "under_review": {
     "category": {
       "Radios": [
+
       ],
       "Antennas": [
+
       ],
       "Electronics / RF": [
+
       ],
       "Rules and Regulations": [
-        {
-          "id": "001",
-          "fact": "In the United States, amateur stations generally identify with their assigned call sign at least every 10 minutes during a communication and at its end.",
-          "detail": "Always consult the current FCC Part 97 rules for the exact requirements that apply to your operation."
-        },
-        {
-          "id": "002",
-          "fact": "Amateur operators are responsible for controlling their transmitted signals and avoiding harmful interference.",
-          "detail": "This includes using appropriate frequency, emission, power, and operating practice."
-        },
-        {
-          "id": "005",
-          "fact": "A control operator must ensure that an amateur station is operated in accordance with its authorization.",
-          "detail": "Know who is the control operator whenever someone else is using your station."
-        },
-        {
-          "id": "006",
-          "fact": "Band plans are voluntary operating agreements, distinct from binding FCC regulations.",
-          "detail": "Following them promotes compatibility between activities such as weak-signal work, repeaters, and digital modes."
-        },
-        {
-          "id": "008",
-          "fact": "Amateur stations must not deliberately interfere with other radio communications.",
-          "detail": "If your signal causes a problem, cooperate in identifying and resolving the cause."
-        },
-        {
-          "id": "009",
-          "fact": "Local restrictions, such as antenna covenants or land-use rules, can exist in addition to federal amateur-radio regulations.",
-          "detail": "Check the rules that apply to your specific property before installing an antenna system."
-        }
+
       ],
       "Etiquette": [
+
       ],
       "Practical Operating Knowledge": [
+
       ],
       "Digital Modes": [
+
       ],
       "Propagation": [
+
       ],
       "Emergency Communications": [
+
       ],
-      "History": [ ],
-      "Satellite / Space Operations": [ ]
+      "History": [
+
+      ],
+      "Satellite / Space Operations": [
+
+      ]
     }
   }
 }
