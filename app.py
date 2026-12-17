@@ -100,6 +100,8 @@ def application(environ, start_response):
     try:
         if path in ("", "/"):
             body = (ROOT / "templates" / "index.html").read_bytes()
+        elif path == "/image-view":
+            body = (ROOT / "templates" / "image-view.html").read_bytes()
         elif path == "/api/categories":
             content_type = "application/json; charset=utf-8"
             body = json.dumps({"categories": categories()}).encode()
@@ -119,7 +121,7 @@ def application(environ, start_response):
                 raise FileNotFoundError
             body = image_path.read_bytes()
             content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
-        elif path in ("/static/app.js", "/static/style.css"):
+        elif path in ("/static/app.js", "/static/style.css", "/static/image-view.js"):
             body = (ROOT / path.lstrip("/")).read_bytes()
             content_type = "text/javascript; charset=utf-8" if path.endswith(".js") else "text/css; charset=utf-8"
         else:

@@ -11,15 +11,9 @@ select { max-width: 100%; padding: 4px 26px 4px 7px; border: 1px solid color-mix
 #fact { margin: 13px 0 6px; font-size: 1.06rem; font-weight: 600; }
 #detail { margin: 0; }
 .reference { font-size: .85em; }
-#image-container { position: relative; width: fit-content; max-width: 100%; margin: 12px 0 0; }
-#image-container[hidden] { display: none; }
-#image-button { display: block; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+#image-button { display: block; width: fit-content; max-width: 100%; margin: 12px 0 0; cursor: zoom-in; }
 #image-button[hidden] { display: none; }
 #fact-image { display: block; width: 160px; max-width: 100%; max-height: 105px; border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); border-radius: 4px; object-fit: contain; }
-#image-button.image-expanded { width: 100%; cursor: zoom-out; }
-#image-button.image-expanded #fact-image { width: auto; max-width: 100%; max-height: none; }
-#open-image { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--text); border-radius: 4px; background: var(--background); color: var(--text); font-size: 20px; line-height: 1; text-decoration: none; }
-#open-image[hidden] { display: none; }
 #feedback { display: inline-block; margin-top: 14px; font-size: .9rem; }
 #feedback[hidden] { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -65,20 +65,34 @@ class AppTests(unittest.TestCase):
         self.assertEqual(json.loads(body)["category"], "Antennas")
 
     def test_fact_image_is_included_and_served(self):
-        fact = next(item for item in app.facts() if item["category"] == "Antennas" and item["id"] == "010")
-        self.assertEqual(fact["image"], "antenna_takeoff_angles.jpg")
-        status, body = self.request("/images/antenna_takeoff_angles.jpg")
-        self.assertEqual(status[0], "200 OK")
-        self.assertTrue(body)
-        status, _ = self.request("/images/../facts.json")
-        self.assertEqual(status[0], "404 Not Found")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "facts.json"
+            path.write_text(json.dumps({"vetted": {"category": {"Test": [{"id": "001", "fact": "Illustrated fact", "image": "example.png"}]}}, "under_review": {"category": {}}}))
+            (path.parent / "example.png").write_bytes(b"image bytes")
+            with patch.object(app, "FACTS_PATH", path):
+                status, body = self.request("/api/fact", "category=Test")
+                self.assertEqual(json.loads(body)["image"], "example.png")
+                status, body = self.request("/images/example.png")
+                self.assertEqual(status[0], "200 OK")
+                self.assertEqual(body, b"image bytes")
+                status, _ = self.request("/images/../facts.json")
+                self.assertEqual(status[0], "404 Not Found")
 
     def test_image_only_selects_an_image_enabled_fact(self):
-        fact = app.choose_fact("Antennas", image_only=True)
-        self.assertEqual(fact["id"], "010")
-        status, body = self.request("/api/fact", "category=Antennas&imageonly=true")
-        self.assertEqual(status[0], "200 OK")
-        self.assertEqual(json.loads(body)["image"], "antenna_takeoff_angles.jpg")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "facts.json"
+            path.write_text(json.dumps({"vetted": {"category": {"Test": [
+                {"id": "001", "fact": "No image"},
+                {"id": "002", "fact": "Has image", "image": "example.png"},
+                {"id": "003", "fact": "Missing image", "image": "missing.png"}
+            ]}}, "under_review": {"category": {}}}))
+            (path.parent / "example.png").write_bytes(b"image bytes")
+            with patch.object(app, "FACTS_PATH", path):
+                fact = app.choose_fact("Test", image_only=True)
+                self.assertEqual(fact["id"], "002")
+                status, body = self.request("/api/fact", "category=Test&imageonly=true")
+                self.assertEqual(status[0], "200 OK")
+                self.assertEqual(json.loads(body)["image"], "example.png")
         status, body = self.request("/api/fact", "imageonly=perhaps")
         self.assertEqual(status[0], "400 Bad Request")
         self.assertIn("Invalid imageonly", json.loads(body)["error"])

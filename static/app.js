@@ -9,8 +9,6 @@
   const factText = document.getElementById('fact');
   const detail = document.getElementById('detail');
   const imageButton = document.getElementById('image-button');
-  const imageContainer = document.getElementById('image-container');
-  const openImage = document.getElementById('open-image');
   const factImage = document.getElementById('fact-image');
   const feedback = document.getElementById('feedback');
   let currentFact = null;
@@ -27,8 +25,6 @@
     factText.textContent = message;
     detail.hidden = true;
     imageButton.hidden = true;
-    imageContainer.hidden = true;
-    openImage.hidden = true;
   }
   async function loadFact() {
     const token = ++requestId;
@@ -36,11 +32,7 @@
     factText.textContent = 'Loading a fact…';
     detail.hidden = true;
     imageButton.hidden = true;
-    imageContainer.hidden = true;
-    openImage.hidden = true;
-    openImage.removeAttribute('href');
-    imageButton.classList.remove('image-expanded');
-    imageButton.setAttribute('aria-expanded', 'false');
+    imageButton.removeAttribute('href');
     const query = new URLSearchParams();
     if (category.value) query.set('category', category.value);
     if (imageonly === 'true') query.set('imageonly', imageonly);
@@ -66,11 +58,9 @@
       detail.hidden = !data.detail && !data.ref;
       if (data.image) {
         factImage.src = `images/${encodeURIComponent(data.image)}`;
-        openImage.href = factImage.src;
+        imageButton.href = factImage.src;
         factImage.alt = `Illustration for: ${data.fact}`;
         imageButton.hidden = false;
-        imageContainer.hidden = false;
-        imageButton.setAttribute('aria-label', 'Expand fact image');
       } else {
         factImage.removeAttribute('src');
         factImage.alt = '';
@@ -94,11 +84,24 @@
   }
   category.addEventListener('change', () => { currentFact = null; loadFact(); });
   document.getElementById('refresh').addEventListener('click', event => { event.preventDefault(); loadFact(); });
-  imageButton.addEventListener('click', () => {
-    const expanded = imageButton.classList.toggle('image-expanded');
-    imageButton.setAttribute('aria-expanded', String(expanded));
-    imageButton.setAttribute('aria-label', expanded ? 'Collapse fact image' : 'Expand fact image');
-    openImage.hidden = !expanded;
+  imageButton.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const popupUrl = new URL('image-view', location.href);
+    popupUrl.searchParams.set('image', currentFact.image);
+    // Leave space for viewer padding and window chrome; never enlarge the image.
+    const maxWidth = Math.min(1000, Math.max(1, Math.floor((screen.availWidth || 2000) / 2)));
+    const maxHeight = Math.min(800, Math.max(1, Math.floor((screen.availHeight || 1600) / 2)));
+    const naturalWidth = factImage.naturalWidth || 800;
+    const naturalHeight = factImage.naturalHeight || 600;
+    const scale = Math.min(1, Math.max(1, maxWidth - 32) / naturalWidth,
+                           Math.max(1, maxHeight - 32) / naturalHeight);
+    const width = Math.min(maxWidth, Math.max(200, Math.ceil(naturalWidth * scale) + 32));
+    const height = Math.min(maxHeight, Math.max(200, Math.ceil(naturalHeight * scale) + 32));
+    const popup = window.open(popupUrl.href, '_blank', `popup,width=${width},height=${height}`);
+    if (popup) {
+      popup.opener = null;
+      event.preventDefault();
+    }
   });
   setup();
 })();
