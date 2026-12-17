@@ -4,8 +4,8 @@
       "Emergency Communications": [
         {
           "id": "001",
-          "fact": "SKYWARN volunteers report hazardous weather to the National Weather Service.",
-          "detail": "Trained spotters provide local, on-the-ground observations that help forecasters issue and improve warnings. Training is free and typically takes about two hours.",
+          "fact": "SKYWARN spotters help the National Weather Service by reporting hazardous weather, and amateur radio is one way those reports can be relayed.",
+          "detail": "During severe weather, local amateur radio nets may collect reports of conditions such as hail, damaging winds, or flooding and pass them to the National Weather Service. Listen for net instructions and report what you observed, where it occurred, and when it happened. Check with your local National Weather Service office or radio club for training, reporting criteria, and net frequencies, which vary by area. Always put your own safety first.",
           "ref": {
             "url": "https://www.weather.gov/skywarn/"
           }
