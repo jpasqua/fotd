@@ -328,6 +328,30 @@
           "fact": "An antenna tuner can lower the SWR seen by your radio without fixing the mismatch at the antenna.",
           "detail": "A tuner near the radio adjusts the impedance presented to the transmitter. It can help the radio deliver power, but the SWR and associated loss in the feed line between the tuner and antenna remain. Think of it like this: the signal is still sloshing back and forth between the antenna and the tuner, but the tuner keeps most or all of that mismatch from showing up at the transmitter.",
           "ref": {"url": "https://www.arrl.org/more-about-antenna-tuners", "title": "more about antenna tuners"}
+        },
+        {
+          "id": "017",
+          "fact": "A radio's input power and supply voltage can help you estimate how much current it draws.",
+          "detail": "We can rearrange the power formula (P = I  × E) to do this. A radio drawing 60 watts of power from a 12-volt supply draws about 5 amps: I = P ÷ E, or 60 ÷ 12. Use the radio's electrical input power for this calculation, not its RF output power. The RF power out is always less than the electrical power in because your radio (or any electronic device) is not 100% efficient.",
+          "image": "ohm_power.png"
+        },
+        {
+          "id": "018",
+          "fact": "Resistance in power cables and connections can cause your radio's voltage to drop when you transmit.",
+          "detail": "A radio typically draws more current on transmit because it has to send out power. This increases the voltage lost in its power leads. Using Ohm's Law, E = I × R, 10 amps through a total resistance of 0.1 ohm produces a 1-volt drop. If the voltage at the radio falls too low, the radio may reduce power, reset, or shut down.",
+          "image": "ohm_power.png"
+        },
+        {
+          "id": "019",
+          "fact": "A poor power connection can get hot when your radio transmits.",
+          "detail": "Resistance turns some electrical power into heat. Clean, tight connections and properly sized wire help limit voltage drop and heating. We can calculate how much energey we're losing by combining the power formula (P = I  × E) and Ohm's Law (E = I × R) to get P = I² × R. At 10 amps, a connection with 0.1 ohm of resistance dissipates 10 watts (10² × 0.1).",
+          "image": "ohm_power.png"
+        },
+        {
+          "id": "020",
+          "fact": "Ohm's Law and the power formula can help you choose a resistor with an adequate power rating.",
+          "detail": "A resistor turns electrical power into heat, so it must be able to handle the power it dissipates. We can rearrange Ohm's Law (E = I × R) to calculate the current through it. A 6-ohm resistor connected across 12 volts draws 2 amps: I = E ÷ R, or 12 ÷ 6. Using the power formula (P = I × E), it dissipates 24 watts (2 × 12). Choose a resistor rated comfortably above 24 watts and provide suitable cooling. This example assumes the resistance remains approximately constant.",
+          "image": "ohm_power.png"
         }
       ],
       "Instruments and Measurements": [
@@ -1038,6 +1062,12 @@
           "detail": "Hams may take a radio along on vacation or organize a team to reach a remote island where few operators get on the air. Getting there, arranging permission, and setting up antennas and power can be an adventure in itself. For hams listening at home, contacting the expedition can be just as exciting, especially when it offers a rare location for an operating award.",
           "ref": {"url": "https://en.wikipedia.org/wiki/DX-pedition", "title": "DXpeditions"},
           "image": "dxpeditions_map.png"
+        },
+        {
+          "id": "023",
+          "fact": "A battery's capacity and your station's average current draw can help you estimate operating time.",
+          "detail": "Divide the battery's capacity in amp-hours (Ah) by your station's average current draw in amps. Consider a radio drawing an average of 2 amps. A 20 Ah battery would ideally run it for about 10 hours (20 ÷ 2). Batteries may also be rated in watt-hours (Wh), either alongside or instead of amp-hours. Actual runtime depends on the battery, temperature, and other equipment drawing power, so allow some margin and test your setup.",
+          "image": "battery_runtime.png"
         }
       ],
       "POTA": [
@@ -1178,30 +1208,7 @@
 
       ],
       "Electronics / RF": [
-        {
-          "id": "017",
-          "fact": "A radio's input power and supply voltage can help you estimate how much current it draws.",
-          "detail": "We can rearrange the power formula (P = I  × E) to do this. A radio drawing 60 watts of power from a 12-volt supply draws about 5 amps: I = P ÷ E, or 60 ÷ 12. Use the radio's electrical input power for this calculation, not its RF output power. The RF power out is always less than the electrical power in because your radio (or any electronic device) is not 100% efficient.",
-          "image": "ohm_power.png"
-        },
-        {
-          "id": "018",
-          "fact": "Resistance in power cables and connections can cause your radio's voltage to drop when you transmit.",
-          "detail": "A radio typically draws more current on transmit because it has to send out power. This increases the voltage lost in its power leads. Using Ohm's Law, E = I × R, 10 amps through a total resistance of 0.1 ohm produces a 1-volt drop. If the voltage at the radio falls too low, the radio may reduce power, reset, or shut down.",
-          "image": "ohm_power.png"
-        },
-        {
-          "id": "019",
-          "fact": "A poor power connection can get hot when your radio transmits.",
-          "detail": "Resistance turns some electrical power into heat. Clean, tight connections and properly sized wire help limit voltage drop and heating. We can calculate how much energey we're losing by combining the power formula (P = I  × E) and Ohm's Law (E = I × R) to get P = I² × R. At 10 amps, a connection with 0.1 ohm of resistance dissipates 10 watts (10² × 0.1).",
-          "image": "ohm_power.png"
-        },
-        {
-          "id": "020",
-          "fact": "Ohm's Law and the power formula can help you choose a resistor with an adequate power rating.",
-          "detail": "A resistor turns electrical power into heat, so it must be able to handle the power it dissipates. We can rearrange Ohm's Law (E = I × R) to calculate the current through it. A 6-ohm resistor connected across 12 volts draws 2 amps: I = E ÷ R, or 12 ÷ 6. Using the power formula (P = I × E), it dissipates 24 watts (2 × 12). Choose a resistor rated comfortably above 24 watts and provide suitable cooling. This example assumes the resistance remains approximately constant.",
-          "image": "ohm_power.png"
-        }
+
       ],
       "Rules and Regulations": [
 
@@ -1210,12 +1217,7 @@
 
       ],
       "Practical Operating Knowledge": [
-        {
-          "id": "023",
-          "fact": "A battery's capacity and your station's average current draw can help you estimate operating time.",
-          "detail": "Divide the battery's capacity in amp-hours (Ah) by your station's average current draw in amps. Consider a radio drawing an average of 2 amps. A 20 Ah battery would ideally run it for about 10 hours (20 ÷ 2). Batteries may also be rated in watt-hours (Wh), either alongside or instead of amp-hours. Actual runtime depends on the battery, temperature, and other equipment drawing power, so allow some margin and test your setup.",
-          "image": "battery_runtime.png"
-        }
+
       ],
       "Digital Modes": [
 

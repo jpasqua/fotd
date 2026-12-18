@@ -1,83 +1,63 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FOTD Embed Test</title>
+  <title>Ham Fact of the Day Embed Examples</title>
   <style>
-  body {
-    margin: 0;
-    font: 16px/1.5 system-ui, sans-serif;
-    background: #edf3f2;
-    color: #263d42;
-  }
-
-  header {
-    background: #174e59;
-    color: white;
-    padding: 1rem 1.5rem;
-  }
-
-  header strong {
-    font-size: 1.3rem;
-  }
-
-  main {
-    max-width: 1100px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-  }
-
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-    gap: 2rem;
-  }
-
-  .widget {
-    align-self: start;
-    border: 1px solid #b8cecb;
-    border-radius: 8px;
-    overflow: hidden;
-    background: white;
-  }
-
-  iframe {
-    display: block;
-    width: 100%;
-    height: 300px;
-    border: 0;
-  }
-
-  @media (max-width:700px) {
-    .layout {
-      grid-template-columns: 1fr;
-    }
-
-    iframe {
-      height: 330px;
-    }
-  }
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #edf3f2; color: #263d42; }
+    header { background: #174e59; color: white; padding: 1rem 1.5rem; }
+    header strong { font-size: 1.3rem; }
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { margin-bottom: .3rem; }
+    .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .example { align-self: start; background: white; border: 1px solid #b8cecb; border-radius: 8px; overflow: hidden; }
+    .description { padding: 1rem 1.25rem; }
+    .description h2 { font-size: 1.15rem; margin: 0 0 .3rem; }
+    .description p { margin: .3rem 0; }
+    iframe { display: block; width: 100%; height: 390px; border: 0; border-top: 1px solid #dce8e6; }
+    details { border-top: 1px solid #dce8e6; padding: .75rem 1.25rem; }
+    summary { cursor: pointer; font-weight: 600; }
+    pre { overflow-x: auto; padding: .75rem; background: #f1f6f5; font-size: .8rem; }
+    code { overflow-wrap: anywhere; }
+    @media (max-width: 750px) { .examples { grid-template-columns: 1fr; } }
   </style>
 </head>
-
 <body>
   <header><strong>Example Amateur Radio Site</strong></header>
-  <main class="layout">
-    <section>
-      <h1>Welcome</h1>
-      <p>This mock page shows how the fact widget can appear alongside a site's own content.</p>
-      <p>Try changing the category and selecting New fact. The example also supplies a feedback URL; replace it with the site's real contact form or mailbox before publishing.</p>
-    </section>
-    <aside class="widget">
-    	<!-- iframe
-    		src="http://127.0.0.1:8000/?category=Propagation&amp;feedback=mailto%3Afeedback%40example.net%3Fsubject%3DHam%2520Fact%2520feedback" title="Ham Fact of the Day"></iframe -->
-    	<iframe
-    		src="http://127.0.0.1:8000/?category=Propagation&amp;feedback=https%3A%2F%2Fkr4ml.net%2Fabout.html%3Fsubject%3DFOTD%2520Suggestion%23contact-us" title="Ham Fact of the Day">
-    	</iframe>
-    </aside>
+  <main>
+    <h1>Ham Fact of the Day</h1>
+    <p>These live examples show a few ways to embed the widget. Use <strong>[refresh]</strong> to see another fact. The examples use the widget at <code>https://kr4ml.net/fotd/</code>.</p>
+    <div class="examples">
+      <section class="example">
+        <div class="description"><h2>Default widget</h2><p>Starts in a random category and lets visitors choose another.</p></div>
+        <iframe src="https://kr4ml.net/fotd/" title="Default Ham Fact of the Day"></iframe>
+        <details><summary>Embed code</summary><pre><code>&lt;iframe src="https://kr4ml.net/fotd/"
+  title="Ham Fact of the Day" width="100%" height="390"
+  style="border: 0;"&gt;&lt;/iframe&gt;</code></pre></details>
+      </section>
+      <section class="example">
+        <div class="description"><h2>Start with a category</h2><p>Opens in Propagation, with a feedback link. Visitors can still choose other categories.</p></div>
+        <iframe src="https://kr4ml.net/fotd/?category=Propagation&amp;feedback=mailto%3Afeedback%40example.net%3Fsubject%3DHam%2520Fact%2520feedback" title="Ham Fact of the Day starting with Propagation"></iframe>
+        <details><summary>Embed code</summary><pre><code>&lt;iframe src="https://kr4ml.net/fotd/?category=Propagation&amp;amp;feedback=mailto%3Afeedback%40example.net%3Fsubject%3DHam%2520Fact%2520feedback"
+  title="Ham Fact of the Day" width="100%" height="390"
+  style="border: 0;"&gt;&lt;/iframe&gt;</code></pre><p>Replace the example email address with your own feedback destination.</p></details>
+      </section>
+      <section class="example">
+        <div class="description"><h2>Hide the category selector</h2><p>Chooses from all categories on load and each time the visitor refreshes.</p></div>
+        <iframe src="https://kr4ml.net/fotd/?categories=no" title="Ham Fact of the Day without category selector"></iframe>
+        <details><summary>Embed code</summary><pre><code>&lt;iframe src="https://kr4ml.net/fotd/?categories=no"
+  title="Ham Fact of the Day" width="100%" height="390"
+  style="border: 0;"&gt;&lt;/iframe&gt;</code></pre></details>
+      </section>
+      <section class="example">
+        <div class="description"><h2>Custom colors</h2><p>Match the widget to a site's colors while retaining the category selector.</p></div>
+        <iframe src="https://kr4ml.net/fotd/?background=faf4e8&amp;text=332d25&amp;accent=87421f" title="Ham Fact of the Day with custom colors"></iframe>
+        <details><summary>Embed code</summary><pre><code>&lt;iframe src="https://kr4ml.net/fotd/?background=faf4e8&amp;amp;text=332d25&amp;amp;accent=87421f"
+  title="Ham Fact of the Day" width="100%" height="390"
+  style="border: 0;"&gt;&lt;/iframe&gt;</code></pre></details>
+      </section>
+    </div>
   </main>
 </body>
-
 </html>
