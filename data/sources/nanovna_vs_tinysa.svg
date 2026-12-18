@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" width="23.61111in" height="17in" version="1.1" viewBox="0 0 1700 1224">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0, .st1 {
+        fill: #a94806;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7 {
+        font-weight: 700;
+      }
+
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8, .st9 {
+        isolation: isolate;
+      }
+
+      .st0, .st1, .st2, .st3, .st5, .st6, .st7 {
+        font-family: Arial-BoldMT, Arial;
+      }
+
+      .st0, .st3, .st6, .st8 {
+        font-size: 25px;
+      }
+
+      .st1, .st7 {
+        font-size: 27px;
+      }
+
+      .st10 {
+        fill: #e6f3ff;
+        stroke: #a8cce8;
+      }
+
+      .st10, .st11, .st12, .st13 {
+        stroke-width: 2px;
+      }
+
+      .st14 {
+        stroke: #c8d9e7;
+        stroke-width: 1.4px;
+      }
+
+      .st11 {
+        fill: #fff5ce;
+        stroke: #e9cc78;
+      }
+
+      .st2 {
+        font-size: 44px;
+      }
+
+      .st2, .st15, .st5 {
+        fill: #fff;
+      }
+
+      .st16 {
+        fill: #08264e;
+      }
+
+      .st12 {
+        fill: #fff1df;
+        stroke: #efc28d;
+      }
+
+      .st13 {
+        fill: none;
+        stroke: #b0c9dd;
+      }
+
+      .st17 {
+        fill: #e2f1fd;
+      }
+
+      .st18, .st6, .st7 {
+        fill: #075da2;
+      }
+
+      .st3 {
+        fill: #152c43;
+      }
+
+      .st4 {
+        fill: #ff5a3f;
+        font-family: Arial-BoldItalicMT, Arial;
+        font-size: 22px;
+        font-style: italic;
+      }
+
+      .st5 {
+        font-size: 29px;
+      }
+
+      .st19 {
+        fill: #f0f7fc;
+      }
+
+      .st8, .st9 {
+        fill: #23364a;
+        font-family: ArialMT, Arial;
+      }
+
+      .st9 {
+        font-size: 24px;
+      }
+
+      .st20 {
+        fill: #fff0dd;
+      }
+    </style>
+  </defs>
+  <rect class="st16" x="30" y="18" width="1424.66797" height="80" rx="18" ry="18"/>
+  <text class="st2" transform="translate(242.76462 70)"><tspan x="0" y="0">NanoVNA vs. tinySA: Which Tool Should I Use?</tspan></text>
+  <g>
+    <rect class="st18" x="30" y="117" width="1424" height="60"/>
+    <text class="st5" transform="translate(52 156)"><tspan x="0" y="0">Measurement</tspan></text>
+    <text class="st5" transform="translate(396 156)"><tspan x="0" y="0">Best tool</tspan></text>
+    <text class="st5" transform="translate(621 156)"><tspan x="0" y="0">Reason</tspan></text>
+    <rect class="st19" x="30" y="177" width="1424" height="59"/>
+    <rect class="st17" x="375" y="177" width="215" height="59"/>
+    <text class="st3" transform="translate(52 214)"><tspan x="0" y="0">SWR</tspan></text>
+    <text class="st6" transform="translate(397 214)"><tspan x="0" y="0">NanoVNA</tspan></text>
+    <text class="st8" transform="translate(621 214)"><tspan x="0" y="0">Measuring reflections is a fundamental VNA function.</tspan></text>
+    <path class="st14" d="M30,236h1424"/>
+    <rect class="st15" x="30" y="236" width="1424" height="59"/>
+    <rect class="st17" x="375" y="236" width="215" height="59"/>
+    <text class="st3" transform="translate(52 273)"><tspan x="0" y="0">Antenna impedance</tspan></text>
+    <text class="st6" transform="translate(397 273)"><tspan x="0" y="0">NanoVNA</tspan></text>
+    <text class="st8" transform="translate(621 273)"><tspan x="0" y="0">Measures both resistance and reactance.</tspan></text>
+    <path class="st14" d="M30,295h1424"/>
+    <rect class="st19" x="30" y="295" width="1424" height="59"/>
+    <rect class="st17" x="375" y="295" width="215" height="59"/>
+    <text class="st3" transform="translate(52 332)"><tspan x="0" y="0">Antenna resonance</tspan></text>
+    <text class="st6" transform="translate(397 332)"><tspan x="0" y="0">NanoVNA</tspan></text>
+    <text class="st8" transform="translate(621 332)"><tspan x="0" y="0">Identifies frequencies where reactance crosses zero.</tspan></text>
+    <path class="st14" d="M30,354h1425"/>
+    <rect class="st15" x="30" y="354" width="1424" height="59"/>
+    <rect class="st20" x="375" y="354" width="215" height="59"/>
+    <text class="st3" transform="translate(52 391)"><tspan x="0" y="0">Harmonics</tspan></text>
+    <text class="st0" transform="translate(397 391)"><tspan x="0" y="0">tinySA</tspan></text>
+    <text class="st8" transform="translate(621 391)"><tspan x="0" y="0">Displays the fundamental and harmonics with their relative power levels.</tspan></text>
+    <path class="st14" d="M30,413h1425"/>
+    <rect class="st19" x="30" y="413" width="1424" height="59"/>
+    <rect class="st20" x="375" y="413" width="215" height="59"/>
+    <text class="st3" transform="translate(52 450)"><tspan x="0" y="0">Localizing RF noise</tspan></text>
+    <text class="st0" transform="translate(397 450)"><tspan x="0" y="0">tinySA</tspan></text>
+    <text class="st8" transform="translate(621 450)"><tspan x="0" y="0">With a near-field probe, helps identify sources of interference.</tspan></text>
+    <path class="st14" d="M30,472h1424"/>
+    <rect class="st15" x="30" y="472" width="1424" height="59"/>
+    <rect class="st17" x="375" y="472" width="215" height="59"/>
+    <text class="st3" transform="translate(52 509)"><tspan x="0" y="0">Filter response</tspan></text>
+    <text class="st6" transform="translate(397 509)"><tspan x="0" y="0">NanoVNA</tspan></text>
+    <text class="st8" transform="translate(621 509)"><tspan x="0" y="0">Measures how much signal passes through a filter at each frequency.</tspan></text>
+    <path class="st14" d="M30,531h1424"/>
+    <rect class="st19" x="30" y="531" width="1424" height="59"/>
+    <rect class="st20" x="375" y="531" width="215" height="59"/>
+    <text class="st3" transform="translate(52 568)"><tspan x="0" y="0">Oscillator output</tspan></text>
+    <text class="st0" transform="translate(397 568)"><tspan x="0" y="0">tinySA</tspan></text>
+    <text class="st8" transform="translate(621 568)"><tspan x="0" y="0">Shows frequency, signal level and unwanted spurious signals.</tspan></text>
+    <path class="st14" d="M30,590h1424"/>
+    <rect class="st15" x="30" y="590" width="1424" height="59"/>
+    <rect class="st17" x="375" y="590" width="215" height="59"/>
+    <text class="st3" transform="translate(52 627)"><tspan x="0" y="0">Cable length</tspan></text>
+    <text class="st6" transform="translate(397 627)"><tspan x="0" y="0">NanoVNA</tspan></text>
+    <text class="st8" transform="translate(621 627)"><tspan x="0" y="0">Determines length from signal travel time and a known velocity factor.</tspan></text>
+    <path class="st14" d="M30,649h1424"/>
+    <rect class="st19" x="30" y="649" width="1424" height="59"/>
+    <rect class="st17" x="375" y="649" width="215" height="59"/>
+    <text class="st3" transform="translate(52 686)"><tspan x="0" y="0">Cable velocity factor</tspan></text>
+    <text class="st6" transform="translate(397 686)"><tspan x="0" y="0">NanoVNA</tspan></text>
+    <text class="st8" transform="translate(621 686)"><tspan x="0" y="0">Determines signal propagation speed through a cable of known length.</tspan></text>
+    <path class="st14" d="M30,708h1424"/>
+    <rect class="st15" x="30" y="708" width="1424" height="59"/>
+    <rect class="st17" x="375" y="708" width="215" height="59"/>
+    <text class="st3" transform="translate(52 745)"><tspan x="0" y="0">Cable loss</tspan></text>
+    <text class="st6" transform="translate(397 745)"><tspan x="0" y="0">NanoVNA</tspan></text>
+    <text class="st8" transform="translate(621 745)"><tspan x="0" y="0">Measures cable attenuation across a range of frequencies.</tspan></text>
+    <path class="st14" d="M30,767h1424"/>
+    <rect class="st19" x="30" y="767" width="1424" height="59"/>
+    <rect class="st17" x="375" y="767" width="215" height="59"/>
+    <text class="st3" transform="translate(52 804)"><tspan x="0" y="0">Locating cable faults</tspan></text>
+    <text class="st6" transform="translate(397 804)"><tspan x="0" y="0">NanoVNA</tspan></text>
+    <text class="st8" transform="translate(621 804)"><tspan x="0" y="0">Uses reflections to estimate distance to a fault or discontinuity.</tspan></text>
+    <path class="st14" d="M30,826h1424"/>
+    <rect class="st15" x="30" y="826" width="1422.84766" height="59"/>
+    <rect class="st20" x="375" y="826" width="215" height="59"/>
+    <text class="st3" transform="translate(52 863)"><tspan x="0" y="0">Signal bandwidth</tspan></text>
+    <text class="st0" transform="translate(397 863)"><tspan x="0" y="0">tinySA</tspan></text>
+    <text class="st8" transform="translate(621 863)"><tspan x="0" y="0">Shows how much spectrum a transmitted signal occupies.</tspan></text>
+    <path class="st14" d="M30,885h1425"/>
+    <rect class="st19" x="30" y="885" width="1425" height="59"/>
+    <rect class="st20" x="375" y="885" width="215" height="59"/>
+    <text class="st3" transform="translate(52 922)"><tspan x="0" y="0">Transmitter output power</tspan></text>
+    <text class="st0" transform="translate(397 922)"><tspan x="0" y="0">tinySA</tspan></text>
+    <text class="st8" transform="translate(621 922)"><tspan x="0" y="0">Measures RF power with appropriate external attenuation.</tspan></text>
+    <path class="st14" d="M30,944h1425.23047"/>
+    <rect class="st15" x="30" y="944" width="1425.23047" height="59"/>
+    <rect class="st17" x="375" y="944" width="215" height="59"/>
+    <text class="st3" transform="translate(52 981)"><tspan x="0" y="0">Amplifier gain</tspan></text>
+    <text class="st6" transform="translate(397 981)"><tspan x="0" y="0">NanoVNA</tspan></text>
+    <text class="st8" transform="translate(621 981)"><tspan x="0" y="0">Measures small-signal gain across a range of frequencies.</tspan></text>
+    <path class="st14" d="M373,177v826"/>
+    <path class="st14" d="M591,177v826"/>
+  </g>
+  <rect class="st13" x="30" y="117" width="1425.21875" height="886" rx="14" ry="14"/>
+  <rect class="st10" x="30" y="1020" width="666.25781" height="82" rx="12" ry="12"/>
+  <rect class="st12" x="709" y="1020" width="749.75" height="82" rx="12" ry="12"/>
+  <text class="st7" transform="translate(52 1054)"><tspan x="0" y="0">NanoVNA</tspan></text>
+  <text class="st9" transform="translate(52 1084)"><tspan x="0" y="0">Measures how a device reflects/passes a test signal</tspan></text>
+  <text class="st1" transform="translate(735 1054)"><tspan x="0" y="0">tinySA</tspan></text>
+  <text class="st9" transform="translate(735 1084)"><tspan x="0" y="0">Measures the frequency and power of signals supplied to its input</tspan></text>
+  <rect class="st11" x="30" y="1116" width="1432.58984" height="55" rx="12" ry="12"/>
+  <text class="st4" transform="translate(93.33636 1151)"><tspan x="0" y="0">Use appropriately rated external attenuation when connecting transmitters or other high-power RF sources to test equipment.</tspan></text>
+</svg>
