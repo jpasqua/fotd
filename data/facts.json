@@ -307,6 +307,12 @@
           "detail": "Even a small battery can deliver extremely high current if its terminals or power leads are accidentally shorted. A properly rated fuse protects the wiring from overheating and potentially causing a fire. Choose wire and connectors that can safely handle the radio's maximum current consumption, and size the fuse accordingly."
         },
         {
+          "id": "012",
+          "fact": "Ohm's Law and the power formula can help you choose a resistor with an adequate power rating.",
+          "detail": "A resistor turns electrical power into heat, so it must be able to handle the power it dissipates. We can rearrange Ohm's Law (E = I × R) to calculate the current through it. A 6-ohm resistor connected across 12 volts draws 2 amps: I = E ÷ R, or 12 ÷ 6. Using the power formula (P = I × E), it dissipates 24 watts (2 × 12). Choose a resistor rated comfortably above 24 watts and provide suitable cooling. This example assumes the resistance remains approximately constant.",
+          "image": "ohm_power.png"
+        },
+        {
           "id": "013",
           "fact": "A great SWR reading could be masking a problem.",
           "detail": "SWR meters at the radio see the ratio of forward to reflected power. If a cable is degraded (water ingress, crushed jacket, cheap/thin coax, or way too long), it eats up signal on the way to the antenna and again on the way back. That makes reflections look smaller than they really are.",
@@ -349,9 +355,15 @@
         },
         {
           "id": "020",
-          "fact": "Ohm's Law and the power formula can help you choose a resistor with an adequate power rating.",
-          "detail": "A resistor turns electrical power into heat, so it must be able to handle the power it dissipates. We can rearrange Ohm's Law (E = I × R) to calculate the current through it. A 6-ohm resistor connected across 12 volts draws 2 amps: I = E ÷ R, or 12 ÷ 6. Using the power formula (P = I × E), it dissipates 24 watts (2 × 12). Choose a resistor rated comfortably above 24 watts and provide suitable cooling. This example assumes the resistance remains approximately constant.",
-          "image": "ohm_power.png"
+          "fact": "A quartz crystal has closely spaced series and parallel resonant frequencies.",
+          "detail": "Near these frequencies, the crystal’s electrical behavior changes sharply. Oscillator circuits use crystals to produce stable frequencies, while crystal filters use their frequency selectivity to pass desired signals and reject nearby ones. A crystal’s marked frequency is specified for particular operating conditions, including the circuit’s load capacitance when applicable.",
+          "image": "crystal_response.png"
+        },
+        {
+          "id": "021",
+          "fact": "A quartz crystal's electrical behavior near resonance can be modeled using a resistor, an inductor, and two capacitors.",
+          "detail": "In this model, the resistor, inductor, and one capacitor are connected in series, with the second capacitor in parallel across them. The series branch represents the crystal's mechanical vibration and losses, while the parallel capacitor represents capacitance associated with its electrodes and package. The model helps explain the crystal's closely spaced series and parallel resonances and its sharp frequency selectivity, which make it an excellent choice for oscillators and filters.",
+          "ref": {"url": "https://www.youtube.com/watch?v=Nu_qwvDuMGg", "title": "crystal waveform explained"}
         }
       ],
       "Instruments and Measurements": [
@@ -1196,6 +1208,123 @@
           "fact": "An oscilloscope shows how an electrical signal changes over time, making it a valuable tool for troubleshooting radio equipment.",
           "detail": "Unlike a spectrum analyzer, which displays signal level versus frequency, an oscilloscope displays voltage versus time. Amateur radio operators can use one to check power supplies for ripple, examine microphone audio, check AM modulation, or inspect the rise and fall times of a CW transmission. When measuring transmitter output, use appropriate RF attenuation to avoid damaging the oscilloscope's input. Ensure proper impedance matching using the oscilloscope's 50Ω input setting or an external 50Ω feed-through terminator."
         }
+      ],
+      "Safety": [
+        {
+          "id": "001",
+          "fact": "Overhead power lines near antennas pose a real threat.",
+          "detail": "An antenna, mast, or wire can contact a power line while you're raising, lowering, or moving it, or if it falls. Look for overhead lines before you begin and assume they are energized. Choose a location well clear of them, including the area the antenna or mast could reach if it fell. If you can't maintain a safe distance, choose another location or consult the electric utility.",
+          "ref": {"url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/0106091rev1AntennaandTowerSafety.pdf", "title": "antenna and tower safety"}
+        },
+        {
+          "id": "002",
+          "fact": "Lightning can reach a radio station through outdoor antennas and other connected wiring.",
+          "detail": "If you plan to disconnect antennas and equipment, do it well before the storm reaches you. During a thunderstorm, stay inside a substantial building and avoid touching electrical equipment and cords. Disconnecting equipment is only one precaution; it doesn't replace a properly designed lightning-protection system.",
+          "ref": {"url": "https://www.weather.gov/cae/lightningAwarenessWeek.html", "title": "lightning safety"}
+        },
+        {
+          "id": "003",
+          "fact": "Grounding in a ham station can serve three different purposes: electrical safety, lightning protection, and RF operation.",
+          "detail": "A safety ground helps protect against electric shock if equipment develops a fault. Lightning protection must handle much greater electrical surges, while an RF ground or counterpoise provides a return path for certain antennas, such as a quarter-wave vertical. A ground that's effective for one purpose isn't necessarily adequate for another. Your station's needs depend on its equipment and antennas; consult a qualified professional about electrical safety and lightning protection.",
+          "ref": {"url": "https://www.arrl.org/grounding", "title": "station grounding"}
+        },
+        {
+          "id": "004",
+          "fact": "When you transmit, some of your antenna's radio energy can reach people nearby - including you. This is called RF exposure.",
+          "detail": "At high enough levels, RF energy can heat body tissue, so it's important to consider where people can be while you're transmitting. Power, frequency, antenna characteristics, distance, and how long you transmit all affect exposure. Check whether your station requires an RF exposure evaluation; an online calculator can help with many setups, including portable stations.",
+          "ref": {"url": "https://www.arrl.org/rf-exposure", "title": "RF exposure guidance"}
+        },
+        {
+          "id": "005",
+          "fact": "Touching an antenna or exposed feed line while transmitting can cause an RF burn.",
+          "detail": "Some parts of an antenna system can develop high RF voltage even when transmitter power seems modest. Keep people away from exposed conductors, open-wire feed lines, and antenna connections during transmission. Stop transmitting before inspecting or handling them.",
+          "ref": {"url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/8412019.pdf", "title": "hazards of RF voltage"},
+          "image": "rf_burns.png"
+        },
+        {
+          "id": "006",
+          "fact": "Unplugging an amplifier or power supply doesn't necessarily make its internal components safe to touch.",
+          "detail": "Power supply capacitors are a particular concern because they can retain a dangerous electrical charge after power is removed. Don't open or work inside equipment unless you know the hazards and the manufacturer's safety procedures; seek qualified service if you're unsure. Never assume that a few minutes of waiting or a built-in discharge circuit has made the equipment safe.",
+          "ref": {"url": "https://www.hamradiobase.com/electronics/capacitor-discharge-danger/"}
+        },
+        {
+          "id": "007",
+          "fact": "Battery chemistries and packs have different charging requirements.",
+          "detail": "An incompatible battery charger can damage a battery or start a fire. Matching the voltage alone isn't enough. Use the charger supplied or recommended by the battery manufacturer, and follow its instructions for charging and temperature. For example, LiFePO4 batteries have specific charging requirements and may be damaged by charging in the cold, so check the manufacturer's temperature limits.",
+          "ref": {"url": "https://hambook.org/tech2026/pt2/chpt5/section-54-batteries/", "title": "battery charger safety"}
+        },
+        {
+          "id": "008",
+          "fact": "Antenna installation can involve fall and falling-object hazards.",
+          "detail": "Ladders, roofs, towers, and falling tools can cause serious injuries. Plan the work before you climb, use suitable equipment, and keep people clear of the area below. Never climb alone; have someone on the ground who can watch for hazards and call for help. If a job requires climbing or rigging beyond your training and equipment, get qualified help.",
+          "ref": {"url": "https://hambook.org/general2023/pt2/chpt6/section-64-tower-and-antenna-safety/", "title": "tower and antenna safety"}
+        },
+        {
+          "id": "009",
+          "fact": "Guy lines and antenna wires can be hard for other people to see at a portable station.",
+          "detail": "A line across a path or near a campsite can trip someone, especially in low light. Choose a location away from walkways and mark guy lines so they're easier to see. Check the setup from a visitor's point of view before you start operating. This is important for activities including camping, POTA, and Field Day.",
+          "ref": {"url": "https://www.arrl.org/files/file/Pubs/Field%20Day%20Insert.pdf#page=4", "title": "field day safety"},
+          "image": "mark_guys.png"
+        },
+        {
+          "id": "010",
+          "fact": "A mobile radio's power cable can short out if its insulation wears through against the vehicle's metal body.",
+          "detail": "When a power cable passes through the firewall between the engine compartment and passenger area, sharp metal edges can damage its insulation. A suitable grommet or protected pass-through helps prevent chafing. Route the cable away from hot or moving parts, and follow the radio and vehicle manufacturers' installation instructions. Keep cables and equipment out of the path of airbags and other safety equipment.",
+          "ref": {"url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/39574.pdf", "title": "mobile radio installation"}
+        },
+        {
+          "id": "011",
+          "fact": "A generator used to power a ham radio station can produce deadly carbon monoxide, a gas you can't see or smell.",
+          "detail": "Whether you're operating at home during a power outage or setting up for Field Day, run the generator outdoors, at least 20 feet from the house and away from windows, doors, vents, and other openings, with its exhaust pointed away from buildings. Never run one inside a home, garage, basement, or shed. Follow the manufacturer's instructions and use working carbon monoxide alarms where people are staying."
+        }
+      ],
+      "Interference and Troubleshooting": [
+        {
+          "id": "001",
+          "fact": "A rise in your receiver's noise level may be coming from equipment in your own home.",
+          "detail": "Intermittent noise sources can be notoriously hard to find. Power supplies, LED lights, chargers, and other electronics can all produce radio-frequency interference. While listening to the noise, turn suspected devices off or unplug them one at a time when it's safe to do so. If the noise disappears and returns when a device is switched back on, you've found a useful clue.  Remember, there could be more than one source of noise.",
+          "ref": {"url": "https://www.arrl.org/Radio-Frequency-Interference-RFI", "title": "finding radio interference"}
+        },
+        {
+          "id": "002",
+          "fact": "High SWR across all frequencies on a resonant antenna usually indicates a hard fault.",
+          "detail": "If an antenna that normally has a low-SWR point suddenly shows high SWR across the band, a connection or feed-line fault may be the cause. Look for a disconnected antenna element, a damaged connector, or an open or shorted coaxial cable. A connector can appear intact on the outside while a connection inside has failed. Also, make sure you're taking the measurement correctly: check the setup and frequency range."
+        },
+        {
+          "id": "003",
+          "fact": "A change in SWR after rain can point to moisture in an antenna connection or feed line.",
+          "detail": "Water can enter a damaged connector or coaxial cable and change how the antenna system behaves. If SWR changes with wet weather, note when it happens and inspect accessible connectors, weatherproofing, and cable for damage or moisture when it's safe to do so. Moisture is a clue, not a certain diagnosis: nearby wet vegetation or other changes can also affect an antenna.",
+          "ref": {"url": "https://www.arrl.org/aresletterissue?issue=2026-12-16#All_Weather_Readiness_Lessons_from_the_2026_AMHE_on_RF_Connectors", "title": "all-weather readiness"}
+        },
+        {
+          "id": "004",
+          "fact": "An SWR reading that changes when the wind blows can point to movement in the antenna system.",
+          "detail": "Wind can move a loose connection or damaged cable, or bring an antenna into contact with a nearby object. Note when the reading changes, then stop transmitting and inspect accessible connections, supports, and cable when conditions are safe. A changing reading is a clue, so check the installation before deciding which part needs repair."
+        },
+        {
+          "id": "005",
+          "fact": "In your vehicle, noise that changes with engine speed can be a clue to its source.",
+          "detail": "A whine that changes pitch with engine speed may come from the charging system, while ticking or popping can suggest ignition noise. With the vehicle safely parked outdoors, compare reception with the engine off and running; the sound is a clue, not a definite diagnosis. With the transmitter off, disconnecting the antenna and listening in receive mode may help identify the noise path. A noise blanker may help with impulse noise. Don't transmit with the antenna disconnected!",
+          "ref": {"url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/39574.pdf", "title": "mobile noise troubleshooting"}
+        },
+        {
+          "id": "006",
+          "fact": "A noisy vehicle accessory can interfere with your mobile radio's reception.",
+          "detail": "USB chargers, dash cams, lights, and other electronics can generate RF noise. With the vehicle safely parked, listen to the noise while switching accessories off or unplugging them one at a time. If the noise disappears and returns with one device, you've found a useful clue. Some accessories remain powered when switched off, so unplugging them may be a better test. This is very similar to what you would do when localizing a noise source in your shack."
+        },
+        {
+          "id": "007",
+          "fact": "A mobile antenna's mounting location can affect both its SWR and its performance.",
+          "detail": "Many mobile antennas rely on the vehicle's metal body as part of the antenna system. If performance is disappointing or SWR is unexpectedly high, check the mount, connections, and manufacturer's installation instructions. For an antenna designed for a magnetic mount, comparing suitable locations on the vehicle may help reveal whether placement is contributing to the problem.",
+          "ref": {"url": "https://www.arrl.org/files/file/On%20the%20Air/Choosing.pdf#page=13", "title": "mobile antennas and mounts"}
+        },
+        {
+          "id": "008",
+          "fact": "Accidentally enabling split mode can make you transmit on a different frequency from the one you're listening to.",
+          "detail": "Split mode is useful when a station listens on one frequency and transmits on another. If it's enabled unintentionally, you may hear a station but respond on a frequency where it isn't listening. The transmit frequency could even be on another band, where your antenna has a high SWR or you lack operating privileges. Check the split indicator and transmit frequency before transmitting, and consult your radio's manual if you're unsure how to change them.",
+          "ref": {"url": "https://www.arrl.org/chasing-dx", "title": "split operation"}
+        }
+
       ]
     }
   },
@@ -1232,7 +1361,9 @@
 
       ],
       "Satellite / Space Operations": [
-      ]
+      ],
+      "Safety": [],
+      "Interference and Troubleshooting": []
     }
   }
 }
