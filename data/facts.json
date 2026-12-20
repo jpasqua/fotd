@@ -239,6 +239,29 @@
           "fact": "Strong nearby transmissions can overload or damage an SDR receiver if you connect it to a transmitting station without protection.",
           "detail": "A receive-only SDR's input is not designed to absorb a transceiver's output power. If you want to share an antenna between them, use a suitable transmit/receive switching and protection arrangement rated for your equipment, and follow the manufacturers' instructions before transmitting.",
           "ref": {"url": "https://www.rtl-sdr.com/using-a-transmit-receive-switch-to-protect-an-sdr-from-a-transmit-radio/", "title": "protect your SDR"}
+        },
+        {
+          "id": "014",
+          "fact": "There is no \"best\" radio - even within a category.",
+          "detail": "The best choice depends on how you plan to use it and which features matter most to you. Two portable HF radios, for example, may differ in size, battery life, power output, receiver performance, and ease of use. A radio that's ideal for POTA may not be the best fit for a home station. Radios also need to fit your budget. Many new hams start with an inexpensive handheld as they learn the hobby. When possible, talk to people you trust, try their radios, and see what works best for you."
+        },
+        {
+          "id": "015",
+          "fact": "RIT lets you tune your receiver without changing your transmit frequency.",
+          "detail": "Receiver incremental tuning (RIT), sometimes called a clarifier, is handy when a station answers your CQ slightly off frequency. You can tune in their signal more clearly while continuing to transmit where they're listening. It can also help when stations in a net are on slightly different frequencies. Turn RIT off or reset it when you're finished so the offset doesn't affect the next station you tune in.",
+          "ref": {"url": "https://www.barc.org/wp-content/uploads/2019/04/sparc_201904.pdf#page=2", "title": "using RIT and XIT"}
+        },
+        {
+          "id": "016",
+          "fact": "A receiver's bandwidth control can help you hear a signal when nearby frequencies are busy.",
+          "detail": "Narrowing the receive filter can reduce unwanted signals or noise beside the one you're listening to. A narrow setting is often useful for CW, while voice generally needs a wider filter to sound natural. Experiment with the control: making the filter too narrow can also cut off part of the signal you want.",
+          "ref": {"url": "https://www.hamradioschool.com/articles/ssb-receive-filter-bandwidth.html", "title": "SSB receive filter bandwidth"}
+        },
+        {
+          "id": "017",
+          "fact": "A noise blanker can reduce some kinds of pulsed electrical interference.",
+          "detail": "A noise blanker detects short, strong pulses, such as some ignition noise, and briefly mutes or reduces the received signal while each pulse is present. If you hear this kind of noise, try the blanker and compare reception with it on and off. It may do little for other kinds of noise, and some settings can distort a desired signal, so leave it off when it doesn't help.",
+          "ref": {"url": "https://www.hamradioschool.com/articles/ignition-interference-in-mobile-stations.html"}
         }
       ],
       "Electronics / RF": [
@@ -530,6 +553,12 @@
           "id": "010",
           "fact": "Though it's not a digital mode, SSTV allows operators to exchange pictures over the air.",
           "detail": "Slow Scan Television (SSTV) converts a picture into audio tones that can be transmitted using an ordinary voice-capable radio. Software at the receiving station reconstructs the picture, typically over a period of seconds to a few minutes. The International Space Station occasionally holds SSTV events during which anyone with suitable receiving equipment can collect images."
+        },
+        {
+          "id": "011",
+          "fact": "Meshtastic and MeshCore let people exchange short messages over off-grid radio networks.",
+          "detail": "Both systems use small, low-power LoRa radios to send messages without cellular service or an internet connection. Compatible nodes can relay messages to extend their reach, although coverage depends on the available radio paths. Meshtastic and MeshCore cannot communicate directly with each other, so choose the system used by the people you want to reach. In the U.S., they can be used without an amateur radio license when operated under the applicable unlicensed-device rules.",
+          "ref": {"url": "https://www.seeedstudio.com/blog/2026/03/23/meshcore-vs-meshtastic/", "title": "MeshCore or Meshtastic"}
         }
       ],
       "Rules and Regulations": [
@@ -848,6 +877,12 @@
           "id": "013",
           "fact": "Be patient and welcoming when you encounter an inexperienced amateur radio operator.",
           "detail": "Everyone was a new operator at some point. If someone makes an operating mistake, offer friendly guidance rather than criticism or embarrassment. Experienced operators who mentor newcomers are traditionally known as Elmers, and they play an important role in keeping amateur radio welcoming and accessible."
+        },
+        {
+          "id": "014",
+          "fact": "Amateur radio has room for many interests, skill levels, and ways of operating.",
+          "detail": "Some hams enjoy building antennas or learning Morse code; others prefer digital modes, emergency communications, or chatting on a local repeater; still others are wild about contesting. Welcoming people wherever they are in the hobby helps them learn and find what they enjoy. That encouragement helps newcomers stay involved and helps the hobby grow.",
+          "image": "many_interests.png"
         }
       ],
       "Satellite / Space Operations": [
@@ -1080,6 +1115,43 @@
           "fact": "A battery's capacity and your station's average current draw can help you estimate operating time.",
           "detail": "Divide the battery's capacity in amp-hours (Ah) by your station's average current draw in amps. Consider a radio drawing an average of 2 amps. A 20 Ah battery would ideally run it for about 10 hours (20 ÷ 2). Batteries may also be rated in watt-hours (Wh), either alongside or instead of amp-hours. Actual runtime depends on the battery, temperature, and other equipment drawing power, so allow some margin and test your setup.",
           "image": "battery_runtime.png"
+        },
+        {
+          "id": "024",
+          "fact": "A repeater's reverse function lets you listen on its input frequency.",
+          "detail": "When you listen on the input, you hear stations transmitting to the repeater directly rather than through it. If you can hear another station there, you may be close enough to try a simplex contact on a suitable simplex frequency; both stations still need to be able to hear each other. On some radios, reverse also changes the transmit frequency, so turn it off before transmitting through the repeater.",
+          "ref": {"url": "https://newhams.info/2018/10/23/repeater-reverse/", "title": "repeater reverse"},
+          "image": "repeater-reverse.png"
+        },
+        {
+          "id": "025",
+          "fact": "An FM receiver can make a weaker signal disappear when a stronger signal is on the same frequency.",
+          "detail": "This is called the capture effect. If two stations transmit to a repeater at the same time, the repeater may pass only the stronger signal until it stops transmitting. The difference in signal strength needed for this to happen is called the receiver's capture ratio; a small difference can be enough. Leaving a pause between transmissions gives other stations a chance to be heard.",
+          "ref": {"url": "https://www.arrl.org/files/file/General%20Class%20License%20Manual/About-FM-Silver-QST.pdf#page=4", "title": "FM and the capture effect"}
+        },
+        {
+          "id": "026",
+          "fact": "SSB operators usually choose upper or lower sideband according to the band they're using.",
+          "detail": "For amateur voice contacts, lower sideband (LSB) is the usual convention on 160, 80, and 40 meters; upper sideband (USB) is normally used on 20 meters and the higher-frequency amateur bands. If a voice signal sounds strange or unintelligible, check that you've selected the expected sideband. These are operating conventions, so listen for the mode actually in use.",
+          "ref": {"url": "https://www.mdarc.org/operating-aids/lsb-or-usb", "title": "sideband conventions"}
+        },
+        {
+          "id": "027",
+          "fact": "A short, flexible adapter cable can reduce strain on a handheld radio's antenna connector.",
+          "detail": "A heavy coax connector or rigid adapter can put leverage on the small connector on an HT. A short adapter cable, often called a pigtail, lets you support the heavier cable separately. Choose connectors that fit your radio and cable, and avoid pulling on the radio's connector.",
+          "ref": {"url": "https://www.jpole-antenna.com/2015/08/20/using-an-external-antenna-with-your-handheld-radio/", "title": "external antennas for handheld radios"}
+        },
+        {
+          "id": "028",
+          "fact": "A grid locator is a compact way to share an approximate location on the air.",
+          "detail": "Grid locators use letters and numbers to describe geographic areas. For example, FN31 identifies a grid square in the northeastern United States. Hams often exchange grid squares during VHF contests, satellite contacts, and weak-signal operation. Additional characters give a more precise location, so you can share a general grid square without giving your street address.",
+          "ref": {"url": "https://www.arrl.org/grid-squares", "title": "grid squares"}
+        },
+        {
+          "id": "029",
+          "fact": "A ham radio fox hunt challenges operators to find a hidden transmitter.",
+          "detail": "Participants use receivers and often directional antennas to follow the signal to its source. It's a fun way to meet other hams and practice radio direction finding, a skill that can also help locate interference. Check with a local radio club for an event; some hunts can be done with a handheld radio and a small directional antenna.",
+          "ref": {"url": "https://www.arrl.org/direction-finding", "title": "radio direction finding"}
         }
       ],
       "POTA": [
@@ -1331,7 +1403,6 @@
   "under_review": {
     "category": {
       "Radios": [
-
       ],
       "Antennas": [
 
@@ -1346,10 +1417,8 @@
 
       ],
       "Practical Operating Knowledge": [
-
       ],
       "Digital Modes": [
-
       ],
       "Propagation": [
 
@@ -1362,8 +1431,12 @@
       ],
       "Satellite / Space Operations": [
       ],
-      "Safety": [],
-      "Interference and Troubleshooting": []
+      "Safety": [
+
+      ],
+      "Interference and Troubleshooting": [
+
+      ]
     }
   }
 }
