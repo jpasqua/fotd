@@ -50,7 +50,7 @@ Visitors get a randomly selected fact from the initial category, can switch free
 
 ## Facts and maintenance
 
-Count facts by category and review status with `scripts/count-facts` from the project directory. The script also shows totals for each section and the whole catalog. It counts catalog entries, including any that the application would skip as invalid.
+Count facts with `scripts/count-facts` from the project directory. By default, it shows totals for each section and the whole catalog. Add `--detail=all` to include category counts for both sections, `--detail=vetted` for vetted facts, or `--detail=pending` for facts under review. `--detail` without a value is equivalent to `--detail=vetted`, and `--detail=none` explicitly selects the default summary-only output. It counts catalog entries, including any that the application would skip as invalid.
 
 To regenerate the standing-wave animation, install Pillow in a local Python environment and run `python3 scripts/create-standing-wave.py data/standing-wave.gif`. The generator refuses to overwrite an existing file; supply a different output path when trying variations. Pillow is needed only for image generation, not for running the widget.
 
