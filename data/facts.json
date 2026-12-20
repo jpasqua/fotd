@@ -1397,6 +1397,50 @@
           "ref": {"url": "https://www.arrl.org/chasing-dx", "title": "split operation"}
         }
 
+      ],
+      "Statistics": [
+        {
+          "id": "001",
+          "fact": "A call sign's prefix can give you a clue about where a station is licensed.",
+          "detail": "The International Telecommunication Union allocates call sign series to national administrations. For example, a call beginning with JA is generally associated with Japan. A prefix is a useful starting point when logging a contact or chasing an award, but it doesn't always tell you the station's present location. Operators can travel or use a remote station, so check the location when it matters.",
+          "ref": {"url": "https://www.itu.int/en/ITU-R/terrestrial/Pages/by-categories-faq.aspx?categorizedby=15", "title": "ITU call sign information"}
+        },
+        {
+          "id": "002",
+          "fact": "The International Amateur Radio Union represents amateur radio interests around the world.",
+          "detail": "The IARU brings national amateur radio societies together and represents the amateur service in international telecommunications discussions. Its work includes advocating for access to radio spectrum, helping preserve opportunities for hams in different countries to communicate and experiment. The IARU is organized into three geographic regions, each with its own member societies and activities.",
+          "ref": {"url": "https://www.iaru.org/about-us/", "title": "about the IARU"}
+        },
+        {
+          "id": "003",
+          "fact": "Hundreds of thousands of people hold U.S. amateur radio licenses.",
+          "detail": "An October 2026 count of FCC records found about 729,000 individual license holders. That's a large community of potential contacts, although the number of licenses doesn't tell us how often their holders operate. The total changes as licenses are issued, renewed, and expire. In that count, California had the most license holders, at nearly 90,000. You can see information for all the states at the linked ARRL table.",
+          "ref": {"url": "https://www.arrl.org/fcc-license-counts/", "title": "U.S. amateur license statistics"}
+        },
+        {
+          "id": "004",
+          "fact": "Unsurprisingly, Technician is the most common U.S. amateur radio license class.",
+          "detail": "In an October 2026 snapshot, about 358,000 of the 729,000 individual licenses were Technician licenses, nearly half the total. General and Amateur Extra accounted for about 184,000 and 158,000 respectively. Some operators also hold the older Novice and Advanced licenses, which are no longer issued to new applicants. Existing Novice and Advanced license holders can continue to renew their licenses.",
+          "ref": {"url": "https://www.arrl.org/fcc-license-counts/", "title": "licenses held by class"}
+        },
+        {
+          "id": "005",
+          "fact": "Thousands of people earn their first U.S. amateur radio license each year.",
+          "detail": "According to FCC licensing data, annual first-time licenses ranged from about 23,800 to 33,000 between 2010 and 2025. About nine out of ten received Technician as their first license; others passed additional exams before their first license was granted. Some people pass all three exams in one session and receive Amateur Extra as their first license.",
+          "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "new licenses by year"}
+        },
+        {
+          "id": "006",
+          "fact": "Many new Technicians upgrade to General within their first year.",
+          "detail": "Of those who first received a Technician license in 2024, about 21% held a General or higher license within a year; 14% reached that level within 90 days. An upgrade opens additional operating privileges, including access to more HF frequencies, but there's no requirement to upgrade on a particular schedule - or at all. For comparison, about 16% of people first licensed as Technicians in 2010 had upgraded within a year.",
+          "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "license upgrades"}
+        },
+        {
+          "id": "007",
+          "fact": "Some new hams reach Amateur Extra within a year of earning their Technician license.",
+          "detail": "Among people first licensed as Technicians in 2024, about 5% held an Amateur Extra license within a year. Others take longer to upgrade or enjoy the hobby using their existing privileges. The right pace depends on your interests and what you want to do on the air. Some operators find that General gives them all the privileges they need.",
+          "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "license upgrades"}
+        }
       ]
     }
   },
@@ -1417,6 +1461,8 @@
 
       ],
       "Practical Operating Knowledge": [
+      ],
+      "Statistics": [
       ],
       "Digital Modes": [
       ],
