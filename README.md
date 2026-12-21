@@ -83,7 +83,7 @@ The catalog includes facts inspired by recurring concepts from U.S. amateur exam
 
 ## Namecheap Shared Hosting deployment
 
-As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger, with the application root outside the domain's document root. The following example uses `kr4ml.net`, `/fotd`, and `~/python_apps/kr4ml-fotd`; substitute the actual settings as needed.
+As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger, with the application root outside the domain's document root. The following example uses `kr4ml.net`, `/fotd`, and `~/python_apps/kr4ml/fotd`; substitute the actual settings as needed.
 
 1. In cPanel **Domains**, add the domain if needed without sharing the primary domain's document root. Point it to Namecheap Web Hosting DNS and wait for it to resolve.
 2. In cPanel **Terminal**, clone the public repository outside the document root:
@@ -91,15 +91,15 @@ As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger
    ```sh
    mkdir -p ~/python_apps
    cd ~/python_apps
-   git clone https://github.com/jpasqua/fotd.git kr4ml-fotd
+   git clone https://github.com/jpasqua/fotd.git kr4ml/fotd
    ```
 
-   This creates `~/python_apps/kr4ml-fotd`. If that directory already exists and is not empty, do not overwrite it; preserve its contents and reconcile them before cloning.
+   This creates `~/python_apps/kr4ml/fotd`. If that directory already exists and is not empty, do not overwrite it; preserve its contents and reconcile them before cloning.
 3. Under **Software → Setup Python App**, create an application. Choose Python 3.13 when available (3.9 or newer is required), and configure:
 
    | Setting | Example value |
    | --- | --- |
-   | Application root | `python_apps/kr4ml-fotd` |
+   | Application root | `python_apps/kr4ml/fotd` |
    | Application URL domain | `kr4ml.net` |
    | Application URL path | `/fotd` |
    | Application startup file | `passenger_wsgi.py` |
@@ -109,7 +109,7 @@ As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger
 4. No third-party dependencies or database are required. Use the activation command shown by Setup Python App. It will be similar to:
 
    ```sh
-   source /home/BASE_DOMAIN_ID/virtualenv/python_apps/kr4ml-fotd/3.13/bin/activate && cd /home/BASE_DOMAIN_ID/python_apps/kr4ml-fotd
+   source /home/BASE_DOMAIN_ID/virtualenv/python_apps/kr4ml/fotd/3.13/bin/activate && cd /home/BASE_DOMAIN_ID/python_apps/kr4ml/fotd
    ```
 
 5. Check `python --version` if verifying the selected environment.
@@ -121,7 +121,7 @@ As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger
 For a Git-based installation, in cPanel **Terminal** run the following from the application root, using the actual branch name:
 
 ```bash
-cd ~/python_apps/kr4ml-fotd
+cd ~/python_apps/kr4ml/fotd
 git pull origin main
 mkdir -p tmp
 touch tmp/restart.txt
