@@ -1163,6 +1163,25 @@
           "fact": "A ham radio fox hunt challenges operators to find a hidden transmitter.",
           "detail": "Participants use receivers and often directional antennas to follow the signal to its source. It's a fun way to meet other hams and practice radio direction finding, a skill that can also help locate interference. Check with a local radio club for an event; some hunts can be done with a handheld radio and a small directional antenna.",
           "ref": {"url": "https://www.arrl.org/direction-finding", "title": "radio direction finding"}
+        },
+        {
+          "id": "030",
+          "fact": "WebSDRs let you listen to radio receivers in other locations over the internet.",
+          "detail": "Using a web browser, you can tune a publicly accessible software-defined receiver and hear signals as they're received at its antenna, whether it's across town or on another continent. Try listening to your own transmission on a distant receiver to hear your audio and see whether your signal is reaching that location. Reception depends on propagation, the remote antenna, and local noise, so it won't necessarily match what another station hears. Internet audio is delayed, so use headphones or mute it while transmitting to avoid feedback.",
+          "ref": {"url": "https://www.websdr.org/", "title": "find a WebSDR receiver"}
+        },
+        {
+          "id": "031",
+          "fact": "Some radio clubs make a shared station available to members over the internet.",
+          "detail": "A club's remote station can get you on the air when you can't install an antenna at home, don't own an HF radio, or are away from your station. You operate the club's radio and antenna through a computer or phone. Ask your local club whether it offers remote access; you may need to be a member, request an account, provide proof of your license, and follow the station's operating rules.",
+          "ref": {"url": "https://tamiamiarc.org/club-remote-hf-station/", "title": "example club remote station"}
+        },
+        {
+          "id": "032",
+          "fact": "Amateur radio volunteers provide communications for community events as well as emergencies.",
+          "detail": "At marathons, bicycle rides, festivals, and other events, hams may staff checkpoints, relay reports to event organizers, or help get assistance to a participant. These events give operators a chance to serve their communities and practice working together under real conditions. If you'd like to help, ask a local radio club or public service group about upcoming events and volunteer training.",
+          "ref": {"url": "https://www.arrl.org/files/file/On%20the%20Air%20Email/AR%20Event.pdf", "title": "your first public service event"},
+          "image": "marathon_volunteer.png"
         }
       ],
       "POTA": [
