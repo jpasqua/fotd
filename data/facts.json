@@ -389,8 +389,6 @@
           "ref": {"url": "https://www.youtube.com/watch?v=Nu_qwvDuMGg", "title": "crystal waveform explained"}
         }
       ],
-      "Instruments and Measurements": [
-      ],
       "History": [
         {
           "id": "001",
@@ -485,6 +483,12 @@
           "id": "014",
           "fact": "Amateurs have covered amazing distances using tiny amounts of power, a practice known as QRP operation.",
           "detail": "In January 1970, Dick Shoup (KL7YU) in Alaska and Bill Gibson (W7BVV) in Oregon reportedly completed a 1,650-mile contact on the 10-meter band, with Shoup transmitting just one microwatt. For comparison, a 0.5-watt LED night-light draws 500,000 times as much electrical power as his transmitter put into the radio signal. Shoup had earlier reported reaching stations in the U.S. and Canada with about 100 microwatts, and the one-microwatt contact appears to have been the culmination of that work. His station used a large rhombic antenna, and favorable propagation was also essential."
+        },
+        {
+          "id": "015",
+          "fact": "The first fully remote U.S. amateur radio exam was held on March 26, 2020.",
+          "detail": "By December 1, 2020, the ExamTools platform used for the trial had served about 9,000 candidates remotely. Today, there are many online testing sessions available every day, from multiple VECs and VE teams. Online sessions are a great option when no in-person exam is available locally or in a convenient time frame. Remote exams must maintain the same testing standards as in-person exams.",
+          "ref": {"url": "https://docs.exam.tools/docs/about/", "title": "history of remote testing"}
         }
       ],
       "Digital Modes": [
@@ -702,6 +706,13 @@
           "fact": "Your U.S. amateur radio license doesn't automatically let you transmit in another country.",
           "detail": "Some countries allow visiting hams to operate under a reciprocal arrangement, but you may still need to apply for permission or carry specific documents. Before you travel, check whether your license qualifies and what you need to do. Also check the local frequency, power, and identification rules, which may differ from those at home.",
           "ref": {"url": "https://www.arrl.org/international-operating", "title": "operating internationally"}
+        },
+        {
+          "id": "018",
+          "fact": "U.S. amateur radio license exams are administered by volunteers working with organizations authorized by the FCC.",
+          "detail": "The FCC sets the rules and issues licenses. The National Conference of Volunteer Examiner Coordinators (NCVEC) brings coordinators together, and its Question Pool Committee develops and maintains the published exam question pools. Volunteer Examiner Coordinators (VECs) accredit volunteer examiners and coordinate testing. Teams of volunteer examiners administer exams and send the results to their VEC, which checks and forwards successful applications to the FCC.",
+          "ref": {"url": "https://www.arrl.org/files/file/VEs/VE%20Manual%20Web%20Final%202022.pdf#page=10", "title": "ARRL VE manual"},
+          "image": "license_org_struct.png"
         }
       ],
       "Propagation": [
@@ -1279,7 +1290,40 @@
           "id": "009",
           "fact": "An oscilloscope shows how an electrical signal changes over time, making it a valuable tool for troubleshooting radio equipment.",
           "detail": "Unlike a spectrum analyzer, which displays signal level versus frequency, an oscilloscope displays voltage versus time. Amateur radio operators can use one to check power supplies for ripple, examine microphone audio, check AM modulation, or inspect the rise and fall times of a CW transmission. When measuring transmitter output, use appropriate RF attenuation to avoid damaging the oscilloscope's input. Ensure proper impedance matching using the oscilloscope's 50Ω input setting or an external 50Ω feed-through terminator."
+        },        {
+          "id": "010",
+          "fact": "A Spectrum Analyzer can measure FM deviation which is a measure of how far your transmitter's frequency shifts as you speak.",
+          "detail": "Some spectrum analyzers have a modulation analyzer mode which will directly measure characteristics like FM deviation (see attached image). On a tinySA another approach can be used: the carrier-null method. It also requires a known test tone. Either way, this measurement can help diagnose audio that's too quiet or a signal that sounds distorted or interferes with adjacent channels. Be sure to use a properly rated load and attenuation to protect the instrument from transmitter power. A deviation meter can also measure deviation directly. ",
+          "ref": {"url": "https://www.tinysa.org/wiki/pmwiki.php?n=Main.FMDeviation", "title": "FM deviation with a tinySA"},
+          "image": "deviation.png"
+        },
+        {
+          "id": "011",
+          "fact": "An RF signal generator can help you check how well a receiver hears weak signals.",
+          "detail": "A generator produces a signal at a known frequency and adjustable level. By connecting it to a receiver and reducing the signal level, you can compare the receiver's performance with its specifications or check for a change after a repair. A meaningful sensitivity measurement also requires the specified mode, modulation, bandwidth, and measurement method; simply hearing a tone isn't a calibrated sensitivity test. Never transmit into the generator.",
+          "ref": {"url": "https://www.repeater-builder.com/tech-info/receiver-sensitivity.html", "title": "measuring receiver sensitivity"}
+        },
+        {
+          "id": "012",
+          "fact": "A VNA with a time-domain or distance-to-fault display can help locate a problem in a coaxial cable.",
+          "detail": "The instrument uses reflections from impedance changes to estimate their distance along the cable. This can help you find a damaged section or bad connection without replacing the entire run. Enter the cable's correct velocity factor and follow the instrument's calibration instructions; connectors and the far end of the cable also create reflections, so a peak doesn't automatically mean a fault.  Other devices, like some antenna analyzers, can also perform this function.",
+          "ref": {"url": "https://youtu.be/b-CG0c5_gzE", "title": "W2AEW: VNA's TDR function"}
+        },
+        {
+          "id": "013",
+          "fact": "A two-port VNA can measure how much signal a coaxial cable loses.",
+          "detail": "After calibrating for a transmission measurement, connect the cable between the VNA's two ports and measure its loss across the frequencies you plan to use. This can help you compare cables or investigate a run that seems unusually lossy. Cable loss generally increases with frequency, so a cable that works well on HF may lose much more signal on UHF. Other devices, like some antenna analyzers, can also measure cable loss.",
+          "ref": {"url": "https://youtu.be/OSw9Epu4nu0", "title": "W2AEW: measuring coax loss using a VNA"},
+          "image": "measure_cable_loss.png"
+        },
+        {
+          "id": "014",
+          "fact": "A spectrum analyzer can reveal harmonics in a transmitter's output.",
+          "detail": "Harmonics appear at multiples of the transmit frequency; for example, a 14 MHz signal has a second harmonic at 28 MHz. Unwanted harmonic emissions are a type of spurious emission: unwanted signals that can interfere with other radio services or stations. Measuring their strength can help you investigate interference or check whether a filter is working. Feed the transmitter into a properly rated dummy load and provide the analyzer with a safely attenuated sample; check the instrument's limits and measurement procedure before transmitting.",
+          "ref": {"url": "https://www.tinysa.org/wiki/pmwiki.php?n=Main.Harmonics", "title": "measuring harmonics"},
+          "image": "measure_harmonics.png"
         }
+
       ],
       "Safety": [
         {
@@ -1444,7 +1488,7 @@
       ]
     }
   },
-  "under_review": {
+  "pending": {
     "category": {
       "Radios": [
       ],
@@ -1454,8 +1498,9 @@
       "Electronics / RF": [
 
       ],
+      "Instruments and Measurements": [
+      ],
       "Rules and Regulations": [
-
       ],
       "Etiquette": [
 
@@ -1473,7 +1518,6 @@
 
       ],
       "History": [
-
       ],
       "Satellite / Space Operations": [
       ],
