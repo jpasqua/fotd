@@ -54,7 +54,7 @@ Count facts with `scripts/count-facts` from the project directory. By default, i
 
 To regenerate the standing-wave animation, install Pillow in a local Python environment and run `python3 scripts/create-standing-wave.py data/standing-wave.gif`. The generator refuses to overwrite an existing file; supply a different output path when trying variations. Pillow is needed only for image generation, not for running the widget.
 
-Facts live in `data/facts.json`, grouped by category under `vetted` and `under_review`. The widget draws facts and categories only from `vetted`; move a fact into the corresponding vetted category when it is ready to appear. Category names are the labels displayed in the widget:
+Facts live in `data/facts.json`, grouped by category under `vetted` and `pending`. The widget draws facts and categories only from `vetted`; move a fact into the corresponding vetted category when it is ready to appear. Category names are the labels displayed in the widget:
 
 ```json
 {
@@ -65,13 +65,13 @@ Facts live in `data/facts.json`, grouped by category under `vetted` and `under_r
       ]
     }
   },
-  "under_review": {"category": {}}
+  "pending": {"category": {}}
 }
 ```
 
 Each fact is an object with these fields:
 
-- `id` — a stable string containing only digits, such as `"010"`. IDs must be unique within each category across both `vetted` and `under_review`; different categories may reuse the same ID. Preserve leading zeros.
+- `id` — a stable string containing only digits, such as `"010"`. IDs must be unique within each category across both `vetted` and `pending`; different categories may reuse the same ID. Preserve leading zeros.
 - `fact` — the concise fact shown in the widget.
 - `detail` — optional supporting context shown below the fact.
 - `ref` — optional object with a required `url` (an absolute HTTP or HTTPS URL) and an optional `title`. The link appears after the detail, opens in a new tab or window, and defaults to `[learn more]` when no title is supplied. For example: `"ref": {"url": "https://example.org/topic", "title": "Read about this topic"}`.

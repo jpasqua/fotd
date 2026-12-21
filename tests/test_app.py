@@ -14,7 +14,7 @@ class AppTests(unittest.TestCase):
         with app.FACTS_PATH.open(encoding="utf-8") as source:
             catalog = json.load(source)
         seen = set()
-        for state in ("vetted", "under_review"):
+        for state in ("vetted", "pending"):
             for category, entries in catalog[state]["category"].items():
                 for entry in entries:
                     fact_id = entry.get("id")
@@ -32,7 +32,7 @@ class AppTests(unittest.TestCase):
                 for ref, expected in [({"url": "https://example.org/topic"}, {"url": "https://example.org/topic", "title": None}),
                                       ({"url": "https://example.org/topic", "title": "More information"}, {"url": "https://example.org/topic", "title": "More information"}),
                                       ({"url": "javascript:alert(1)"}, None), ({"url": "https://"}, None), ({"title": "Missing URL"}, None), (None, None)]:
-                    path.write_text(json.dumps({"vetted": {"category": {"Test": [{"id": "one", "fact": "Fact", "ref": ref}]}}, "under_review": {"category": {}}}))
+                    path.write_text(json.dumps({"vetted": {"category": {"Test": [{"id": "one", "fact": "Fact", "ref": ref}]}}, "pending": {"category": {}}}))
                     status, body = self.request("/api/fact", "category=Test")
                     self.assertEqual(status[0], "200 OK")
                     self.assertEqual(json.loads(body)["ref"], expected)
@@ -47,7 +47,7 @@ class AppTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "facts.json"
             path.write_text(json.dumps({"vetted": {"category": {"Visible": [{"id": "v", "fact": "Ready"}]}},
-                                        "under_review": {"category": {"Pending": [{"id": "u", "fact": "Not ready"}]}}}))
+                                        "pending": {"category": {"Pending": [{"id": "u", "fact": "Not ready"}]}}}))
             with patch.object(app, "FACTS_PATH", path):
                 status, body = self.request("/api/categories")
                 self.assertEqual(json.loads(body)["categories"], ["Visible"])
@@ -67,7 +67,7 @@ class AppTests(unittest.TestCase):
     def test_fact_image_is_included_and_served(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "facts.json"
-            path.write_text(json.dumps({"vetted": {"category": {"Test": [{"id": "001", "fact": "Illustrated fact", "image": "example.png"}]}}, "under_review": {"category": {}}}))
+            path.write_text(json.dumps({"vetted": {"category": {"Test": [{"id": "001", "fact": "Illustrated fact", "image": "example.png"}]}}, "pending": {"category": {}}}))
             (path.parent / "example.png").write_bytes(b"image bytes")
             with patch.object(app, "FACTS_PATH", path):
                 status, body = self.request("/api/fact", "category=Test")
@@ -85,7 +85,7 @@ class AppTests(unittest.TestCase):
                 {"id": "001", "fact": "No image"},
                 {"id": "002", "fact": "Has image", "image": "example.png"},
                 {"id": "003", "fact": "Missing image", "image": "missing.png"}
-            ]}}, "under_review": {"category": {}}}))
+            ]}}, "pending": {"category": {}}}))
             (path.parent / "example.png").write_bytes(b"image bytes")
             with patch.object(app, "FACTS_PATH", path):
                 fact = app.choose_fact("Test", image_only=True)

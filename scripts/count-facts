@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-parser = argparse.ArgumentParser(description="Count vetted and under-review facts.")
+parser = argparse.ArgumentParser(description="Count vetted and pending facts.")
 parser.add_argument(
     "--detail",
     choices=("all", "none", "vetted", "pending"),
@@ -22,12 +22,12 @@ try:
     with catalog_path.open(encoding="utf-8") as source:
         catalog = json.load(source)
     counts = {}
-    for section in ("vetted", "under_review"):
+    for section in ("vetted", "pending"):
         categories = catalog[section]["category"]
         if not isinstance(categories, dict) or not all(isinstance(items, list) for items in categories.values()):
             raise ValueError(f"{section} categories must be arrays of facts")
         counts[section] = {category: len(items) for category, items in categories.items()}
-    for section, title in (("vetted", "Vetted"), ("under_review", "Under review")):
+    for section, title in (("vetted", "Vetted"), ("pending", "Pending")):
         if args.detail not in ("all", "vetted" if section == "vetted" else "pending"):
             continue
         print(f"{title}:")
@@ -36,7 +36,7 @@ try:
         print()
     print("Summary:")
     print(f"  Vetted: {sum(counts['vetted'].values())}")
-    print(f"  Under review: {sum(counts['under_review'].values())}")
+    print(f"  Pending: {sum(counts['pending'].values())}")
     print(f"  Total: {sum(sum(categories.values()) for categories in counts.values())}")
 except (OSError, ValueError, KeyError, TypeError) as exc:
     print(f"Unable to count facts: {exc}", file=sys.stderr)
