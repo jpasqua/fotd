@@ -563,6 +563,37 @@
           "fact": "Meshtastic and MeshCore let people exchange short messages over off-grid radio networks.",
           "detail": "Both systems use small, low-power LoRa radios to send messages without cellular service or an internet connection. Compatible nodes can relay messages to extend their reach, although coverage depends on the available radio paths. Meshtastic and MeshCore cannot communicate directly with each other, so choose the system used by the people you want to reach. In the U.S., they can be used without an amateur radio license when operated under the applicable unlicensed-device rules.",
           "ref": {"url": "https://www.seeedstudio.com/blog/2026/03/23/meshcore-vs-meshtastic/", "title": "MeshCore or Meshtastic"}
+        },
+        {
+          "id": "012",
+          "fact": "FT8 contacts usually use a short, structured exchange.",
+          "detail": "A typical FT8 contact exchanges call signs, grid squares, signal reports, and acknowledgments using predefined messages. Its weak-signal design makes it useful for making contacts over difficult paths and pursuing awards. FT8 supports limited free text, but it isn't designed for the kind of extended conversation you might have on voice or a keyboard-to-keyboard mode.",
+          "ref": {"url": "https://github.com/ham-wiki/wiki/blob/main/docs/en-US/guides/6_digital_modes/6_2_ft8.md", "title": "making an FT8 contact"}
+        },
+        {
+          "id": "013",
+          "fact": "Some digital modes let you have a keyboard-to-keyboard conversation over the air.",
+          "detail": "Modes such as PSK31 and JS8 let operators type messages rather than rely on a short, structured exchange. You can share details about your station, the weather, or whatever else you'd discuss in an ordinary contact. Different modes send text at different speeds and perform differently when signals are weak or conditions are noisy.",
+          "ref": {"url": "https://www.sigidwiki.com/wiki/JS8", "title": "about JS8"}
+        },
+        {
+          "id": "014",
+          "fact": "PSK Reporter can show where your digital signal has been heard.",
+          "detail": "Participating receiving stations automatically report signals their software decodes. After calling CQ, you can check the map for reports of your signal to see which paths are open or compare performance on different bands. If no report appears, that doesn't necessarily mean nobody heard you: a receiving station must be monitoring, decode your signal, and upload a report.",
+          "ref": {"url": "https://beta.pskreporter.info/faq", "title": "about PSK Reporter"}
+        },
+        {
+          "id": "015",
+          "fact": "A digital-mode waterfall can show many signals while your radio stays on one dial frequency.",
+          "detail": "Software such as WSJT-X displays signals at different audio frequencies within the receiver's passband. You can select a signal in the waterfall to listen or respond, and look for a clear spot before transmitting. A space that looks clear at your station may still be in use somewhere you can't hear, so watch for activity before you call.",
+          "ref": {"url": "https://github.com/ham-wiki/wiki/blob/main/docs/en-US/guides/6_digital_modes/6_2_ft8.md", "title": "using the FT8 waterfall"},
+          "image": "ft8_waterfall.png"
+        },
+        {
+          "id": "016",
+          "fact": "When using a sound card for digital modes, your signal is transmitted at an offset from the radio's dial frequency.",
+          "detail": "For example, when transmitting in upper sideband, a 1,500 Hz audio tone places the corresponding RF tone about 1.5 kHz above the transmit dial frequency. This helps explain what the frequencies on a digital-mode waterfall represent. Allow for the full width of your signal near a band edge, and remember that split or computer control may change the radio's transmit dial frequency.",
+          "ref": {"url": "https://www.blog-radioamateur.com/en/ft8-frequencies/", "title": "FT8 dial and transmit frequencies"}
         }
       ],
       "Rules and Regulations": [
@@ -1251,7 +1282,7 @@
         },
         {
           "id": "009",
-          "fact": "POTA activators are ambassadors for amateur radio, and their stations should have minimal impact on other park visitors.",
+          "fact": "POTA activators are representatives of of the hobby, and their stations should have minimal impact on other park visitors.",
           "detail": "Avoid placing antennas, radials, and feed lines where they could obstruct trails or create tripping hazards. Respect park regulations, protect trees and vegetation, and leave your operating location as you found it. Curious visitors may never have encountered amateur radio before, making a park activation a wonderful opportunity to introduce someone to the hobby.",
           "ref": {
             "url": "https://docs.pota.app/docs/activator_reference/activator_guide-english.html"
@@ -1264,6 +1295,38 @@
           "ref": {
             "url": "https://www.sota.org.uk/Joining-In/Introduction-to-Activating"
           }
+        },
+        {
+          "id": "011",
+          "fact": "Parks on the Air grew out of a year-long celebration of U.S. national parks.",
+          "detail": "In 2016, ARRL's National Parks on the Air encouraged hams to operate from National Park Service sites. After the event ended, the enthusiasm continued, and organizers launched Parks on the Air as an ongoing program.",
+          "ref": {"url": "https://www.arrl.org/files/file/On%20the%20Air%20Email/POTA%20article.pdf", "title": "Parks on the Air"}
+        },
+        {
+          "id": "012",
+          "fact": "As a POTA hunter, you may encounter a pileup when several stations call an activator at once.",
+          "detail": "Listen for the activator's instructions and give your call sign when they're ready for another contact. If they respond to a different station, wait until that exchange is complete before calling again. Repeatedly calling over other stations makes the pileup harder for the activator to sort out and can slow things down for everyone.",
+          "ref": {"url": "https://www.onallbands.com/working-through-and-managing-pileups-during-park-and-summit-activations/", "title": "working POTA pileups"},
+          "image": "pota_pileup.png"
+        },
+        {
+          "id": "013",
+          "fact": "POTA contacts are often brief, which makes it easy to try hunting.",
+          "detail": "An activator may exchange little more than call signs and signal reports before moving on to the next hunter, especially when several stations are calling. Listen to a few contacts first to get a feel for the activator's pace.",
+          "ref": {"url": "https://docs.pota.app/docs/hunter_guide-english.html#exchange", "title": "POTA contact exchanges"}
+        },
+        {
+          "id": "014",
+          "fact": "POTA activity can be found on several bands and modes.",
+          "detail": "Activators use voice, CW, and digital modes on a variety of bands. VHF simplex contacts count too, so a handheld radio may be enough when other stations are within range. If you don't hear a park on one band or propagation changes, check the spotting page for another band or mode that fits your license privileges.",
+          "ref": {"url": "https://docs.pota.app/docs/rules.html#eligible-qsos", "title": "POTA eligible contacts"}
+        },
+        {
+          "id": "015",
+          "fact": "A POTA activator sets the pace and directs callers during a pileup.",
+          "detail": "When several hunters call at once, pick out a call sign or even part of one and ask that station to respond. If you didn't copy the full call, ask for a repeat before logging it. A steady pace and clear instructions help hunters know when to call, and it's fine to pause or take a break if you need one.",
+          "ref": {"url": "https://www.onallbands.com/working-through-and-managing-pileups-during-park-and-summit-activations/", "title": "managing POTA pileups"},
+          "image": "pota_pileup.png"
         }
       ],
       "Instruments and Measurements": [
@@ -1509,6 +1572,8 @@
   },
   "pending": {
     "category": {
+      "POTA": [
+      ],
       "Radios": [
       ],
       "Antennas": [
