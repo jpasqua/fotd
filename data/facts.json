@@ -161,6 +161,13 @@
           "id": "012",
           "fact": "A physically shortened antenna can be made resonant, but it may sacrifice efficiency and operating bandwidth.",
           "detail": "Loading coils are often used to make antennas shorter than their natural resonant length, which is particularly useful for mobile and portable HF operation. The trade-offs can include increased electrical losses and a narrower range of frequencies over which the antenna operates with a low SWR. A physically larger antenna will often perform better under otherwise similar conditions."
+        },
+        {
+          "id": "013",
+          "fact": "The rubber duck antenna supplied with a handheld radio can significantly limit its range.",
+          "detail": "Its short, flexible design is convenient to carry, but it can be much less effective than a larger antenna, especially on the 2-meter band. It may work fine for a nearby repeater or simplex contact, but weak signals can be difficult to hear or reach. Moving to a clearer location or using a suitable external antenna can improve both transmit and receive performance.",
+          "ref": {"url": "https://newhams.info/2025/04/24/factory-ht-antenna-rubber-ducky/", "title": "handheld rubber duck antennas"},
+          "image": "rubber_ducky.png"
         }
       ],
       "Radios": [
@@ -1577,7 +1584,6 @@
       "Radios": [
       ],
       "Antennas": [
-
       ],
       "Electronics / RF": [
 

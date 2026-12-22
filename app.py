@@ -17,7 +17,7 @@ def image_for(item):
     name = item.get("image", "")
     if not isinstance(name, str) or not name or Path(name).name != name:
         return None
-    if not IMAGE_NAME.fullmatch(name) or not (FACTS_PATH.parent / name).is_file():
+    if not IMAGE_NAME.fullmatch(name) or not (FACTS_PATH.parent / "images" / name).is_file():
         return None
     return name
 
@@ -123,7 +123,7 @@ def application(environ, start_response):
             name = path.removeprefix("/images/")
             if "/" in name or not IMAGE_NAME.fullmatch(name):
                 raise FileNotFoundError
-            image_path = FACTS_PATH.parent / name
+            image_path = FACTS_PATH.parent / "images" / name
             if not image_path.is_file():
                 raise FileNotFoundError
             body = image_path.read_bytes()

@@ -119,7 +119,7 @@ def frame(mode, t, fonts):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", nargs="?", type=Path, default=Path("data/iq-animation.gif"), help="output GIF path")
+    parser.add_argument("output", nargs="?", type=Path, default=Path("data/images/iq-animation.gif"), help="output GIF path")
     args = parser.parse_args()
     fonts = (font(30, True), font(20, True), font(16))
     frames = [frame(mode, n / FPS, fonts) for mode in MODES for n in range(int(DURATION * FPS))]

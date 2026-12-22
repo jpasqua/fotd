@@ -54,7 +54,7 @@ def create_frame(index, count):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", nargs="?", type=Path, default=Path("data/standing-wave.gif"), help="output GIF path")
+    parser.add_argument("output", nargs="?", type=Path, default=Path("data/images/standing-wave.gif"), help="output GIF path")
     args = parser.parse_args()
     frames = [create_frame(i, 60) for i in range(60)]
     # Exclusive creation avoids silently replacing an existing image.

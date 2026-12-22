@@ -68,7 +68,8 @@ class AppTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "facts.json"
             path.write_text(json.dumps({"vetted": {"category": {"Test": [{"id": "001", "fact": "Illustrated fact", "image": "example.png"}]}}, "pending": {"category": {}}}))
-            (path.parent / "example.png").write_bytes(b"image bytes")
+            (path.parent / "images").mkdir()
+            (path.parent / "images" / "example.png").write_bytes(b"image bytes")
             with patch.object(app, "FACTS_PATH", path):
                 status, body = self.request("/api/fact", "category=Test")
                 self.assertEqual(json.loads(body)["image"], "example.png")
@@ -86,7 +87,8 @@ class AppTests(unittest.TestCase):
                 {"id": "002", "fact": "Has image", "image": "example.png"},
                 {"id": "003", "fact": "Missing image", "image": "missing.png"}
             ]}}, "pending": {"category": {}}}))
-            (path.parent / "example.png").write_bytes(b"image bytes")
+            (path.parent / "images").mkdir()
+            (path.parent / "images" / "example.png").write_bytes(b"image bytes")
             with patch.object(app, "FACTS_PATH", path):
                 fact = app.choose_fact("Test", image_only=True)
                 self.assertEqual(fact["id"], "002")
