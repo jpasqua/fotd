@@ -1411,8 +1411,32 @@
           "detail": "Harmonics appear at multiples of the transmit frequency; for example, a 14 MHz signal has a second harmonic at 28 MHz. Unwanted harmonic emissions are a type of spurious emission: unwanted signals that can interfere with other radio services or stations. Measuring their strength can help you investigate interference or check whether a filter is working. Feed the transmitter into a properly rated dummy load and provide the analyzer with a safely attenuated sample; check the instrument's limits and measurement procedure before transmitting.",
           "ref": {"url": "https://www.tinysa.org/wiki/pmwiki.php?n=Main.Harmonics", "title": "measuring harmonics"},
           "image": "measure_harmonics.png"
+        },
+        {
+          "id": "015",
+          "fact": "A 10× oscilloscope probe does not automatically increase the maximum safe measurement voltage by 10x.",
+          "detail": "A 10× probe reduces the signal reaching the scope input, but the voltage at its tip is also limited by the probe's own rating. For example, Rigol rates its RP2200 probe at 150 volts AC in 1× mode and 300 volts AC in 10× mode for category II measurements. Check the scope and probe specifications for the actual setup, including frequency and measurement-category limits.",
+          "image": "probe_max_v.png"
+        },
+        {
+          "id": "016",
+          "fact": "The ground clip on a typical bench oscilloscope probe is connected to earth ground.",
+          "detail": "On most bench scopes, the ground connections of all channels are connected to one another and to earth ground. Connecting a clip to a point that isn't at ground potential can create a short circuit through the scope, potentially damaging equipment or causing injury. Before connecting it, check the circuit and attach the clip only to a suitable ground point. To measure between two points that aren't at earth ground, use a properly rated differential probe and follow its instructions. Never defeat the oscilloscope's protective earth connection to make a measurement.",
+          "ref": {"url": "https://www.youtube.com/watch?v=xaELqAo4kkQ&pp=ygUSc2NvcGUgZ3JvdW5kIHByb2Jl", "title": "How NOT To Blow Up Your Oscilloscope!"}
+        },
+        {
+          "id": "017",
+          "fact": "An arbitrary waveform generator (AWG) is built for flexible waveform shapes, while an RF signal generator is built for clean, precisely controlled radio signals.",
+          "detail": "An AWG can produce audio tones, pulses, and custom waveforms for testing circuits, and many can also generate signals at HF frequencies. An RF signal generator often offers accurately calibrated, very weak signals with good shielding, which makes it better suited to testing receiver sensitivity. Their capabilities can overlap, so compare frequency range, output levels, signal quality, and modulation options before choosing.",
+          "image": "awg_vs_siggen.png"
+        },
+        {
+          "id": "018",
+          "fact": "A spectrum analyzer's resolution bandwidth affects how well it can distinguish signals that are close together in frequency.",
+          "detail": "Resolution bandwidth (RBW) sets the width of the analyzer's measurement filter. A narrower RBW can reveal two nearby signals that would otherwise appear as one. It can also lower the displayed noise floor, making weak signals easier to see. The tradeoff is that a narrower RBW can slow the sweep. Different analyzers offer different ranges of RBW settings and sweep speeds.",
+          "ref": {"url": "https://www.keysight.com/used/us/en/knowledge/glossary/oscilloscopes/what-is-resolution-bandwidth#c58144", "title": "understanding RBW"},
+          "image": "rbw.png"
         }
-
       ],
       "Safety": [
         {
