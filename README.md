@@ -48,6 +48,27 @@ Optional query parameters:
 
 Visitors get a randomly selected fact from the initial category, can switch freely between categories, and can use **[refresh]** to draw another fact in the selected category. With `categories=no`, refresh draws from all categories. With `imageonly=true`, only categories with usable images are offered and only image-bearing facts are selected. All state remains only while the frame is open; reloading starts over.
 
+## Usage statistics
+
+Each successful fact response is recorded as one compact JSON line in `stats/facts-YYYY-MM.jsonl`, using UTC timestamps. This includes initial selections, refreshes, category changes, and direct API requests. Records contain the format version `v`, time `at`, category `c`, and fact `id`; no visitor identifiers are recorded. Counts represent facts served, not confirmed views or unique visitors. Failed requests are not counted, and logging failures do not prevent a fact from being served.
+
+For example:
+
+```json
+{"v":1,"at":"2026-12-13T15:30:00+00:00","c":"Antennas","id":"003"}
+```
+
+Set `FOTD_STATS_DIR` to choose a different writable directory. Keep statistics outside the web document root; the application process must be able to create and write to the directory. The default `stats/` directory is excluded from Git. Check the application error log if statistics cannot be written.
+
+To show totals by UTC date, category, and fact, or export individual events to CSV:
+
+```sh
+python3 scripts/report_stats.py stats
+python3 scripts/report_stats.py stats --csv > facts.csv
+```
+
+Substitute the configured directory for `stats` when needed. The CSV command replaces an existing `facts.csv`. Invalid records are skipped with a warning. Category and ID identify a fact together; changing either later can affect historical reports.
+
 ## Facts and maintenance
 
 Count facts with `scripts/count-facts` from the project directory. By default, it shows totals for each section and the whole catalog. Add `--detail=all` to include category counts for both sections, `--detail=vetted` for vetted facts, or `--detail=pending` for facts under review. `--detail` without a value is equivalent to `--detail=vetted`, and `--detail=none` explicitly selects the default summary-only output. It counts catalog entries, including any that the application would skip as invalid.

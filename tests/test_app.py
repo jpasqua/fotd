@@ -1,4 +1,5 @@
 import json
+import io
 from pathlib import Path
 import sys
 import unittest
@@ -10,6 +11,38 @@ import app
 
 
 class AppTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        stats_env = patch.dict("os.environ", {"FOTD_STATS_DIR": directory.name})
+        stats_env.start()
+        self.addCleanup(stats_env.stop)
+        self.stats_directory = Path(directory.name)
+
+    def test_fact_requests_are_recorded_but_invalid_requests_are_not(self):
+        status, body = self.request("/api/fact", "category=Antennas")
+        self.assertEqual(status[0], "200 OK")
+        fact = json.loads(body)
+        self.request("/api/fact", "category=Invalid")
+        paths = list(self.stats_directory.glob("facts-*.jsonl"))
+        self.assertEqual(len(paths), 1)
+        records = [json.loads(line) for line in paths[0].read_text().splitlines()]
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["c"], fact["category"])
+        self.assertEqual(records[0]["id"], fact["id"])
+        self.assertEqual(records[0]["v"], 1)
+        self.assertTrue(records[0]["at"].endswith("+00:00"))
+
+    def test_logging_failure_does_not_prevent_serving_a_fact(self):
+        errors = io.StringIO()
+        result = []
+        with patch.object(app, "record_fact", side_effect=OSError("unwritable")):
+            body = b"".join(app.application({"PATH_INFO": "/api/fact", "wsgi.errors": errors},
+                                            lambda status, headers: result.append(status)))
+        self.assertEqual(result[0], "200 OK")
+        self.assertIn("fact", json.loads(body))
+        self.assertIn("unwritable", errors.getvalue())
+
     def test_catalog_ids_are_numeric_and_unique_per_category(self):
         with app.FACTS_PATH.open(encoding="utf-8") as source:
             catalog = json.load(source)

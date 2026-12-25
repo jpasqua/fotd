@@ -1,4 +1,6 @@
 """Embeddable Ham Fact of the Day widget, implemented as a WSGI app."""
+import datetime as dt
+import fcntl
 import json
 import mimetypes
 import os
@@ -10,6 +12,20 @@ from urllib.parse import parse_qs, urlsplit
 ROOT = Path(__file__).resolve().parent
 FACTS_PATH = ROOT / "data" / "facts.json"
 IMAGE_NAME = re.compile(r"^[\w.-]+\.(?:png|jpe?g|gif|webp)$", re.I)
+
+
+def record_fact(fact):
+    """Append a compact record of a fact served, using UTC monthly files."""
+    now = dt.datetime.now(dt.timezone.utc)
+    event = {"v": 1, "at": now.isoformat(timespec="seconds"),
+             "c": fact["category"], "id": fact["id"]}
+    directory = Path(os.environ.get("FOTD_STATS_DIR", str(ROOT / "stats")))
+    directory.mkdir(parents=True, exist_ok=True)
+    with (directory / f"facts-{now:%Y-%m}.jsonl").open("a", encoding="utf-8") as log:
+        fcntl.flock(log, fcntl.LOCK_EX)
+        log.write(json.dumps(event, separators=(",", ":"), ensure_ascii=False) + "\n")
+        log.flush()
+        fcntl.flock(log, fcntl.LOCK_UN)
 
 
 def image_for(item):
@@ -118,7 +134,14 @@ def application(environ, start_response):
             image_only = query.get("imageonly", ["false"])[0].lower()
             if image_only not in ("true", "false"):
                 raise ValueError("Invalid imageonly parameter.")
-            body = json.dumps(choose_fact(category, query.get("previous", [None])[0], image_only == "true", query.get("previous_category", [None])[0])).encode()
+            fact = choose_fact(category, query.get("previous", [None])[0], image_only == "true", query.get("previous_category", [None])[0])
+            body = json.dumps(fact).encode()
+            try:
+                record_fact(fact)
+            except OSError as exc:
+                errors = environ.get("wsgi.errors")
+                if errors is not None:
+                    print(f"Unable to record fact statistics: {exc}", file=errors)
         elif path.startswith("/images/"):
             name = path.removeprefix("/images/")
             if "/" in name or not IMAGE_NAME.fullmatch(name):
