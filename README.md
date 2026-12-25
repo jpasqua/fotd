@@ -69,6 +69,14 @@ python3 scripts/report_stats.py stats --csv > facts.csv
 
 Substitute the configured directory for `stats` when needed. The CSV command replaces an existing `facts.csv`. Invalid records are skipped with a warning. Category and ID identify a fact together; changing either later can affect historical reports.
 
+On Namecheap, run the report from the application directory using the app's Python interpreter. For example:
+
+```sh
+~/virtualenv/python_apps/kr4ml/fotd/3.13/bin/python3 scripts/report_stats.py stats
+```
+
+For CSV output, add `--csv > facts.csv` to the command. The interpreter path and Python version depend on the application configuration; check **Setup Python App** in cPanel for the correct virtual environment path.
+
 ## Facts and maintenance
 
 Count facts with `scripts/count-facts` from the project directory. By default, it shows totals for each section and the whole catalog. Add `--detail=all` to include category counts for both sections, `--detail=vetted` for vetted facts, or `--detail=pending` for facts under review. `--detail` without a value is equivalent to `--detail=vetted`, and `--detail=none` explicitly selects the default summary-only output. It counts catalog entries, including any that the application would skip as invalid.
