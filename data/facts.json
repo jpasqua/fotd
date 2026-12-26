@@ -1,95 +1,6 @@
 {
   "vetted": {
     "category": {
-      "Emergency Communications": [
-        {
-          "id": "001",
-          "fact": "SKYWARN spotters help the National Weather Service by reporting hazardous weather, and amateur radio is one way those reports can be relayed.",
-          "detail": "During severe weather, local amateur radio nets may collect reports of conditions such as hail, damaging winds, or flooding and pass them to the National Weather Service. Listen for net instructions and report what you observed, where it occurred, and when it happened. Check with your local National Weather Service office or radio club for training, reporting criteria, and net frequencies, which vary by area. Always put your own safety first.",
-          "ref": {
-            "url": "https://www.weather.gov/skywarn/"
-          }
-        },
-        {
-          "id": "002",
-          "fact": "In an emergency, pass the essential information first: who you are, where you are, what happened, and what help is needed.",
-          "detail": "Keep the initial report concise so the receiving station can quickly relay or act on it.",
-          "ref": {
-            "url": "https://www.dummies.com/article/technology/digital-audio-radio/ham-radio/how-to-operate-a-ham-radio-in-an-emergency-160429/"
-          }
-        },
-        {
-          "id": "003",
-          "fact": "Writing down a message helps you relay it accurately when it passes through several stations.",
-          "detail": "Record the sender, intended recipient, time, and any requested action using the net or served agency's message format. Relay the message without changing its meaning, ask for a repeat when something is unclear, and use phonetics or read back names, addresses, and numbers to catch errors."
-        },
-        {
-          "id": "004",
-          "fact": "An unconfirmed report can spread quickly over an emergency net.",
-          "detail": "Distinguish what you observed yourself from information passed along by someone else, and identify the source and any uncertainty. Use clear, plain language and follow the served agency's process for verifying and reporting information."
-        },
-        {
-          "id": "005",
-          "fact": "Your own safety comes before setting up a radio station or passing traffic.",
-          "detail": "Avoid damaged structures, floodwater, downed power lines, and other hazards. Follow instructions from emergency officials, and choose a safe location before deploying antennas or equipment."
-        },
-        {
-          "id": "006",
-          "fact": "Amateur radio can provide another way to communicate when phone or internet service is unavailable.",
-          "detail": "VHF and UHF stations can connect operators locally, while HF may reach other regions when propagation permits. Each path depends on suitable equipment, power, and conditions. Test your planned routes and have alternatives ready; a radio alone does not guarantee a connection."
-        },
-        {
-          "id": "007",
-          "fact": "A local amateur radio club or ARES group can help you prepare to support emergency communications.",
-          "detail": "A Technician license is enough to participate in many local VHF and UHF activities. Ask the group about its nets, equipment, training, and activation procedures. Exercises and public-service events provide practice setting up, relaying messages, and working with others before an emergency.",
-          "ref": {
-            "url": "https://www.arrl.org/ares",
-            "title": "about ARES"
-          }
-        },
-        {
-          "id": "008",
-          "fact": "A repeater can extend local radio coverage, but an emergency plan should also include a direct simplex option.",
-          "detail": "Repeaters depend on equipment and power that may be affected by an incident. Agree on an authorized simplex frequency, program both the repeater and simplex settings, and test them from likely locations. Keep a paper copy of frequencies, offsets, and access tones in case a radio needs to be reprogrammed."
-        },
-        {
-          "id": "009",
-          "fact": "An emergency radio kit should work as a complete station, not just contain a charged handheld.",
-          "detail": "Pack the radio, antenna, power source, charging equipment, and necessary cables and adapters together. Periodically assemble and test the station on battery power, including any computer or other equipment you expect to use. Estimate runtime based on how much you transmit and keep a suitable way to recharge."
-        },
-        {
-          "id": "010",
-          "fact": "Winlink can exchange textual messages over radio, including when a local internet connection is unavailable.",
-          "detail": "A station needs a compatible radio, computer or other supported device, software, and an appropriate radio path to another Winlink station. Set up your account and practice sending and receiving messages before you need the system.",
-          "ref": {
-            "url": "https://winlink.org/",
-            "title": "about Winlink"
-          }
-        },
-        {
-          "id": "011",
-          "fact": "A family communications plan should identify who will contact whom and how.",
-          "detail": "Agree on contact times, frequencies or channels, backup methods, and a way to share health-and-welfare information if your first method fails. Make sure each person has appropriate equipment and authorization for the radio service being used, and practice the plan together. Remember that ordinary amateur radio transmissions can be heard by others."
-        },
-        {
-          "id": "012",
-          "fact": "Radio services such as MURS can complement amateur radio in a community emergency communications plan.",
-          "detail": "In the United States, the Multi-Use Radio Service (MURS) provides five shared VHF channels for short-distance communication without an individual license. It may be useful for local communication among people who aren't amateur operators, including in rural communities. Use equipment certified for MURS, agree on channels in advance, and test coverage; amateur radios aren't automatically authorized for transmitting on MURS frequencies.",
-          "ref": { "url": "https://wiki.radioreference.com/index.php/Multi-Use_Radio_Service" }
-        },
-        {
-          "id": "013",
-          "fact": "After Hurricane Maria struck Puerto Rico in 2017, amateur radio volunteers helped restore communication between communities and relief organizations.",
-          "detail": "With communications infrastructure badly damaged, local hams and volunteers recruited through the American Red Cross and ARRL helped relay health-and-welfare messages and supported agencies and utility crews. The response illustrates how trained operators can provide another communication path when normal systems are disrupted.",
-          "ref": {"url": "https://www.arrl.org/news/force-of-50-amateur-radio-volunteers-deploying-throughout-puerto-rico", "title": "Hurricane Maria response"}
-        },
-        {
-          "id": "014",
-          "fact": "Amateur radio can be part of a Community Emergency Response Team's (CERT) communications plan.",
-          "detail": "CERT volunteers train to help their communities prepare for and respond to emergencies. Depending on local plans, licensed hams may help relay team status, damage reports, and requests for assistance. Battery-powered ham radios can provide a valuable way to pass those messages when phone service or internet access is unavailable. A CERT communications plan identifies how team members contact one another and coordinate with other responders. Contact your local CERT program to learn its plan and practice with the team.",
-          "ref": {"url": "https://www.ready.gov/sites/default/files/2020-08/cert_emergencycommunications_pm_100615.pdf", "title": "CERT emergency communications manual"}
-        }
-      ],
       "Antennas": [
         {
           "id": "001",
@@ -170,105 +81,183 @@
           "image": "rubber_ducky.png"
         }
       ],
-      "Radios": [
+      "Contesting": [
         {
           "id": "001",
-          "fact": "Your radio’s S-meter indicates received signal strength. Ideally, each S-unit represents 6 dB, or a 4x change in signal power.",
-          "detail": "S-meter calibration varies between radios, so readings are best used for relative comparisons. Signals above S9 are reported in dB over S9.",
+          "fact": "Radio contests challenge operators to make qualifying contacts during a set period.",
+          "detail": "Each contest has its own rules and exchange, which might include a signal report, state, or serial number. To get started, listen to a few contacts to hear how the exchange works, then try calling a station. You can participate for a few contacts or spend more time and submit a log for scoring.",
+          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "contest basics"}
+        },
+        {
+          "id": "002",
+          "fact": "You don't have to be competing to join a radio contest.",
+          "detail": "Many operators get on the air during contests to practice, try out their stations, or just enjoy making contacts. Stay for ten minutes or the whole event, and make as many or as few contacts as you like.",
+          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "ARRL contest basics"}
+        },
+        {
+          "id": "003",
+          "fact": "Every contest has its own rules.",
+          "detail": "The rules say when the event takes place, which bands and modes you can use, what information stations exchange, and how scoring works. Give them a quick read before you start, and stay within your license privileges.",
+          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "ARRL contest basics"}
+        },
+        {
+          "id": "004",
+          "fact": "A contest exchange is the information two stations trade to complete a contact.",
+          "detail": "It might include a signal report, state, grid square, or a serial number that goes up with each contact. What you send may differ from what you receive. Listen to a few contacts before calling so you know what to expect.",
+          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "ARRL contest basics"}
+        },
+        {
+          "id": "005",
+          "fact": "\"Searching and pouncing\" means tuning around and answering stations that are calling.",
+          "detail": "Listen for a station calling \"CQ contest,\" an invitation for other stations to call. When it's ready for a new contact, give your full call sign once; phonetics can help on voice. Trade exchanges, log the contact, and go find another. It's a comfortable way to start at your own pace.",
+          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "ARRL contest basics"}
+        },
+        {
+          "id": "006",
+          "fact": "\"Running\" means staying on one frequency and letting other stations come to you.",
+          "detail": "Find a clear spot, ask whether the frequency is in use, and then call \"CQ contest.\" Answer each station that replies, trade exchanges, and log the contact. You don't need a big station to try it, especially when band conditions are good.",
+          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "ARRL contest basics"}
+        },
+        {
+          "id": "007",
+          "fact": "A submitted log serves as your contest entry.",
+          "detail": "A log typically records each station's call sign, the date and time in UTC, the band or frequency, the mode, and the exchanges sent and received. Logging software can handle much of this for you. Try it out before the contest begins.",
+          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "ARRL contest basics"}
+        },
+        {
+          "id": "008",
+          "fact": "In many contests, contacting new places can multiply your score.",
+          "detail": "These bonuses are called multipliers. For example, if your contacts earn 100 points and each state counts as a multiplier, working 10 states gives you 100 × 10, or 1,000 points. What counts as a multiplier varies from contest to contest.",
+          "ref": {"url": "https://contests.arrl.org/ContestRules/10M-Rules.pdf#page=2", "title": "ARRL 10-Meter Contest rules"}
+        },
+        {
+          "id": "009",
+          "fact": "You may be able to contact the same station more than once in a contest.",
+          "detail": "It depends on the event. In the ARRL 10-Meter Contest, for example, you can work a station once on voice and once on Morse code (CW). A repeat that doesn't count is called a \"dupe,\" and logging software can warn you about it.",
+          "ref": {"url": "https://contests.arrl.org/ContestRules/10M-Rules.pdf", "title": "ARRL 10-Meter Contest rules"}
+        },
+        {
+          "id": "010",
+          "fact": "Entry categories let you compare your score with similar stations.",
+          "detail": "Categories may depend on the number of operators, transmitter power, modes used, or whether you use spotting help, such as online lists of who is on which frequency. Pick the one that matches how you plan to operate.",
+          "ref": {"url": "https://contests.arrl.org/ContestRules/10M-Rules.pdf", "title": "ARRL 10-Meter Contest rules"}
+        },
+        {
+          "id": "011",
+          "fact": "Sending in your log helps, even if you made only a few contacts.",
+          "detail": "Sponsors use logs to calculate results and to check other operators' contacts. Many accept Cabrillo files, a standard format that logging programs can create. Follow the contest's submission instructions and watch the deadline.",
+          "ref": {"url": "https://contests.arrl.org/ContestRules/10M-Rules.pdf", "title": "ARRL 10-Meter Contest rules"}
+        },
+        {
+          "id": "012",
+          "fact": "Some ham radio activities can feel like contests, even when their organizers don't call them contests.",
+          "detail": "Parks on the Air (POTA) is an operating and awards program; its rules say it isn't a contest. ARRL Field Day combines operating practice and public outreach with points and published results. ARRL says Field Day isn't a contest, though it also describes the event as an informal contest. Some hams enjoy making as many contacts as they can, while others prefer a relaxed pace.",
+          "ref": {"url": "https://www.arrl.org/field-day", "title": "ARRL Field Day"}
+        }
+      ],
+      "Digital Modes": [
+        {
+          "id": "001",
+          "fact": "Digital modes encode information for transmission and decode it at the receiving station.",
+          "detail": "Different modes trade off speed, signal-to-noise performance, bandwidth, and ability to handle fading.",
+          "image": "Digital_modes.png",
           "ref": {
-            "url": "https://www.onallbands.com/what-hams-need-to-know-about-s-meters/"
+            "url": "https://wsjt.sourceforge.io/wsjtx-doc/wsjtx-main-2.6.0.html"
           }
         },
         {
           "id": "002",
-          "fact": "When the signal from a nearby station is exceptionally strong, it may cause distortion or phantom signals.",
-          "detail": "Try your radio's input attenuator to deal with that issue. Be sure to turn it off when you need to hear weaker stations.",
-          "image": "att_button.jpg"
+          "fact": "Many amateur digital modes use a computer sound card as the interface between software and radio audio.",
+          "detail": "The radio's receive audio goes to the computer's audio input, and the computer's audio output feeds the radio's transmit audio input. Some radios provide both connections through a single USB cable; others use audio cables or an external interface. Transmit control (PTT) may use a USB or serial connection, a dedicated interface, or the radio's VOX function. Adjust audio levels carefully: excessive transmit drive can produce a distorted, wide signal.",
+          "image": "digimodes_connections.png"
         },
         {
           "id": "003",
-          "fact": "Squelch keeps your FM radio quiet when no signal is being received.",
-          "detail": "FM squelch listens for the hiss that is strongest when no signal is present, and mutes the speaker when there is too much noise. Set it just high enough to silence the hiss; set it too high, and you may miss weak stations. The squelch control is often near the volume control.",
-          "image": "squelch_knob.jpg"
+          "fact": "Some digital modes can recover signals that are too weak to hear clearly through your radio's speaker.",
+          "detail": "Modes such as FT8, FT4, and WSPR use sophisticated signal processing to extract information from very weak signals. This allows stations with modest antennas and low transmit power to communicate over surprisingly long distances, even when band conditions are poor."
         },
         {
           "id": "004",
-          "fact": "A receiver's selectivity is its ability to receive a desired signal while rejecting signals on nearby frequencies.",
-          "detail": "Better selectivity helps reduce interference from adjacent channels. Using a narrower receive filter can improve selectivity, but if the filter is too narrow, voices may sound less natural or become harder to understand."
+          "fact": "Some digital modes require your computer's clock to be accurately synchronized.",
+          "detail": "Modes such as FT8 and FT4 use precisely timed transmission and reception periods. If your computer's clock is off by even a few seconds, you may have difficulty decoding other stations or completing contacts. Internet time synchronization or a GPS-based time source can help keep your clock accurate."
         },
         {
           "id": "005",
-          "fact": "Your radio's RF gain control adjusts how strongly the receiver responds to incoming signals.",
-          "detail": "If strong signals or noise are overwhelming the receiver, try turning RF gain down. It can make listening more comfortable, but too little gain can make weak stations harder to hear."
+          "fact": "APRS allows amateur radio operators to share their location, weather conditions, messages, and other information over the air.",
+          "detail": "The Automatic Packet Reporting System (APRS) is commonly used to track vehicles, report local weather conditions, and exchange short messages. APRS digipeaters can relay packets to extend their range, while internet gateways (IGates) connect radio-based APRS activity to a worldwide network. Websites such as aprs.fi allow anyone to view much of this activity on an interactive map.",
+          "ref": {
+            "url": "https://aprs.fi",
+            "title": "aprs.fi"
+          }
         },
         {
           "id": "006",
-          "fact": "A receiver's sensitivity is its ability to detect and receive weak signals.",
-          "detail": "Better sensitivity helps you hear distant or low-power stations. While sensitivity determines how weak a signal you can receive, selectivity determines how well you can separate that signal from others on nearby frequencies."
+          "fact": "Digital voice modes can carry both voice and additional information in a single radio transmission.",
+          "detail": "Modes such as DMR, D-STAR, and System Fusion convert your voice into digital data before transmitting it. Depending on the system, transmissions can also include callsigns, GPS locations, and other information. Internet-linked repeaters and personal hotspots can connect operators around the world, even when using a low-power handheld radio."
         },
         {
           "id": "007",
-          "fact": "An external RF power amplifier can increase the transmit power of a low-power transceiver.",
-          "detail": "The amplifier takes the relatively low-power signal from your transceiver and delivers a higher-power version to your antenna, potentially allowing you to reach more distant stations. It is important to match the transceiver's output power to the amplifier's input requirements to avoid distortion or damage. A power amplifier does not improve your ability to receive weak signals."
+          "fact": "Digital modes can place greater thermal demands on your radio than voice operation.",
+          "detail": "Unlike SSB voice transmissions, which vary in power as you speak, many digital modes transmit at a nearly constant power level for extended periods. Operating at reduced power and providing adequate ventilation can help prevent your radio and power amplifier from overheating. Check your equipment's ratings for continuous-duty operation."
         },
         {
           "id": "008",
-          "fact": "A waterfall display shows received signals by frequency, strength, and time.",
-          "detail": "A waterfall shows how signals change over time, using color or brightness to indicate signal strength. It helps you identify activity, estimate a signal's bandwidth, and find a clear frequency before transmitting.",
-          "image": "waterfall.png"
+          "fact": "WSPR allows you to discover how far your radio signals are traveling without making a conventional two-way contact.",
+          "detail": "The Weak Signal Propagation Reporter (WSPR) mode transmits short messages containing your callsign, approximate location, and transmit power. Receiving stations around the world automatically upload reception reports to an online database, allowing you to visualize propagation conditions, discover where your signals are being heard, and compare antenna performance.",
+          "ref": {
+            "url": "https://wspr.rocks/?action=fetch&view=map",
+            "title": "WSPR Rocks!"
+          }
         },
         {
           "id": "009",
-          "fact": "A software-defined radio (SDR) uses digital processing to perform functions that traditionally required dedicated radio circuits.",
-          "detail": "An SDR still needs hardware to receive radio signals and convert them into digital samples. Software or digital circuitry can then perform tasks such as filtering and demodulation. This flexibility makes it possible to support different modes and features without changing the receiver's hardware.",
-          "ref": {"url": "https://www.arrl.org/software-defined-radio", "title": "SDR on ARRL"}
+          "fact": "Some digital modes allow you to exchange email over amateur radio without a local internet connection.",
+          "detail": "Systems such as Winlink allow amateur radio operators to send and receive email through radio gateways. This can be particularly useful in remote locations, aboard boats, and during emergencies when conventional communications infrastructure is unavailable. Some configurations also support direct radio-to-radio message exchanges.",
+          "ref": {
+            "url": "https://winlink.org/"
+          }
         },
         {
           "id": "010",
-          "fact": "I/Q signals seem like magic and are at the heart of most software-defined radios (SDRs).",
-          "detail": "The magic is that by independently varying the amplitudes of two signal components (I and Q) whose carriers are 90 degrees out of phase, an SDR can control both the amplitude and phase of a radio signal. This enables software to generate and demodulate virtually any modulation mode, including AM, FM, SSB, and PSK.",
-          "ref": {"url": "https://www.allaboutcircuits.com/textbook/radio-frequency-analysis-design/radio-frequency-demodulation/understanding-i-q-signals-and-quadrature-modulation/", "title": "understanding I/Q"},
-          "image": "iq_demo.gif"
+          "fact": "Though it's not a digital mode, SSTV allows operators to exchange pictures over the air.",
+          "detail": "Slow Scan Television (SSTV) converts a picture into audio tones that can be transmitted using an ordinary voice-capable radio. Software at the receiving station reconstructs the picture, typically over a period of seconds to a few minutes. The International Space Station occasionally holds SSTV events during which anyone with suitable receiving equipment can collect images."
         },
         {
           "id": "011",
-          "fact": "An inexpensive receive-only SDR can be a useful way to explore radio without buying a transceiver.",
-          "detail": "A USB SDR connected to a computer and a suitable antenna can let you listen to signals and experiment with different modes. Coverage varies by model, so check that it receives the frequencies you want. Some devices, such as RTL-SDR receivers, cannot transmit.",
-          "ref": {"url": "https://www.rtl-sdr.com/about-rtl-sdr/", "title": "about RTL-SDR"}
+          "fact": "Meshtastic and MeshCore let people exchange short messages over off-grid radio networks.",
+          "detail": "Both systems use small, low-power LoRa radios to send messages without cellular service or an internet connection. Compatible nodes can relay messages to extend their reach, although coverage depends on the available radio paths. Meshtastic and MeshCore cannot communicate directly with each other, so choose the system used by the people you want to reach. In the U.S., they can be used without an amateur radio license when operated under the applicable unlicensed-device rules.",
+          "ref": {"url": "https://www.seeedstudio.com/blog/2026/03/23/meshcore-vs-meshtastic/", "title": "MeshCore or Meshtastic"}
         },
         {
           "id": "012",
-          "fact": "An SDR can record a range of radio spectrum for later examination, not just the audio from one tuned signal.",
-          "detail": "Many SDR applications can save I/Q samples covering the receiver's selected bandwidth. You can replay the recording and tune or change modes within that captured range, which is useful for studying a brief band opening or investigating interference. Wide recordings can use disk space quickly."
+          "fact": "FT8 contacts usually use a short, structured exchange.",
+          "detail": "A typical FT8 contact exchanges call signs, grid squares, signal reports, and acknowledgments using predefined messages. Its weak-signal design makes it useful for making contacts over difficult paths and pursuing awards. FT8 supports limited free text, but it isn't designed for the kind of extended conversation you might have on voice or a keyboard-to-keyboard mode.",
+          "ref": {"url": "https://github.com/ham-wiki/wiki/blob/main/docs/en-US/guides/6_digital_modes/6_2_ft8.md", "title": "making an FT8 contact"}
         },
         {
           "id": "013",
-          "fact": "Strong nearby transmissions can overload or damage an SDR receiver if you connect it to a transmitting station without protection.",
-          "detail": "A receive-only SDR's input is not designed to absorb a transceiver's output power. If you want to share an antenna between them, use a suitable transmit/receive switching and protection arrangement rated for your equipment, and follow the manufacturers' instructions before transmitting.",
-          "ref": {"url": "https://www.rtl-sdr.com/using-a-transmit-receive-switch-to-protect-an-sdr-from-a-transmit-radio/", "title": "protect your SDR"}
+          "fact": "Some digital modes let you have a keyboard-to-keyboard conversation over the air.",
+          "detail": "Modes such as PSK31 and JS8 let operators type messages rather than rely on a short, structured exchange. You can share details about your station, the weather, or whatever else you'd discuss in an ordinary contact. Different modes send text at different speeds and perform differently when signals are weak or conditions are noisy.",
+          "ref": {"url": "https://www.sigidwiki.com/wiki/JS8", "title": "about JS8"}
         },
         {
           "id": "014",
-          "fact": "There is no \"best\" radio - even within a category.",
-          "detail": "The best choice depends on how you plan to use it and which features matter most to you. Two portable HF radios, for example, may differ in size, battery life, power output, receiver performance, and ease of use. A radio that's ideal for POTA may not be the best fit for a home station. Radios also need to fit your budget. Many new hams start with an inexpensive handheld as they learn the hobby. When possible, talk to people you trust, try their radios, and see what works best for you."
+          "fact": "PSK Reporter can show where your digital signal has been heard.",
+          "detail": "Participating receiving stations automatically report signals their software decodes. After calling CQ, you can check the map for reports of your signal to see which paths are open or compare performance on different bands. If no report appears, that doesn't necessarily mean nobody heard you: a receiving station must be monitoring, decode your signal, and upload a report.",
+          "ref": {"url": "https://beta.pskreporter.info/faq", "title": "about PSK Reporter"}
         },
         {
           "id": "015",
-          "fact": "RIT lets you tune your receiver without changing your transmit frequency.",
-          "detail": "Receiver incremental tuning (RIT), sometimes called a clarifier, is handy when a station answers your CQ slightly off frequency. You can tune in their signal more clearly while continuing to transmit where they're listening. It can also help when stations in a net are on slightly different frequencies. Turn RIT off or reset it when you're finished so the offset doesn't affect the next station you tune in.",
-          "ref": {"url": "https://www.barc.org/wp-content/uploads/2019/04/sparc_201904.pdf#page=2", "title": "using RIT and XIT"}
+          "fact": "A digital-mode waterfall can show many signals while your radio stays on one dial frequency.",
+          "detail": "Software such as WSJT-X displays signals at different audio frequencies within the receiver's passband. You can select a signal in the waterfall to listen or respond, and look for a clear spot before transmitting. A space that looks clear at your station may still be in use somewhere you can't hear, so watch for activity before you call.",
+          "ref": {"url": "https://github.com/ham-wiki/wiki/blob/main/docs/en-US/guides/6_digital_modes/6_2_ft8.md", "title": "using the FT8 waterfall"},
+          "image": "ft8_waterfall.png"
         },
         {
           "id": "016",
-          "fact": "A receiver's bandwidth control can help you hear a signal when nearby frequencies are busy.",
-          "detail": "Narrowing the receive filter can reduce unwanted signals or noise beside the one you're listening to. A narrow setting is often useful for CW, while voice generally needs a wider filter to sound natural. Experiment with the control: making the filter too narrow can also cut off part of the signal you want.",
-          "ref": {"url": "https://www.hamradioschool.com/articles/ssb-receive-filter-bandwidth.html", "title": "SSB receive filter bandwidth"}
-        },
-        {
-          "id": "017",
-          "fact": "A noise blanker can reduce some kinds of pulsed electrical interference.",
-          "detail": "A noise blanker detects short, strong pulses, such as some ignition noise, and briefly mutes or reduces the received signal while each pulse is present. If you hear this kind of noise, try the blanker and compare reception with it on and off. It may do little for other kinds of noise, and some settings can distort a desired signal, so leave it off when it doesn't help.",
-          "ref": {"url": "https://www.hamradioschool.com/articles/ignition-interference-in-mobile-stations.html"}
+          "fact": "When using a sound card for digital modes, your signal is transmitted at an offset from the radio's dial frequency.",
+          "detail": "For example, when transmitting in upper sideband, a 1,500 Hz audio tone places the corresponding RF tone about 1.5 kHz above the transmit dial frequency. This helps explain what the frequencies on a digital-mode waterfall represent. Allow for the full width of your signal near a band edge, and remember that split or computer control may change the radio's transmit dial frequency.",
+          "ref": {"url": "https://www.blog-radioamateur.com/en/ft8-frequencies/", "title": "FT8 dial and transmit frequencies"}
         }
       ],
       "Electronics / RF": [
@@ -396,6 +385,175 @@
           "ref": {"url": "https://www.youtube.com/watch?v=Nu_qwvDuMGg", "title": "crystal waveform explained"}
         }
       ],
+      "Emergency Comms": [
+        {
+          "id": "001",
+          "fact": "SKYWARN spotters help the National Weather Service by reporting hazardous weather, and amateur radio is one way those reports can be relayed.",
+          "detail": "During severe weather, local amateur radio nets may collect reports of conditions such as hail, damaging winds, or flooding and pass them to the National Weather Service. Listen for net instructions and report what you observed, where it occurred, and when it happened. Check with your local National Weather Service office or radio club for training, reporting criteria, and net frequencies, which vary by area. Always put your own safety first.",
+          "ref": {
+            "url": "https://www.weather.gov/skywarn/"
+          }
+        },
+        {
+          "id": "002",
+          "fact": "In an emergency, pass the essential information first: who you are, where you are, what happened, and what help is needed.",
+          "detail": "Keep the initial report concise so the receiving station can quickly relay or act on it.",
+          "ref": {
+            "url": "https://www.dummies.com/article/technology/digital-audio-radio/ham-radio/how-to-operate-a-ham-radio-in-an-emergency-160429/"
+          }
+        },
+        {
+          "id": "003",
+          "fact": "Writing down a message helps you relay it accurately when it passes through several stations.",
+          "detail": "Record the sender, intended recipient, time, and any requested action using the net or served agency's message format. Relay the message without changing its meaning, ask for a repeat when something is unclear, and use phonetics or read back names, addresses, and numbers to catch errors."
+        },
+        {
+          "id": "004",
+          "fact": "An unconfirmed report can spread quickly over an emergency net.",
+          "detail": "Distinguish what you observed yourself from information passed along by someone else, and identify the source and any uncertainty. Use clear, plain language and follow the served agency's process for verifying and reporting information."
+        },
+        {
+          "id": "005",
+          "fact": "Your own safety comes before setting up a radio station or passing traffic.",
+          "detail": "Avoid damaged structures, floodwater, downed power lines, and other hazards. Follow instructions from emergency officials, and choose a safe location before deploying antennas or equipment."
+        },
+        {
+          "id": "006",
+          "fact": "Amateur radio can provide another way to communicate when phone or internet service is unavailable.",
+          "detail": "VHF and UHF stations can connect operators locally, while HF may reach other regions when propagation permits. Each path depends on suitable equipment, power, and conditions. Test your planned routes and have alternatives ready; a radio alone does not guarantee a connection."
+        },
+        {
+          "id": "007",
+          "fact": "A local amateur radio club or ARES group can help you prepare to support emergency communications.",
+          "detail": "A Technician license is enough to participate in many local VHF and UHF activities. Ask the group about its nets, equipment, training, and activation procedures. Exercises and public-service events provide practice setting up, relaying messages, and working with others before an emergency.",
+          "ref": {
+            "url": "https://www.arrl.org/ares",
+            "title": "about ARES"
+          }
+        },
+        {
+          "id": "008",
+          "fact": "A repeater can extend local radio coverage, but an emergency plan should also include a direct simplex option.",
+          "detail": "Repeaters depend on equipment and power that may be affected by an incident. Agree on an authorized simplex frequency, program both the repeater and simplex settings, and test them from likely locations. Keep a paper copy of frequencies, offsets, and access tones in case a radio needs to be reprogrammed."
+        },
+        {
+          "id": "009",
+          "fact": "An emergency radio kit should work as a complete station, not just contain a charged handheld.",
+          "detail": "Pack the radio, antenna, power source, charging equipment, and necessary cables and adapters together. Periodically assemble and test the station on battery power, including any computer or other equipment you expect to use. Estimate runtime based on how much you transmit and keep a suitable way to recharge."
+        },
+        {
+          "id": "010",
+          "fact": "Winlink can exchange textual messages over radio, including when a local internet connection is unavailable.",
+          "detail": "A station needs a compatible radio, computer or other supported device, software, and an appropriate radio path to another Winlink station. Set up your account and practice sending and receiving messages before you need the system.",
+          "ref": {
+            "url": "https://winlink.org/",
+            "title": "about Winlink"
+          }
+        },
+        {
+          "id": "011",
+          "fact": "A family communications plan should identify who will contact whom and how.",
+          "detail": "Agree on contact times, frequencies or channels, backup methods, and a way to share health-and-welfare information if your first method fails. Make sure each person has appropriate equipment and authorization for the radio service being used, and practice the plan together. Remember that ordinary amateur radio transmissions can be heard by others."
+        },
+        {
+          "id": "012",
+          "fact": "Radio services such as MURS can complement amateur radio in a community emergency communications plan.",
+          "detail": "In the United States, the Multi-Use Radio Service (MURS) provides five shared VHF channels for short-distance communication without an individual license. It may be useful for local communication among people who aren't amateur operators, including in rural communities. Use equipment certified for MURS, agree on channels in advance, and test coverage; amateur radios aren't automatically authorized for transmitting on MURS frequencies.",
+          "ref": { "url": "https://wiki.radioreference.com/index.php/Multi-Use_Radio_Service" }
+        },
+        {
+          "id": "013",
+          "fact": "After Hurricane Maria struck Puerto Rico in 2017, amateur radio volunteers helped restore communication between communities and relief organizations.",
+          "detail": "With communications infrastructure badly damaged, local hams and volunteers recruited through the American Red Cross and ARRL helped relay health-and-welfare messages and supported agencies and utility crews. The response illustrates how trained operators can provide another communication path when normal systems are disrupted.",
+          "ref": {"url": "https://www.arrl.org/news/force-of-50-amateur-radio-volunteers-deploying-throughout-puerto-rico", "title": "Hurricane Maria response"}
+        },
+        {
+          "id": "014",
+          "fact": "Amateur radio can be part of a Community Emergency Response Team's (CERT) communications plan.",
+          "detail": "CERT volunteers train to help their communities prepare for and respond to emergencies. Depending on local plans, licensed hams may help relay team status, damage reports, and requests for assistance. Battery-powered ham radios can provide a valuable way to pass those messages when phone service or internet access is unavailable. A CERT communications plan identifies how team members contact one another and coordinate with other responders. Contact your local CERT program to learn its plan and practice with the team.",
+          "ref": {"url": "https://www.ready.gov/sites/default/files/2020-08/cert_emergencycommunications_pm_100615.pdf", "title": "CERT emergency communications manual"}
+        }
+      ],
+      "Etiquette": [
+        {
+          "id": "001",
+          "fact": "It's up to you to avoid interrupting an ongoing contact or net.",
+          "detail": "Before transmitting, listen long enough to determine whether the frequency is in use. On a repeater, a brief period of silence doesn't necessarily mean a conversation has ended. If a net is in progress, listen for instructions from the net control operator and follow the established procedures for checking in. When in doubt, listen a little longer."
+        },
+        {
+          "id": "002",
+          "fact": "Leaving a few seconds between transmissions gives other stations a chance to join the conversation or report an emergency.",
+          "detail": "When operating on a repeater, wait for the courtesy tone, if there is one, and allow a brief pause before transmitting. This also helps ensure that the repeater's timeout timer has reset. Avoid immediately pressing your push-to-talk button when another station finishes speaking."
+        },
+        {
+          "id": "003",
+          "fact": "Using the minimum transmit power needed for reliable communication is both good etiquette and an FCC requirement.",
+          "detail": "More power isn't always better. Excessive power can cause unnecessary interference to other stations, increase the likelihood of interference to nearby electronics, and waste energy. If you're reaching a local repeater reliably with 5 watts, there's little reason to use 50 watts.",
+          "ref": {
+            "url": "https://www.law.cornell.edu/cfr/text/47/97.313",
+            "title": "the regulation"
+          }
+        },
+        {
+          "id": "004",
+          "fact": "Using standard phonetics helps other operators understand your call sign, especially when signals are weak or noisy.",
+          "detail": "The international phonetic alphabet uses words such as Alfa, Bravo, and Charlie to distinguish similar-sounding letters. Using standardized words rather than inventing your own is particularly helpful when communicating with operators whose native language is different from yours."
+        },
+        {
+          "id": "005",
+          "fact": "A directed net is managed by a net control operator who coordinates communication among participating stations.",
+          "detail": "Follow the net control operator's instructions for checking in, passing messages, and leaving the net. Address your communications through net control unless directed otherwise. This becomes particularly important during emergency operations, when orderly communication and prioritization of messages are essential."
+        },
+        {
+          "id": "006",
+          "fact": "When calling CQ, give other stations enough time to respond before repeating your call.",
+          "detail": "Keep your CQ calls reasonably short, identify yourself clearly, and pause to listen for responses. Other operators may need a moment to tune their radios or adjust their equipment. Listen carefully, as weaker stations may be difficult to hear.",
+          "ref": {
+            "url": "https://www.arrl.org/making-your-first-contact"
+          }
+        },
+        {
+          "id": "007",
+          "fact": "Give your complete call sign clearly when joining a conversation or responding to a CQ.",
+          "detail": "Speak at a comfortable pace and use standard phonetics when needed. If another operator acknowledges only part of your call sign, repeat the complete call sign rather than just the missing letters. Clear identification reduces confusion and unnecessary exchanges."
+        },
+        {
+          "id": "008",
+          "fact": "A repeater is a shared resource, and good operators are considerate of others who may want to use it.",
+          "detail": "Extended conversations are generally welcome when a repeater is quiet, but keep individual transmissions reasonably short and be receptive to other stations joining in. If you and another operator are within direct radio range, consider moving to a simplex frequency for a lengthy conversation, freeing the repeater for those who need it."
+        },
+        {
+          "id": "009",
+          "fact": "If you cannot understand another station's transmission, politely ask them to repeat the information you missed.",
+          "detail": "Be specific about what you need, such as the operator's call sign, name, or location, rather than asking them to repeat everything. If reception is particularly difficult, ask them to speak more slowly or use phonetics. Never confirm receipt of information that you did not actually understand, especially when handling important messages."
+        },
+        {
+          "id": "010",
+          "fact": "On a repeater, wait briefly after pressing the push-to-talk button before you begin speaking.",
+          "detail": "Repeaters, tone-controlled receivers, and internet-linked radio systems may take a moment to begin passing audio. Speaking too soon can cause the first part of your transmission to be cut off. A brief pause of about a second after pressing PTT can make a significant difference."
+        },
+        {
+          "id": "011",
+          "fact": "No amateur radio operator owns a frequency simply because they use it regularly.",
+          "detail": "Amateur radio frequencies are shared, and regular users of a frequency do not have exclusive rights to it. If a frequency is already occupied, find another clear frequency. Cooperate with other operators and avoid confrontations over frequency usage."
+        },
+        {
+          "id": "012",
+          "fact": "When several stations are calling a distant or sought-after station, listen carefully and follow that station's instructions.",
+          "detail": "A large group of stations attempting to contact the same station is known as a pileup. Give your complete call sign once and then listen. If the distant station responds to another operator or requests a specific call sign or geographic region, wait your turn. Repeatedly calling out of turn only makes communication more difficult."
+        },
+        {
+          "id": "013",
+          "fact": "Be patient and welcoming when you encounter an inexperienced amateur radio operator.",
+          "detail": "Everyone was a new operator at some point. If someone makes an operating mistake, offer friendly guidance rather than criticism or embarrassment. Experienced operators who mentor newcomers are traditionally known as Elmers, and they play an important role in keeping amateur radio welcoming and accessible."
+        },
+        {
+          "id": "014",
+          "fact": "Amateur radio has room for many interests, skill levels, and ways of operating.",
+          "detail": "Some hams enjoy building antennas or learning Morse code; others prefer digital modes, emergency communications, or chatting on a local repeater; still others are wild about contesting. Welcoming people wherever they are in the hobby helps them learn and find what they enjoy. That encouragement helps newcomers stay involved and helps the hobby grow.",
+          "image": "many_interests.png"
+        }
+      ],
       "History": [
         {
           "id": "001",
@@ -498,515 +656,109 @@
           "ref": {"url": "https://docs.exam.tools/docs/about/", "title": "history of remote testing"}
         }
       ],
-      "Digital Modes": [
+      "Instruments": [
         {
           "id": "001",
-          "fact": "Digital modes encode information for transmission and decode it at the receiving station.",
-          "detail": "Different modes trade off speed, signal-to-noise performance, bandwidth, and ability to handle fading.",
-          "image": "Digital_modes.png",
-          "ref": {
-            "url": "https://wsjt.sourceforge.io/wsjtx-doc/wsjtx-main-2.6.0.html"
-          }
-        },
-        {
-          "id": "002",
-          "fact": "Many amateur digital modes use a computer sound card as the interface between software and radio audio.",
-          "detail": "The radio's receive audio goes to the computer's audio input, and the computer's audio output feeds the radio's transmit audio input. Some radios provide both connections through a single USB cable; others use audio cables or an external interface. Transmit control (PTT) may use a USB or serial connection, a dedicated interface, or the radio's VOX function. Adjust audio levels carefully: excessive transmit drive can produce a distorted, wide signal.",
-          "image": "digimodes_connections.png"
+          "fact": "SWR can be measured with an antenna anlyzer, NanoVNA, or directional wattmeter.",
+          "detail": "Devices such as antenna analyzers and NanoVNAs produce their own test signals to measure reflections and calculate SWR. A directional wattmeter is connected between your transmitter and the feed line and uses the transmitter’s signal to take its measurements. An analyzer is handy for checking SWR across a range of frequencies, while an inline meter lets you monitor it during operation.",
+          "image": "swr_3_ways.png"
         },
         {
           "id": "003",
-          "fact": "Some digital modes can recover signals that are too weak to hear clearly through your radio's speaker.",
-          "detail": "Modes such as FT8, FT4, and WSPR use sophisticated signal processing to extract information from very weak signals. This allows stations with modest antennas and low transmit power to communicate over surprisingly long distances, even when band conditions are poor."
+          "fact": "A vector network analyzer measures how antennas, filters, cables, and other RF components reflect and pass signals across a range of frequencies, including both magnitude and phase.",
+          "detail": "VNAs are very powerful and versatile tools in the ham radio toolkit. Unlike spectrum analyzers, VNAs measure phase, not just amplitude. That is what allows them to determine complex impedance, distinguish inductive from capacitive reactance, and plot the results on a Smith chart.",
+          "ref": {"url": "https://www.youtube.com/watch?v=Sb3q8f0NBZc", "title": "W2AEW on VNAs"}
         },
         {
           "id": "004",
-          "fact": "Some digital modes require your computer's clock to be accurately synchronized.",
-          "detail": "Modes such as FT8 and FT4 use precisely timed transmission and reception periods. If your computer's clock is off by even a few seconds, you may have difficulty decoding other stations or completing contacts. Internet time synchronization or a GPS-based time source can help keep your clock accurate."
+          "fact": "A VNA needs calibration at the point where you want your measurements to be accurate.",
+          "detail": "Before measuring an antenna or component, follow your instrument's calibration procedure using its specified standards, (commonly short, open, load and through). Calibrating at the end of the test cable helps account for that cable's effects. Repeat the calibration when the frequency range or measurement setup changes, as directed by the instrument's instructions. Calibration can seem tedious, but it is essential."
         },
         {
           "id": "005",
-          "fact": "APRS allows amateur radio operators to share their location, weather conditions, messages, and other information over the air.",
-          "detail": "The Automatic Packet Reporting System (APRS) is commonly used to track vehicles, report local weather conditions, and exchange short messages. APRS digipeaters can relay packets to extend their range, while internet gateways (IGates) connect radio-based APRS activity to a worldwide network. Websites such as aprs.fi allow anyone to view much of this activity on an interactive map.",
-          "ref": {
-            "url": "https://aprs.fi",
-            "title": "aprs.fi"
-          }
+          "fact": "A multimeter is often the first instrument to reach for when a radio or accessory won't power up.",
+          "detail": "A digital multimeter can measure supply voltage and, with power disconnected, check continuity and resistance. For example, check the voltage at the radio's power connector while the problem occurs, then inspect a disconnected fuse or cable for continuity. Select the correct function and range, and keep the probes in the appropriate sockets."
         },
         {
           "id": "006",
-          "fact": "Digital voice modes can carry both voice and additional information in a single radio transmission.",
-          "detail": "Modes such as DMR, D-STAR, and System Fusion convert your voice into digital data before transmitting it. Depending on the system, transmissions can also include callsigns, GPS locations, and other information. Internet-linked repeaters and personal hotspots can connect operators around the world, even when using a low-power handheld radio."
+          "fact": "A multimeter's current and voltage measurements require different connections.",
+          "detail": "Voltage is measured across (in parallel with) two points; current is normally measured with the meter inserted in series so the circuit current flows through it. Moving the probes and selecting the proper current range and fused input matter: placing a meter set up for current directly across a battery can create a short circuit. Check the meter's ratings before measuring."
         },
         {
           "id": "007",
-          "fact": "Digital modes can place greater thermal demands on your radio than voice operation.",
-          "detail": "Unlike SSB voice transmissions, which vary in power as you speak, many digital modes transmit at a nearly constant power level for extended periods. Operating at reduced power and providing adequate ventilation can help prevent your radio and power amplifier from overheating. Check your equipment's ratings for continuous-duty operation."
+          "fact": "A spectrum analyzer shows signal strength across a range of frequencies.",
+          "detail": "It can reveal a signal's frequency components, including harmonics and unwanted emissions, or help investigate sources of interference. Unlike an antenna analyzer or VNA, a spectrum analyzer generally observes signals already present rather than measuring a component's response to its own test signal.",
+          "image": "nanovna_vs_tinysa.png"
         },
         {
           "id": "008",
-          "fact": "WSPR allows you to discover how far your radio signals are traveling without making a conventional two-way contact.",
-          "detail": "The Weak Signal Propagation Reporter (WSPR) mode transmits short messages containing your callsign, approximate location, and transmit power. Receiving stations around the world automatically upload reception reports to an online database, allowing you to visualize propagation conditions, discover where your signals are being heard, and compare antenna performance.",
-          "ref": {
-            "url": "https://wspr.rocks/?action=fetch&view=map",
-            "title": "WSPR Rocks!"
-          }
+          "fact": "A transmitter can deliver far more power than a spectrum analyzer or VNA input can safely handle.",
+          "detail": "Never connect a transmitter directly to a sensitive measurement input unless the instrument and setup are rated for that power. A suitable dummy load, attenuator, directional coupler, or combination may be needed. Check the ratings for every component and the analyzer input before transmitting. When using an attenuator, be sure to use not only the right level of attenuation, but also the required power handling capacity."
         },
         {
           "id": "009",
-          "fact": "Some digital modes allow you to exchange email over amateur radio without a local internet connection.",
-          "detail": "Systems such as Winlink allow amateur radio operators to send and receive email through radio gateways. This can be particularly useful in remote locations, aboard boats, and during emergencies when conventional communications infrastructure is unavailable. Some configurations also support direct radio-to-radio message exchanges.",
-          "ref": {
-            "url": "https://winlink.org/"
-          }
-        },
-        {
+          "fact": "An oscilloscope shows how an electrical signal changes over time, making it a valuable tool for troubleshooting radio equipment.",
+          "detail": "Unlike a spectrum analyzer, which displays signal level versus frequency, an oscilloscope displays voltage versus time. Amateur radio operators can use one to check power supplies for ripple, examine microphone audio, check AM modulation, or inspect the rise and fall times of a CW transmission. When measuring transmitter output, use appropriate RF attenuation to avoid damaging the oscilloscope's input. Ensure proper impedance matching using the oscilloscope's 50Ω input setting or an external 50Ω feed-through terminator."
+        },        {
           "id": "010",
-          "fact": "Though it's not a digital mode, SSTV allows operators to exchange pictures over the air.",
-          "detail": "Slow Scan Television (SSTV) converts a picture into audio tones that can be transmitted using an ordinary voice-capable radio. Software at the receiving station reconstructs the picture, typically over a period of seconds to a few minutes. The International Space Station occasionally holds SSTV events during which anyone with suitable receiving equipment can collect images."
+          "fact": "A Spectrum Analyzer can measure FM deviation which is a measure of how far your transmitter's frequency shifts as you speak.",
+          "detail": "Some spectrum analyzers have a modulation analyzer mode which will directly measure characteristics like FM deviation (see attached image). On a tinySA another approach can be used: the carrier-null method. It also requires a known test tone. Either way, this measurement can help diagnose audio that's too quiet or a signal that sounds distorted or interferes with adjacent channels. Be sure to use a properly rated load and attenuation to protect the instrument from transmitter power. A deviation meter can also measure deviation directly. ",
+          "ref": {"url": "https://www.tinysa.org/wiki/pmwiki.php?n=Main.FMDeviation", "title": "FM deviation with a tinySA"},
+          "image": "deviation.png"
         },
         {
           "id": "011",
-          "fact": "Meshtastic and MeshCore let people exchange short messages over off-grid radio networks.",
-          "detail": "Both systems use small, low-power LoRa radios to send messages without cellular service or an internet connection. Compatible nodes can relay messages to extend their reach, although coverage depends on the available radio paths. Meshtastic and MeshCore cannot communicate directly with each other, so choose the system used by the people you want to reach. In the U.S., they can be used without an amateur radio license when operated under the applicable unlicensed-device rules.",
-          "ref": {"url": "https://www.seeedstudio.com/blog/2026/03/23/meshcore-vs-meshtastic/", "title": "MeshCore or Meshtastic"}
+          "fact": "An RF signal generator can help you check how well a receiver hears weak signals.",
+          "detail": "A generator produces a signal at a known frequency and adjustable level. By connecting it to a receiver and reducing the signal level, you can compare the receiver's performance with its specifications or check for a change after a repair. A meaningful sensitivity measurement also requires the specified mode, modulation, bandwidth, and measurement method; simply hearing a tone isn't a calibrated sensitivity test. Never transmit into the generator.",
+          "ref": {"url": "https://www.repeater-builder.com/tech-info/receiver-sensitivity.html", "title": "measuring receiver sensitivity"}
         },
         {
           "id": "012",
-          "fact": "FT8 contacts usually use a short, structured exchange.",
-          "detail": "A typical FT8 contact exchanges call signs, grid squares, signal reports, and acknowledgments using predefined messages. Its weak-signal design makes it useful for making contacts over difficult paths and pursuing awards. FT8 supports limited free text, but it isn't designed for the kind of extended conversation you might have on voice or a keyboard-to-keyboard mode.",
-          "ref": {"url": "https://github.com/ham-wiki/wiki/blob/main/docs/en-US/guides/6_digital_modes/6_2_ft8.md", "title": "making an FT8 contact"}
+          "fact": "A VNA with a time-domain or distance-to-fault display can help locate a problem in a coaxial cable.",
+          "detail": "The instrument uses reflections from impedance changes to estimate their distance along the cable. This can help you find a damaged section or bad connection without replacing the entire run. Enter the cable's correct velocity factor and follow the instrument's calibration instructions; connectors and the far end of the cable also create reflections, so a peak doesn't automatically mean a fault.  Other devices, like some antenna analyzers, can also perform this function.",
+          "ref": {"url": "https://youtu.be/b-CG0c5_gzE", "title": "W2AEW: VNA's TDR function"}
         },
         {
           "id": "013",
-          "fact": "Some digital modes let you have a keyboard-to-keyboard conversation over the air.",
-          "detail": "Modes such as PSK31 and JS8 let operators type messages rather than rely on a short, structured exchange. You can share details about your station, the weather, or whatever else you'd discuss in an ordinary contact. Different modes send text at different speeds and perform differently when signals are weak or conditions are noisy.",
-          "ref": {"url": "https://www.sigidwiki.com/wiki/JS8", "title": "about JS8"}
+          "fact": "A two-port VNA can measure how much signal a coaxial cable loses.",
+          "detail": "After calibrating for a transmission measurement, connect the cable between the VNA's two ports and measure its loss across the frequencies you plan to use. This can help you compare cables or investigate a run that seems unusually lossy. Cable loss generally increases with frequency, so a cable that works well on HF may lose much more signal on UHF. Other devices, like some antenna analyzers, can also measure cable loss.",
+          "ref": {"url": "https://youtu.be/OSw9Epu4nu0", "title": "W2AEW: measuring coax loss using a VNA"},
+          "image": "measure_cable_loss.png"
         },
         {
           "id": "014",
-          "fact": "PSK Reporter can show where your digital signal has been heard.",
-          "detail": "Participating receiving stations automatically report signals their software decodes. After calling CQ, you can check the map for reports of your signal to see which paths are open or compare performance on different bands. If no report appears, that doesn't necessarily mean nobody heard you: a receiving station must be monitoring, decode your signal, and upload a report.",
-          "ref": {"url": "https://beta.pskreporter.info/faq", "title": "about PSK Reporter"}
+          "fact": "A spectrum analyzer can reveal harmonics in a transmitter's output.",
+          "detail": "Harmonics appear at multiples of the transmit frequency; for example, a 14 MHz signal has a second harmonic at 28 MHz. Unwanted harmonic emissions are a type of spurious emission: unwanted signals that can interfere with other radio services or stations. Measuring their strength can help you investigate interference or check whether a filter is working. Feed the transmitter into a properly rated dummy load and provide the analyzer with a safely attenuated sample; check the instrument's limits and measurement procedure before transmitting.",
+          "ref": {"url": "https://www.tinysa.org/wiki/pmwiki.php?n=Main.Harmonics", "title": "measuring harmonics"},
+          "image": "measure_harmonics.png"
         },
         {
           "id": "015",
-          "fact": "A digital-mode waterfall can show many signals while your radio stays on one dial frequency.",
-          "detail": "Software such as WSJT-X displays signals at different audio frequencies within the receiver's passband. You can select a signal in the waterfall to listen or respond, and look for a clear spot before transmitting. A space that looks clear at your station may still be in use somewhere you can't hear, so watch for activity before you call.",
-          "ref": {"url": "https://github.com/ham-wiki/wiki/blob/main/docs/en-US/guides/6_digital_modes/6_2_ft8.md", "title": "using the FT8 waterfall"},
-          "image": "ft8_waterfall.png"
+          "fact": "A 10× oscilloscope probe does not automatically increase the maximum safe measurement voltage by 10x.",
+          "detail": "A 10× probe reduces the signal reaching the scope input, but the voltage at its tip is also limited by the probe's own rating. For example, Rigol rates its RP2200 probe at 150 volts AC in 1× mode and 300 volts AC in 10× mode for category II measurements. Check the scope and probe specifications for the actual setup, including frequency and measurement-category limits.",
+          "image": "probe_max_v.png"
         },
         {
           "id": "016",
-          "fact": "When using a sound card for digital modes, your signal is transmitted at an offset from the radio's dial frequency.",
-          "detail": "For example, when transmitting in upper sideband, a 1,500 Hz audio tone places the corresponding RF tone about 1.5 kHz above the transmit dial frequency. This helps explain what the frequencies on a digital-mode waterfall represent. Allow for the full width of your signal near a band edge, and remember that split or computer control may change the radio's transmit dial frequency.",
-          "ref": {"url": "https://www.blog-radioamateur.com/en/ft8-frequencies/", "title": "FT8 dial and transmit frequencies"}
-        }
-      ],
-      "Rules and Regulations": [
-        {
-          "id": "001",
-          "fact": "One of the main differences between Ham license classes (Technician, General, Amateur Extra) is the portions of the bands you can use.",
-          "detail": "There is a huge jump in allowed spectrum from Technician to General - most of the HF bands.",
-          "image": "Spectrum_by_class.png"
-        },
-        {
-          "id": "002",
-          "fact": "Your license class determines the U.S. amateur frequencies and modes you may use.",
-          "detail": "Band charts are convenient references, but current FCC rules are authoritative.",
-          "ref": {
-            "url": "https://www.arrl.org/files/file/Regulatory/Band%20Chart/Hambands4_Color_11x8_5.pdf",
-            "title": "ARRL Band Plan"
-          }
-        },
-        {
-          "id": "003",
-          "fact": "You don't need a ham radio license to talk on the air under the supervision of a licensed amateur radio operator.",
-          "detail": "This is known as third-party communication. Children, friends, and other unlicensed individuals can participate in conversations as long as a licensed control operator is present, continuously supervises their participation, and ensures that all FCC rules are followed.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.115",
-            "title": "the full rules"
-          }
-        },
-        {
-          "id": "004",
-          "fact": "An unlicensed guest using your station may not be able to talk to every foreign station you can contact.",
-          "detail": "International third-party communications normally require an arrangement between the United States and the other station's country. Check the applicable arrangement before inviting an unlicensed guest to speak with a foreign station. Emergency and disaster-relief communications have a separate provision, and the rule also specifies identification requirements for international third-party exchanges.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.115",
-            "title": "FCC third-party communication rules"
-          }
-        },
-        {
-          "id": "005",
-          "fact": "Amateur radio generally cannot be used to conduct your employer's business.",
-          "detail": "FCC rules generally prohibit communications in which the station licensee or control operator has a financial interest, including communications on behalf of an employer. There are specific exceptions, including certain emergency preparedness drills; check their conditions rather than assuming all work-related traffic is permitted.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
-            "title": "FCC prohibited transmissions"
-          }
-        },
-        {
-          "id": "006",
-          "fact": "You can occasionally tell other hams that you have amateur radio equipment for sale or trade.",
-          "detail": "The FCC permits notices about apparatus normally used in an amateur station, provided the activity is not conducted on a regular basis. This exception does not turn amateur frequencies into a general marketplace for unrelated goods or routine commercial sales.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
-            "title": "FCC prohibited transmissions"
-          }
-        },
-        {
-          "id": "007",
-          "fact": "Amateur radio is generally not a private channel for encrypted conversations.",
-          "detail": "FCC rules generally prohibit messages encoded to obscure their meaning. Digital modes and ordinary data encoding are not necessarily encryption, but don't assume a digital signal is private. The rules provide limited exceptions, such as certain control commands for space stations and radio-controlled craft.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
-            "title": "FCC prohibited transmissions"
-          }
-        },
-        {
-          "id": "008",
-          "fact": "Playing music over an amateur voice transmission is generally prohibited, even as background audio.",
-          "detail": "Keep a nearby broadcast radio or music player from being picked up by your microphone. The FCC rules contain narrow exceptions, but casual music playing is not ordinary amateur voice communication.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
-            "title": "FCC prohibited transmissions"
-          }
-        },
-        {
-          "id": "009",
-          "fact": "A ham station is not a general-purpose broadcast station.",
-          "detail": "Amateur stations generally may not broadcast or make one-way transmissions, but the rules specifically allow certain one-way transmissions, including brief station adjustments, calls to establish contact, Morse code practice, and information bulletins. Check the rules before planning a one-way transmission.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.111",
-            "title": "FCC authorized transmissions"
-          }
-        },
-        {
-          "id": "010",
-          "fact": "A brief on-air test still needs proper station identification.",
-          "detail": "The FCC permits brief transmissions to adjust a station, but it does not permit unidentified signals. When checking a radio or antenna on the air, transmit only as needed and identify according to the station identification rules. A suitable dummy load can be used for many transmitter tests without radiating a signal.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.119",
-            "title": "FCC station identification rules"
-          }
-        },
-        {
-          "id": "011",
-          "fact": "No amateur station has exclusive ownership of a frequency.",
-          "detail": "Even if a net or group regularly meets on a frequency, operators must cooperate in selecting channels and making effective use of the bands. Listen before transmitting, and if a frequency is occupied, find a clear alternative.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.101",
-            "title": "FCC general operating standards"
-          }
-        },
-        {
-          "id": "012",
-          "fact": "A repeater can be restricted to specific users, even though amateur frequencies are shared.",
-          "detail": "The FCC permits a repeater to limit which stations may use it. Before using an unfamiliar repeater, check its published access policy and operating practices; being able to hear it or access it with a tone does not necessarily mean it is open to everyone.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-C/section-97.205",
-            "title": "FCC repeater rules"
-          }
-        },
-        {
-          "id": "013",
-          "fact": "Stations handling emergency communications have priority on amateur frequencies.",
-          "detail": "If you hear actual emergency traffic, stop transmitting and keep the frequency clear unless you can assist. FCC rules require control operators to give priority to emergency communications; the rule also specifies an exception involving RACES training drills and tests.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.101",
-            "title": "FCC general operating standards"
-          }
-        },
-        {
-          "id": "014",
-          "fact": "FCC amateur radio rules do not specifically ban discussing religion or politics, but they do prohibit obscene or indecent language.",
-          "detail": "A respectful conversation about either subject is not prohibited simply because of its topic. Part 97 specifically prohibits obscene or indecent words or language; other federal law also addresses profane language over radio. Avoid profanity, and remember that advice to steer clear of controversial subjects is an operating convention, not a blanket FCC ban on those topics.",
-          "ref": {
-            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
-            "title": "FCC prohibited transmissions"
-          }
-        },
-        {
-          "id": "015",
-          "fact": "You can operate a ham radio station remotely, but you're still responsible for how it operates.",
-          "detail": "For example, you can use an internet connection to control your home station while you're away. You must be able to control the station and make sure it follows the rules, just as you would from your shack. Your own license privileges still apply.",
-          "ref": {"url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.109", "title": "regulatory details"}
-        },
-        {
-          "id": "016",
-          "fact": "A remote station needs a safeguard in case its control connection fails while it's transmitting.",
-          "detail": "FCC rules require a way to stop a remotely commanded station from transmitting within three minutes if its control connection fails. The station must also be protected against unauthorized transmissions. Check the reference for additional requirements for the station and the information posted at its location.",
-          "ref": {"url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-C/section-97.213", "title": "FCC telecommand requirements"}
+          "fact": "The ground clip on a typical bench oscilloscope probe is connected to earth ground.",
+          "detail": "On most bench scopes, the ground connections of all channels are connected to one another and to earth ground. Connecting a clip to a point that isn't at ground potential can create a short circuit through the scope, potentially damaging equipment or causing injury. Before connecting it, check the circuit and attach the clip only to a suitable ground point. To measure between two points that aren't at earth ground, use a properly rated differential probe and follow its instructions. Never defeat the oscilloscope's protective earth connection to make a measurement.",
+          "ref": {"url": "https://www.youtube.com/watch?v=xaELqAo4kkQ&pp=ygUSc2NvcGUgZ3JvdW5kIHByb2Jl", "title": "How NOT To Blow Up Your Oscilloscope!"}
         },
         {
           "id": "017",
-          "fact": "Your U.S. amateur radio license doesn't automatically let you transmit in another country.",
-          "detail": "Some countries allow visiting hams to operate under a reciprocal arrangement, but you may still need to apply for permission or carry specific documents. Before you travel, check whether your license qualifies and what you need to do. Also check the local frequency, power, and identification rules, which may differ from those at home.",
-          "ref": {"url": "https://www.arrl.org/international-operating", "title": "operating internationally"}
+          "fact": "An arbitrary waveform generator (AWG) is built for flexible waveform shapes, while an RF signal generator is built for clean, precisely controlled radio signals.",
+          "detail": "An AWG can produce audio tones, pulses, and custom waveforms for testing circuits, and many can also generate signals at HF frequencies. An RF signal generator often offers accurately calibrated, very weak signals with good shielding, which makes it better suited to testing receiver sensitivity. Their capabilities can overlap, so compare frequency range, output levels, signal quality, and modulation options before choosing.",
+          "image": "awg_vs_siggen.png"
         },
         {
           "id": "018",
-          "fact": "U.S. amateur radio license exams are administered by volunteers working with organizations authorized by the FCC.",
-          "detail": "The FCC sets the rules and issues licenses. The National Conference of Volunteer Examiner Coordinators (NCVEC) brings coordinators together, and its Question Pool Committee develops and maintains the published exam question pools. Volunteer Examiner Coordinators (VECs) accredit volunteer examiners and coordinate testing. Teams of volunteer examiners administer exams and send the results to their VEC, which checks and forwards successful applications to the FCC.",
-          "ref": {"url": "https://www.arrl.org/files/file/VEs/VE%20Manual%20Web%20Final%202022.pdf#page=10", "title": "ARRL VE manual"},
-          "image": "license_org_struct.png"
+          "fact": "A spectrum analyzer's resolution bandwidth affects how well it can distinguish signals that are close together in frequency.",
+          "detail": "Resolution bandwidth (RBW) sets the width of the analyzer's measurement filter. A narrower RBW can reveal two nearby signals that would otherwise appear as one. It can also lower the displayed noise floor, making weak signals easier to see. The tradeoff is that a narrower RBW can slow the sweep. Different analyzers offer different ranges of RBW settings and sweep speeds.",
+          "ref": {"url": "https://www.keysight.com/used/us/en/knowledge/glossary/oscilloscopes/what-is-resolution-bandwidth#c58144", "title": "understanding RBW"},
+          "image": "rbw.png"
         }
       ],
-      "Propagation": [
-        {
-          "id": "001",
-          "fact": "A solar flare can disturb the ionosphere and temporarily degrade HF radio communication.",
-          "detail": "The effect is strongest on the sunlit side and may last from minutes to hours. Many sites provide \"space weather\" information.",
-          "ref": {
-            "url": "https://www.solarham.com",
-            "title": "solarham"
-          }
-        },
-        {
-          "id": "002",
-          "fact": "At the boundary between day and night (the gray-line), changing ionospheric conditions can favor long-distance paths.",
-          "detail": "Reduced D-layer absorption around sunrise and sunset can briefly improve propagation, particularly on the lower HF bands. Conditions can be especially favorable when both stations are near the gray-line.",
-          "ref": {
-            "url": "https://dx.qsl.net/propagation/greyline.html",
-            "title": "where's the gray-line now?"
-          }
-        },
-        {
-          "id": "003",
-          "fact": "Skywave propagation allows radio signals to travel far beyond the horizon by bending them back toward Earth through the ionosphere.",
-          "detail": "This is the primary means of long-distance communication on the HF bands. Signals can make multiple hops between the ionosphere and the Earth's surface, allowing even modest stations to communicate around the world. Skywave propagation conditions vary with frequency, time of day, season, and solar activity.",
-          "image": "wave_types.png"
-        },
-        {
-          "id": "004",
-          "fact": "Lower-frequency radio signals can follow the curvature of the Earth, while VHF and UHF signals generally travel along line-of-sight paths.",
-          "detail": "Groundwave propagation is most effective at LF and MF frequencies, particularly over electrically conductive surfaces such as seawater. At VHF and UHF frequencies, hills, buildings, and the curvature of the Earth can limit communication range. This is why placing antennas and repeaters at higher elevations can significantly extend their coverage.",
-          "image": "wave_types.png"
-        },
-        {
-          "id": "005",
-          "fact": "Although VHF signals normally travel along line-of-sight paths, the ionosphere can sometimes enable VHF communication over hundreds or even thousands of miles.",
-          "detail": "A phenomenon known as Sporadic E occurs when patches of unusually dense ionization form in the E layer of the ionosphere, bending signals back toward Earth. This can produce remarkable openings on the 6-meter band and, less frequently, on 2 meters. These openings are unpredictable, may last from minutes to hours, and are most common during the summer months."
-        },
-        {
-          "id": "006",
-          "fact": "For a given skywave communication path, there is a range of frequencies that can be used effectively, bounded by the Lowest Usable Frequency (LUF) and Maximum Usable Frequency (MUF).",
-          "detail": "Below the LUF, signals are absorbed by the ionosphere to the point where reliable communication becomes difficult. Above the MUF, signals pass through the ionosphere rather than being bent back toward Earth. Both limits change with time of day, season, solar activity, and the location of the stations. Choosing a band somewhat below the MUF often provides good long-distance communication.",
-          "image": "muf_luf.png",
-          "ref": {
-            "url": "https://www.qsl.net/4x4xm/Propagation/MUF-Propagation-Map.htm",
-            "title": "muf map"
-          }
-        },
-        {
-          "id": "007",
-          "fact": "Near Vertical Incidence Skywave (NVIS) propagation can help you communicate across a region when VHF repeaters are out of reach.",
-          "detail": "NVIS uses high-angle HF radiation that returns from the ionosphere relatively close to the transmitting station. A low horizontal antenna on 40 or 80 meters can be useful for regional nets. As a starting point, try 40 meters during the day and 80 meters at night, but be prepared to change bands as conditions vary.",
-          "ref": {
-            "url": "https://www.arrl.org/files/file/QST%20Binaries/Straw1205.pdf",
-            "title": "what's the deal about NVIS"
-          }
-        },
-        {
-          "id": "008",
-          "fact": "A quiet 80-meter band during the day doesn't necessarily mean your antenna has stopped working.",
-          "detail": "Sunlight creates ionization in the lower ionosphere's D region, which absorbs HF signals and generally has a greater effect on lower frequencies. As darkness reduces this absorption, 80 meters often improves for longer-distance contacts. If the band seems unproductive during the day, try another band and check again after sunset.",
-          "ref": {
-            "url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/8312011.pdf"
-          }
-        },
-        {
-          "id": "009",
-          "fact": "Propagation beacons let you check whether signals are reaching you from different parts of the world.",
-          "detail": "The NCDXF/IARU International Beacon Project transmits a repeating sequence on 20, 17, 15, 12, and 10 meters. Listen on a beacon frequency and use the online schedule to identify the station you hear. Comparing reception on different bands can help you choose where to call, although hearing a beacon doesn't guarantee a two-way contact.",
-          "ref": {
-            "url": "https://www.ncdxf.org/beacon/"
-          }
-        },
-        {
-          "id": "010",
-          "fact": "Weather conditions can sometimes carry VHF and UHF signals well beyond their usual range.",
-          "detail": "Temperature inversions can create tropospheric ducts that guide signals over unusually long paths. If you hear distant repeaters or stations that normally aren't audible, check the band for an opening. These paths can change quickly, so don't depend on them for routine coverage.",
-          "ref": {
-            "url": "https://www.youtube.com/watch?v=bB7Aji0KtxA",
-            "title": "video explanation"
-          }
-        },
-        {
-          "id": "011",
-          "fact": "On HF, you may hear a distant station clearly while a closer station on the same band is difficult to hear.",
-          "detail": "A skywave signal can return to Earth well beyond the range of the direct or groundwave signal, leaving an area in between known as the skip zone. If a nearby station falls in that gap, try a lower HF band or an antenna that sends more energy upward for regional coverage. The usable path changes with ionospheric conditions.",
-          "image": "skip_zone.png"
-        },
-        {
-          "id": "012",
-          "fact": "Meteor scatter can carry VHF signals beyond their usual line-of-sight range.",
-          "detail": "A meteor entering the atmosphere leaves a short-lived ionized trail that can scatter radio signals back toward Earth. Operators often use fast digital modes such as MSK144 to exchange contact information over a series of these brief openings. Meteor showers can improve the odds, but meteors occur throughout the year.",
-          "ref": {"url": "https://www.arrl.org/weak-signal-vhf-dx-meteor-scatter-eme-moonbounce", "title": "meteor scatter and weak-signal operation"},
-          "image": "meteor_scatter.png"
-        },
-        {
-          "id": "013",
-          "fact": "The aurora can sometimes provide a path for VHF contacts beyond the horizon.",
-          "detail": "During geomagnetic activity, signals can scatter from the disturbed upper atmosphere associated with the aurora. In the Northern Hemisphere, operators often point a directional antenna north and listen for activity on bands such as 6 or 2 meters. Auroral signals can sound rough or distorted, so CW is often easier to understand than voice.",
-          "ref": {"url": "https://www.arrl.org/arrlletterissue?issue=1996-11-15", "title": "auroral propagation"},
-          "image": "auroral_scatter.png"
-        }
-      ],
-      "Etiquette": [
-        {
-          "id": "001",
-          "fact": "It's up to you to avoid interrupting an ongoing contact or net.",
-          "detail": "Before transmitting, listen long enough to determine whether the frequency is in use. On a repeater, a brief period of silence doesn't necessarily mean a conversation has ended. If a net is in progress, listen for instructions from the net control operator and follow the established procedures for checking in. When in doubt, listen a little longer."
-        },
-        {
-          "id": "002",
-          "fact": "Leaving a few seconds between transmissions gives other stations a chance to join the conversation or report an emergency.",
-          "detail": "When operating on a repeater, wait for the courtesy tone, if there is one, and allow a brief pause before transmitting. This also helps ensure that the repeater's timeout timer has reset. Avoid immediately pressing your push-to-talk button when another station finishes speaking."
-        },
-        {
-          "id": "003",
-          "fact": "Using the minimum transmit power needed for reliable communication is both good etiquette and an FCC requirement.",
-          "detail": "More power isn't always better. Excessive power can cause unnecessary interference to other stations, increase the likelihood of interference to nearby electronics, and waste energy. If you're reaching a local repeater reliably with 5 watts, there's little reason to use 50 watts.",
-          "ref": {
-            "url": "https://www.law.cornell.edu/cfr/text/47/97.313",
-            "title": "the regulation"
-          }
-        },
-        {
-          "id": "004",
-          "fact": "Using standard phonetics helps other operators understand your call sign, especially when signals are weak or noisy.",
-          "detail": "The international phonetic alphabet uses words such as Alfa, Bravo, and Charlie to distinguish similar-sounding letters. Using standardized words rather than inventing your own is particularly helpful when communicating with operators whose native language is different from yours."
-        },
-        {
-          "id": "005",
-          "fact": "A directed net is managed by a net control operator who coordinates communication among participating stations.",
-          "detail": "Follow the net control operator's instructions for checking in, passing messages, and leaving the net. Address your communications through net control unless directed otherwise. This becomes particularly important during emergency operations, when orderly communication and prioritization of messages are essential."
-        },
-        {
-          "id": "006",
-          "fact": "When calling CQ, give other stations enough time to respond before repeating your call.",
-          "detail": "Keep your CQ calls reasonably short, identify yourself clearly, and pause to listen for responses. Other operators may need a moment to tune their radios or adjust their equipment. Listen carefully, as weaker stations may be difficult to hear.",
-          "ref": {
-            "url": "https://www.arrl.org/making-your-first-contact"
-          }
-        },
-        {
-          "id": "007",
-          "fact": "Give your complete call sign clearly when joining a conversation or responding to a CQ.",
-          "detail": "Speak at a comfortable pace and use standard phonetics when needed. If another operator acknowledges only part of your call sign, repeat the complete call sign rather than just the missing letters. Clear identification reduces confusion and unnecessary exchanges."
-        },
-        {
-          "id": "008",
-          "fact": "A repeater is a shared resource, and good operators are considerate of others who may want to use it.",
-          "detail": "Extended conversations are generally welcome when a repeater is quiet, but keep individual transmissions reasonably short and be receptive to other stations joining in. If you and another operator are within direct radio range, consider moving to a simplex frequency for a lengthy conversation, freeing the repeater for those who need it."
-        },
-        {
-          "id": "009",
-          "fact": "If you cannot understand another station's transmission, politely ask them to repeat the information you missed.",
-          "detail": "Be specific about what you need, such as the operator's call sign, name, or location, rather than asking them to repeat everything. If reception is particularly difficult, ask them to speak more slowly or use phonetics. Never confirm receipt of information that you did not actually understand, especially when handling important messages."
-        },
-        {
-          "id": "010",
-          "fact": "On a repeater, wait briefly after pressing the push-to-talk button before you begin speaking.",
-          "detail": "Repeaters, tone-controlled receivers, and internet-linked radio systems may take a moment to begin passing audio. Speaking too soon can cause the first part of your transmission to be cut off. A brief pause of about a second after pressing PTT can make a significant difference."
-        },
-        {
-          "id": "011",
-          "fact": "No amateur radio operator owns a frequency simply because they use it regularly.",
-          "detail": "Amateur radio frequencies are shared, and regular users of a frequency do not have exclusive rights to it. If a frequency is already occupied, find another clear frequency. Cooperate with other operators and avoid confrontations over frequency usage."
-        },
-        {
-          "id": "012",
-          "fact": "When several stations are calling a distant or sought-after station, listen carefully and follow that station's instructions.",
-          "detail": "A large group of stations attempting to contact the same station is known as a pileup. Give your complete call sign once and then listen. If the distant station responds to another operator or requests a specific call sign or geographic region, wait your turn. Repeatedly calling out of turn only makes communication more difficult."
-        },
-        {
-          "id": "013",
-          "fact": "Be patient and welcoming when you encounter an inexperienced amateur radio operator.",
-          "detail": "Everyone was a new operator at some point. If someone makes an operating mistake, offer friendly guidance rather than criticism or embarrassment. Experienced operators who mentor newcomers are traditionally known as Elmers, and they play an important role in keeping amateur radio welcoming and accessible."
-        },
-        {
-          "id": "014",
-          "fact": "Amateur radio has room for many interests, skill levels, and ways of operating.",
-          "detail": "Some hams enjoy building antennas or learning Morse code; others prefer digital modes, emergency communications, or chatting on a local repeater; still others are wild about contesting. Welcoming people wherever they are in the hobby helps them learn and find what they enjoy. That encouragement helps newcomers stay involved and helps the hobby grow.",
-          "image": "many_interests.png"
-        }
-      ],
-      "Satellite / Space Operations": [
-        {
-          "id": "001",
-          "fact": "It is possible to speak directly with astronauts aboard the International Space Station (ISS) using amateur radio.",
-          "detail": "Many astronauts hold amateur radio licenses and occasionally make contacts with hams on Earth during their free time. A VHF radio, a suitable antenna, and knowledge of when the ISS will pass overhead can be enough to make contact. Opportunities are unpredictable, however, so patience and a little luck are needed."
-        },
-        {
-          "id": "002",
-          "fact": "The Doppler effect causes a satellite's received signal frequency to appear higher as it approaches your station and lower as it moves away.",
-          "detail": "The effect is more pronounced at higher frequencies, making frequency adjustments particularly important during UHF and microwave satellite communications. Some modern transceivers and satellite tracking applications will predict satellite passes, calculate Doppler shifts, and automatically adjust transmit and receive frequencies throughout a pass.",
-          "image": "space_doppler.png"
-        },
-        {
-          "id": "003",
-          "fact": "LEO is short for Low Earth Orbit. A LEO satellite is only above your horizon for a limited time during each pass.",
-          "detail": "A typical amateur radio LEO satellite pass provides about 5 to 15 minutes of operating time. Satellite tracking applications can predict when a satellite will rise above your horizon, where to point your antenna, and when it will disappear below the horizon. Having your radio and antenna ready before the pass begins helps you make the most of this short operating window."
-        },
-        {
-          "id": "004",
-          "fact": "A full-duplex radio is preferred for satellite operation, but it is not always required.",
-          "detail": "Full-duplex operation allows you to hear your own signal coming back through the satellite while transmitting, helping you confirm that you are reaching the satellite and not interfering with others. You can achieve this with a full-duplex transceiver or two separate radios, one for transmitting and one for receiving. It is also possible to work FM satellites with a single half-duplex radio, although you won't be able to monitor your own signal while transmitting."
-        },
-        {
-          "id": "005",
-          "fact": "Amateur radio satellites are shared resources with limited operating time, so brief, efficient contacts allow more stations to participate.",
-          "detail": "Listen before transmitting, keep exchanges concise, and leave pauses for other stations to make calls. On FM satellites, avoid monopolizing the single shared channel. On satellites with linear transponders, find a clear frequency within the passband and use only as much power as necessary to make a reliable contact."
-        },
-        {
-          "id": "006",
-          "fact": "A mismatch in polarization between your antenna and a satellite's antenna can significantly weaken the received signal.",
-          "detail": "As a satellite moves across the sky, its signal polarization relative to your antenna can change, causing the signal to fade or even disappear temporarily. If you're using a handheld Yagi antenna, rotating it can often bring a fading signal back. Circularly polarized antennas can help reduce these variations without requiring constant manual adjustment."
-        },
-        {
-          "id": "007",
-          "fact": "A linear transponder receives an entire range of frequencies (a passband) and retransmits it on another range of frequencies.",
-          "detail": "Unlike an FM satellite repeater, which typically supports only one conversation at a time, a linear transponder allows multiple simultaneous contacts using modes such as SSB and CW. Operators should find a clear frequency within the passband, compensate for Doppler shift, and use only as much transmit power as necessary. Excessive power can consume a disproportionate share of the satellite's limited power and weaken other stations' signals."
-        },
-        {
-          "id": "008",
-          "fact": "Satellite tracking systems can automatically point your antenna at a satellite as it moves across the sky.",
-          "detail": "Motorized antenna rotators can adjust both azimuth (compass direction) and elevation (angle above the horizon). When controlled by satellite tracking software, they keep your directional antenna aimed at the satellite throughout its pass, leaving your hands free to operate the radio. However, a handheld directional antenna, such as a lightweight Yagi, is often sufficient for working amateur radio satellites and is a much less expensive way to get started.",
-          "ref": {
-            "url": "https://www.youtube.com/watch?v=S9gen8hye_E",
-            "title": "timelapse video"
-          }
-        },
-        {
-          "id": "009",
-          "fact": "You don't need an amateur radio license to receive signals from amateur radio satellites or the International Space Station (ISS).",
-          "detail": "With a handheld radio or an inexpensive software-defined radio (SDR), a suitable antenna, and a satellite tracking app, anyone can listen to satellite communications. Some satellites also transmit telemetry that you can decode to learn about their onboard systems and operating conditions. Receiving satellite signals is a fun way to explore space communications before getting licensed or attempting your first satellite contact."
-        },
-        {
-          "id": "010",
-          "fact": "Amateur radio operators can use the Moon as a reflector to communicate with stations far beyond the horizon.",
-          "detail": "Earth-Moon-Earth (EME), or moonbounce, sends a signal from one station to the Moon and back to another station on Earth. Both stations need the Moon above their horizons at the same time. The enormous path loss makes the returning signal very weak, so operators carefully plan their equipment, antenna pointing, and operating times.",
-          "ref": {
-            "url": "https://hamradio.engineering/eme-moonbounce-bouncing-signals-off-the-moon/",
-            "title": "EME basics"
-          },
-          "image": "eme_overview.png"
-        },
-        {
-          "id": "011",
-          "fact": "Weak-signal digital modes have made Moon-bounce contacts possible with more modest stations.",
-          "detail": "Modes such as JT65 and Q65 can decode very weak signals reflected from the Moon. A directional antenna, a low-noise receiving system, accurate timing, and careful pointing can improve your chances. Some operators have made 2-meter EME contacts with a single Yagi and modest power, although results depend on equipment and the station at the other end.",
-          "ref": {
-            "url": "https://www.arrl.org/files/file/QST/This%20Month%20in%20QST/July2016/Schaefer.pdf",
-            "title": "moonbounce with a portable station"
-          },
-          "image": "eme_overview.png"
-        }
-      ],
-      "Practical Operating Knowledge": [
+      "Operating": [
         {
           "id": "001",
           "fact": "A repeater receives on one frequency and retransmits on another. The difference between these frequencies is called the repeater offset.",
@@ -1118,12 +870,6 @@
           "fact": "Operating awards can give you a goal to work toward as you make contacts.",
           "detail": "For example, ARRL's Worked All States (WAS) award recognizes confirmed contacts with stations in all 50 U.S. states. Other awards focus on countries, grid squares, parks, or particular bands and modes. Check the sponsor's rules and confirmation requirements before you begin.",
           "ref": {"url": "https://www.arrl.org/was/", "title": "Worked All States"}
-        },
-        {
-          "id": "017",
-          "fact": "Radio contests challenge operators to make qualifying contacts during a set period.",
-          "detail": "Each contest has its own rules and exchange, which might include a signal report, state, or serial number. To get started, listen to a few contacts to hear how the exchange works, then try calling a station. You can participate for a few contacts or spend more time and submit a log for scoring.",
-          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "contest basics"}
         },
         {
           "id": "018",
@@ -1336,106 +1082,356 @@
           "image": "pota_pileup.png"
         }
       ],
-      "Instruments and Measurements": [
+      "Propagation": [
         {
           "id": "001",
-          "fact": "SWR can be measured with an antenna anlyzer, NanoVNA, or directional wattmeter.",
-          "detail": "Devices such as antenna analyzers and NanoVNAs produce their own test signals to measure reflections and calculate SWR. A directional wattmeter is connected between your transmitter and the feed line and uses the transmitter’s signal to take its measurements. An analyzer is handy for checking SWR across a range of frequencies, while an inline meter lets you monitor it during operation.",
-          "image": "swr_3_ways.png"
+          "fact": "A solar flare can disturb the ionosphere and temporarily degrade HF radio communication.",
+          "detail": "The effect is strongest on the sunlit side and may last from minutes to hours. Many sites provide \"space weather\" information.",
+          "ref": {
+            "url": "https://www.solarham.com",
+            "title": "solarham"
+          }
+        },
+        {
+          "id": "002",
+          "fact": "At the boundary between day and night (the gray-line), changing ionospheric conditions can favor long-distance paths.",
+          "detail": "Reduced D-layer absorption around sunrise and sunset can briefly improve propagation, particularly on the lower HF bands. Conditions can be especially favorable when both stations are near the gray-line.",
+          "ref": {
+            "url": "https://dx.qsl.net/propagation/greyline.html",
+            "title": "where's the gray-line now?"
+          }
         },
         {
           "id": "003",
-          "fact": "A vector network analyzer measures how antennas, filters, cables, and other RF components reflect and pass signals across a range of frequencies, including both magnitude and phase.",
-          "detail": "VNAs are very powerful and versatile tools in the ham radio toolkit. Unlike spectrum analyzers, VNAs measure phase, not just amplitude. That is what allows them to determine complex impedance, distinguish inductive from capacitive reactance, and plot the results on a Smith chart.",
-          "ref": {"url": "https://www.youtube.com/watch?v=Sb3q8f0NBZc", "title": "W2AEW on VNAs"}
+          "fact": "Skywave propagation allows radio signals to travel far beyond the horizon by bending them back toward Earth through the ionosphere.",
+          "detail": "This is the primary means of long-distance communication on the HF bands. Signals can make multiple hops between the ionosphere and the Earth's surface, allowing even modest stations to communicate around the world. Skywave propagation conditions vary with frequency, time of day, season, and solar activity.",
+          "image": "wave_types.png"
         },
         {
           "id": "004",
-          "fact": "A VNA needs calibration at the point where you want your measurements to be accurate.",
-          "detail": "Before measuring an antenna or component, follow your instrument's calibration procedure using its specified standards, (commonly short, open, load and through). Calibrating at the end of the test cable helps account for that cable's effects. Repeat the calibration when the frequency range or measurement setup changes, as directed by the instrument's instructions. Calibration can seem tedious, but it is essential."
+          "fact": "Lower-frequency radio signals can follow the curvature of the Earth, while VHF and UHF signals generally travel along line-of-sight paths.",
+          "detail": "Groundwave propagation is most effective at LF and MF frequencies, particularly over electrically conductive surfaces such as seawater. At VHF and UHF frequencies, hills, buildings, and the curvature of the Earth can limit communication range. This is why placing antennas and repeaters at higher elevations can significantly extend their coverage.",
+          "image": "wave_types.png"
         },
         {
           "id": "005",
-          "fact": "A multimeter is often the first instrument to reach for when a radio or accessory won't power up.",
-          "detail": "A digital multimeter can measure supply voltage and, with power disconnected, check continuity and resistance. For example, check the voltage at the radio's power connector while the problem occurs, then inspect a disconnected fuse or cable for continuity. Select the correct function and range, and keep the probes in the appropriate sockets."
+          "fact": "Although VHF signals normally travel along line-of-sight paths, the ionosphere can sometimes enable VHF communication over hundreds or even thousands of miles.",
+          "detail": "A phenomenon known as Sporadic E occurs when patches of unusually dense ionization form in the E layer of the ionosphere, bending signals back toward Earth. This can produce remarkable openings on the 6-meter band and, less frequently, on 2 meters. These openings are unpredictable, may last from minutes to hours, and are most common during the summer months."
         },
         {
           "id": "006",
-          "fact": "A multimeter's current and voltage measurements require different connections.",
-          "detail": "Voltage is measured across (in parallel with) two points; current is normally measured with the meter inserted in series so the circuit current flows through it. Moving the probes and selecting the proper current range and fused input matter: placing a meter set up for current directly across a battery can create a short circuit. Check the meter's ratings before measuring."
+          "fact": "For a given skywave communication path, there is a range of frequencies that can be used effectively, bounded by the Lowest Usable Frequency (LUF) and Maximum Usable Frequency (MUF).",
+          "detail": "Below the LUF, signals are absorbed by the ionosphere to the point where reliable communication becomes difficult. Above the MUF, signals pass through the ionosphere rather than being bent back toward Earth. Both limits change with time of day, season, solar activity, and the location of the stations. Choosing a band somewhat below the MUF often provides good long-distance communication.",
+          "image": "muf_luf.png",
+          "ref": {
+            "url": "https://www.qsl.net/4x4xm/Propagation/MUF-Propagation-Map.htm",
+            "title": "muf map"
+          }
         },
         {
           "id": "007",
-          "fact": "A spectrum analyzer shows signal strength across a range of frequencies.",
-          "detail": "It can reveal a signal's frequency components, including harmonics and unwanted emissions, or help investigate sources of interference. Unlike an antenna analyzer or VNA, a spectrum analyzer generally observes signals already present rather than measuring a component's response to its own test signal.",
-          "image": "nanovna_vs_tinysa.png"
+          "fact": "Near Vertical Incidence Skywave (NVIS) propagation can help you communicate across a region when VHF repeaters are out of reach.",
+          "detail": "NVIS uses high-angle HF radiation that returns from the ionosphere relatively close to the transmitting station. A low horizontal antenna on 40 or 80 meters can be useful for regional nets. As a starting point, try 40 meters during the day and 80 meters at night, but be prepared to change bands as conditions vary.",
+          "ref": {
+            "url": "https://www.arrl.org/files/file/QST%20Binaries/Straw1205.pdf",
+            "title": "what's the deal about NVIS"
+          }
         },
         {
           "id": "008",
-          "fact": "A transmitter can deliver far more power than a spectrum analyzer or VNA input can safely handle.",
-          "detail": "Never connect a transmitter directly to a sensitive measurement input unless the instrument and setup are rated for that power. A suitable dummy load, attenuator, directional coupler, or combination may be needed. Check the ratings for every component and the analyzer input before transmitting. When using an attenuator, be sure to use not only the right level of attenuation, but also the required power handling capacity."
+          "fact": "A quiet 80-meter band during the day doesn't necessarily mean your antenna has stopped working.",
+          "detail": "Sunlight creates ionization in the lower ionosphere's D region, which absorbs HF signals and generally has a greater effect on lower frequencies. As darkness reduces this absorption, 80 meters often improves for longer-distance contacts. If the band seems unproductive during the day, try another band and check again after sunset.",
+          "ref": {
+            "url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/8312011.pdf"
+          }
         },
         {
           "id": "009",
-          "fact": "An oscilloscope shows how an electrical signal changes over time, making it a valuable tool for troubleshooting radio equipment.",
-          "detail": "Unlike a spectrum analyzer, which displays signal level versus frequency, an oscilloscope displays voltage versus time. Amateur radio operators can use one to check power supplies for ripple, examine microphone audio, check AM modulation, or inspect the rise and fall times of a CW transmission. When measuring transmitter output, use appropriate RF attenuation to avoid damaging the oscilloscope's input. Ensure proper impedance matching using the oscilloscope's 50Ω input setting or an external 50Ω feed-through terminator."
-        },        {
+          "fact": "Propagation beacons let you check whether signals are reaching you from different parts of the world.",
+          "detail": "The NCDXF/IARU International Beacon Project transmits a repeating sequence on 20, 17, 15, 12, and 10 meters. Listen on a beacon frequency and use the online schedule to identify the station you hear. Comparing reception on different bands can help you choose where to call, although hearing a beacon doesn't guarantee a two-way contact.",
+          "ref": {
+            "url": "https://www.ncdxf.org/beacon/"
+          }
+        },
+        {
           "id": "010",
-          "fact": "A Spectrum Analyzer can measure FM deviation which is a measure of how far your transmitter's frequency shifts as you speak.",
-          "detail": "Some spectrum analyzers have a modulation analyzer mode which will directly measure characteristics like FM deviation (see attached image). On a tinySA another approach can be used: the carrier-null method. It also requires a known test tone. Either way, this measurement can help diagnose audio that's too quiet or a signal that sounds distorted or interferes with adjacent channels. Be sure to use a properly rated load and attenuation to protect the instrument from transmitter power. A deviation meter can also measure deviation directly. ",
-          "ref": {"url": "https://www.tinysa.org/wiki/pmwiki.php?n=Main.FMDeviation", "title": "FM deviation with a tinySA"},
-          "image": "deviation.png"
+          "fact": "Weather conditions can sometimes carry VHF and UHF signals well beyond their usual range.",
+          "detail": "Temperature inversions can create tropospheric ducts that guide signals over unusually long paths. If you hear distant repeaters or stations that normally aren't audible, check the band for an opening. These paths can change quickly, so don't depend on them for routine coverage.",
+          "ref": {
+            "url": "https://www.youtube.com/watch?v=bB7Aji0KtxA",
+            "title": "video explanation"
+          }
         },
         {
           "id": "011",
-          "fact": "An RF signal generator can help you check how well a receiver hears weak signals.",
-          "detail": "A generator produces a signal at a known frequency and adjustable level. By connecting it to a receiver and reducing the signal level, you can compare the receiver's performance with its specifications or check for a change after a repair. A meaningful sensitivity measurement also requires the specified mode, modulation, bandwidth, and measurement method; simply hearing a tone isn't a calibrated sensitivity test. Never transmit into the generator.",
-          "ref": {"url": "https://www.repeater-builder.com/tech-info/receiver-sensitivity.html", "title": "measuring receiver sensitivity"}
+          "fact": "On HF, you may hear a distant station clearly while a closer station on the same band is difficult to hear.",
+          "detail": "A skywave signal can return to Earth well beyond the range of the direct or groundwave signal, leaving an area in between known as the skip zone. If a nearby station falls in that gap, try a lower HF band or an antenna that sends more energy upward for regional coverage. The usable path changes with ionospheric conditions.",
+          "image": "skip_zone.png"
         },
         {
           "id": "012",
-          "fact": "A VNA with a time-domain or distance-to-fault display can help locate a problem in a coaxial cable.",
-          "detail": "The instrument uses reflections from impedance changes to estimate their distance along the cable. This can help you find a damaged section or bad connection without replacing the entire run. Enter the cable's correct velocity factor and follow the instrument's calibration instructions; connectors and the far end of the cable also create reflections, so a peak doesn't automatically mean a fault.  Other devices, like some antenna analyzers, can also perform this function.",
-          "ref": {"url": "https://youtu.be/b-CG0c5_gzE", "title": "W2AEW: VNA's TDR function"}
+          "fact": "Meteor scatter can carry VHF signals beyond their usual line-of-sight range.",
+          "detail": "A meteor entering the atmosphere leaves a short-lived ionized trail that can scatter radio signals back toward Earth. Operators often use fast digital modes such as MSK144 to exchange contact information over a series of these brief openings. Meteor showers can improve the odds, but meteors occur throughout the year.",
+          "ref": {"url": "https://www.arrl.org/weak-signal-vhf-dx-meteor-scatter-eme-moonbounce", "title": "meteor scatter and weak-signal operation"},
+          "image": "meteor_scatter.png"
         },
         {
           "id": "013",
-          "fact": "A two-port VNA can measure how much signal a coaxial cable loses.",
-          "detail": "After calibrating for a transmission measurement, connect the cable between the VNA's two ports and measure its loss across the frequencies you plan to use. This can help you compare cables or investigate a run that seems unusually lossy. Cable loss generally increases with frequency, so a cable that works well on HF may lose much more signal on UHF. Other devices, like some antenna analyzers, can also measure cable loss.",
-          "ref": {"url": "https://youtu.be/OSw9Epu4nu0", "title": "W2AEW: measuring coax loss using a VNA"},
-          "image": "measure_cable_loss.png"
+          "fact": "The aurora can sometimes provide a path for VHF contacts beyond the horizon.",
+          "detail": "During geomagnetic activity, signals can scatter from the disturbed upper atmosphere associated with the aurora. In the Northern Hemisphere, operators often point a directional antenna north and listen for activity on bands such as 6 or 2 meters. Auroral signals can sound rough or distorted, so CW is often easier to understand than voice.",
+          "ref": {"url": "https://www.arrl.org/arrlletterissue?issue=1996-11-15", "title": "auroral propagation"},
+          "image": "auroral_scatter.png"
+        }
+      ],
+      "Radios": [
+        {
+          "id": "001",
+          "fact": "Your radio’s S-meter indicates received signal strength. Ideally, each S-unit represents 6 dB, or a 4x change in signal power.",
+          "detail": "S-meter calibration varies between radios, so readings are best used for relative comparisons. Signals above S9 are reported in dB over S9.",
+          "ref": {
+            "url": "https://www.onallbands.com/what-hams-need-to-know-about-s-meters/"
+          }
+        },
+        {
+          "id": "002",
+          "fact": "When the signal from a nearby station is exceptionally strong, it may cause distortion or phantom signals.",
+          "detail": "Try your radio's input attenuator to deal with that issue. Be sure to turn it off when you need to hear weaker stations.",
+          "image": "att_button.jpg"
+        },
+        {
+          "id": "003",
+          "fact": "Squelch keeps your FM radio quiet when no signal is being received.",
+          "detail": "FM squelch listens for the hiss that is strongest when no signal is present, and mutes the speaker when there is too much noise. Set it just high enough to silence the hiss; set it too high, and you may miss weak stations. The squelch control is often near the volume control.",
+          "image": "squelch_knob.jpg"
+        },
+        {
+          "id": "004",
+          "fact": "A receiver's selectivity is its ability to receive a desired signal while rejecting signals on nearby frequencies.",
+          "detail": "Better selectivity helps reduce interference from adjacent channels. Using a narrower receive filter can improve selectivity, but if the filter is too narrow, voices may sound less natural or become harder to understand."
+        },
+        {
+          "id": "005",
+          "fact": "Your radio's RF gain control adjusts how strongly the receiver responds to incoming signals.",
+          "detail": "If strong signals or noise are overwhelming the receiver, try turning RF gain down. It can make listening more comfortable, but too little gain can make weak stations harder to hear."
+        },
+        {
+          "id": "006",
+          "fact": "A receiver's sensitivity is its ability to detect and receive weak signals.",
+          "detail": "Better sensitivity helps you hear distant or low-power stations. While sensitivity determines how weak a signal you can receive, selectivity determines how well you can separate that signal from others on nearby frequencies."
+        },
+        {
+          "id": "007",
+          "fact": "An external RF power amplifier can increase the transmit power of a low-power transceiver.",
+          "detail": "The amplifier takes the relatively low-power signal from your transceiver and delivers a higher-power version to your antenna, potentially allowing you to reach more distant stations. It is important to match the transceiver's output power to the amplifier's input requirements to avoid distortion or damage. A power amplifier does not improve your ability to receive weak signals."
+        },
+        {
+          "id": "008",
+          "fact": "A waterfall display shows received signals by frequency, strength, and time.",
+          "detail": "A waterfall shows how signals change over time, using color or brightness to indicate signal strength. It helps you identify activity, estimate a signal's bandwidth, and find a clear frequency before transmitting.",
+          "image": "waterfall.png"
+        },
+        {
+          "id": "009",
+          "fact": "A software-defined radio (SDR) uses digital processing to perform functions that traditionally required dedicated radio circuits.",
+          "detail": "An SDR still needs hardware to receive radio signals and convert them into digital samples. Software or digital circuitry can then perform tasks such as filtering and demodulation. This flexibility makes it possible to support different modes and features without changing the receiver's hardware.",
+          "ref": {"url": "https://www.arrl.org/software-defined-radio", "title": "SDR on ARRL"}
+        },
+        {
+          "id": "010",
+          "fact": "I/Q signals seem like magic and are at the heart of most software-defined radios (SDRs).",
+          "detail": "The magic is that by independently varying the amplitudes of two signal components (I and Q) whose carriers are 90 degrees out of phase, an SDR can control both the amplitude and phase of a radio signal. This enables software to generate and demodulate virtually any modulation mode, including AM, FM, SSB, and PSK.",
+          "ref": {"url": "https://www.allaboutcircuits.com/textbook/radio-frequency-analysis-design/radio-frequency-demodulation/understanding-i-q-signals-and-quadrature-modulation/", "title": "understanding I/Q"},
+          "image": "iq_demo.gif"
+        },
+        {
+          "id": "011",
+          "fact": "An inexpensive receive-only SDR can be a useful way to explore radio without buying a transceiver.",
+          "detail": "A USB SDR connected to a computer and a suitable antenna can let you listen to signals and experiment with different modes. Coverage varies by model, so check that it receives the frequencies you want. Some devices, such as RTL-SDR receivers, cannot transmit.",
+          "ref": {"url": "https://www.rtl-sdr.com/about-rtl-sdr/", "title": "about RTL-SDR"}
+        },
+        {
+          "id": "012",
+          "fact": "An SDR can record a range of radio spectrum for later examination, not just the audio from one tuned signal.",
+          "detail": "Many SDR applications can save I/Q samples covering the receiver's selected bandwidth. You can replay the recording and tune or change modes within that captured range, which is useful for studying a brief band opening or investigating interference. Wide recordings can use disk space quickly."
+        },
+        {
+          "id": "013",
+          "fact": "Strong nearby transmissions can overload or damage an SDR receiver if you connect it to a transmitting station without protection.",
+          "detail": "A receive-only SDR's input is not designed to absorb a transceiver's output power. If you want to share an antenna between them, use a suitable transmit/receive switching and protection arrangement rated for your equipment, and follow the manufacturers' instructions before transmitting.",
+          "ref": {"url": "https://www.rtl-sdr.com/using-a-transmit-receive-switch-to-protect-an-sdr-from-a-transmit-radio/", "title": "protect your SDR"}
         },
         {
           "id": "014",
-          "fact": "A spectrum analyzer can reveal harmonics in a transmitter's output.",
-          "detail": "Harmonics appear at multiples of the transmit frequency; for example, a 14 MHz signal has a second harmonic at 28 MHz. Unwanted harmonic emissions are a type of spurious emission: unwanted signals that can interfere with other radio services or stations. Measuring their strength can help you investigate interference or check whether a filter is working. Feed the transmitter into a properly rated dummy load and provide the analyzer with a safely attenuated sample; check the instrument's limits and measurement procedure before transmitting.",
-          "ref": {"url": "https://www.tinysa.org/wiki/pmwiki.php?n=Main.Harmonics", "title": "measuring harmonics"},
-          "image": "measure_harmonics.png"
+          "fact": "There is no \"best\" radio - even within a category.",
+          "detail": "The best choice depends on how you plan to use it and which features matter most to you. Two portable HF radios, for example, may differ in size, battery life, power output, receiver performance, and ease of use. A radio that's ideal for POTA may not be the best fit for a home station. Radios also need to fit your budget. Many new hams start with an inexpensive handheld as they learn the hobby. When possible, talk to people you trust, try their radios, and see what works best for you."
         },
         {
           "id": "015",
-          "fact": "A 10× oscilloscope probe does not automatically increase the maximum safe measurement voltage by 10x.",
-          "detail": "A 10× probe reduces the signal reaching the scope input, but the voltage at its tip is also limited by the probe's own rating. For example, Rigol rates its RP2200 probe at 150 volts AC in 1× mode and 300 volts AC in 10× mode for category II measurements. Check the scope and probe specifications for the actual setup, including frequency and measurement-category limits.",
-          "image": "probe_max_v.png"
+          "fact": "RIT lets you tune your receiver without changing your transmit frequency.",
+          "detail": "Receiver incremental tuning (RIT), sometimes called a clarifier, is handy when a station answers your CQ slightly off frequency. You can tune in their signal more clearly while continuing to transmit where they're listening. It can also help when stations in a net are on slightly different frequencies. Turn RIT off or reset it when you're finished so the offset doesn't affect the next station you tune in.",
+          "ref": {"url": "https://www.barc.org/wp-content/uploads/2019/04/sparc_201904.pdf#page=2", "title": "using RIT and XIT"}
         },
         {
           "id": "016",
-          "fact": "The ground clip on a typical bench oscilloscope probe is connected to earth ground.",
-          "detail": "On most bench scopes, the ground connections of all channels are connected to one another and to earth ground. Connecting a clip to a point that isn't at ground potential can create a short circuit through the scope, potentially damaging equipment or causing injury. Before connecting it, check the circuit and attach the clip only to a suitable ground point. To measure between two points that aren't at earth ground, use a properly rated differential probe and follow its instructions. Never defeat the oscilloscope's protective earth connection to make a measurement.",
-          "ref": {"url": "https://www.youtube.com/watch?v=xaELqAo4kkQ&pp=ygUSc2NvcGUgZ3JvdW5kIHByb2Jl", "title": "How NOT To Blow Up Your Oscilloscope!"}
+          "fact": "A receiver's bandwidth control can help you hear a signal when nearby frequencies are busy.",
+          "detail": "Narrowing the receive filter can reduce unwanted signals or noise beside the one you're listening to. A narrow setting is often useful for CW, while voice generally needs a wider filter to sound natural. Experiment with the control: making the filter too narrow can also cut off part of the signal you want.",
+          "ref": {"url": "https://www.hamradioschool.com/articles/ssb-receive-filter-bandwidth.html", "title": "SSB receive filter bandwidth"}
         },
         {
           "id": "017",
-          "fact": "An arbitrary waveform generator (AWG) is built for flexible waveform shapes, while an RF signal generator is built for clean, precisely controlled radio signals.",
-          "detail": "An AWG can produce audio tones, pulses, and custom waveforms for testing circuits, and many can also generate signals at HF frequencies. An RF signal generator often offers accurately calibrated, very weak signals with good shielding, which makes it better suited to testing receiver sensitivity. Their capabilities can overlap, so compare frequency range, output levels, signal quality, and modulation options before choosing.",
-          "image": "awg_vs_siggen.png"
+          "fact": "A noise blanker can reduce some kinds of pulsed electrical interference.",
+          "detail": "A noise blanker detects short, strong pulses, such as some ignition noise, and briefly mutes or reduces the received signal while each pulse is present. If you hear this kind of noise, try the blanker and compare reception with it on and off. It may do little for other kinds of noise, and some settings can distort a desired signal, so leave it off when it doesn't help.",
+          "ref": {"url": "https://www.hamradioschool.com/articles/ignition-interference-in-mobile-stations.html"}
+        }
+      ],
+      "Rules": [
+        {
+          "id": "001",
+          "fact": "One of the main differences between Ham license classes (Technician, General, Amateur Extra) is the portions of the bands you can use.",
+          "detail": "There is a huge jump in allowed spectrum from Technician to General - most of the HF bands.",
+          "image": "Spectrum_by_class.png"
+        },
+        {
+          "id": "002",
+          "fact": "Your license class determines the U.S. amateur frequencies and modes you may use.",
+          "detail": "Band charts are convenient references, but current FCC rules are authoritative.",
+          "ref": {
+            "url": "https://www.arrl.org/files/file/Regulatory/Band%20Chart/Hambands4_Color_11x8_5.pdf",
+            "title": "ARRL Band Plan"
+          }
+        },
+        {
+          "id": "003",
+          "fact": "You don't need a ham radio license to talk on the air under the supervision of a licensed amateur radio operator.",
+          "detail": "This is known as third-party communication. Children, friends, and other unlicensed individuals can participate in conversations as long as a licensed control operator is present, continuously supervises their participation, and ensures that all FCC rules are followed.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.115",
+            "title": "the full rules"
+          }
+        },
+        {
+          "id": "004",
+          "fact": "An unlicensed guest using your station may not be able to talk to every foreign station you can contact.",
+          "detail": "International third-party communications normally require an arrangement between the United States and the other station's country. Check the applicable arrangement before inviting an unlicensed guest to speak with a foreign station. Emergency and disaster-relief communications have a separate provision, and the rule also specifies identification requirements for international third-party exchanges.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.115",
+            "title": "FCC third-party communication rules"
+          }
+        },
+        {
+          "id": "005",
+          "fact": "Amateur radio generally cannot be used to conduct your employer's business.",
+          "detail": "FCC rules generally prohibit communications in which the station licensee or control operator has a financial interest, including communications on behalf of an employer. There are specific exceptions, including certain emergency preparedness drills; check their conditions rather than assuming all work-related traffic is permitted.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
+        },
+        {
+          "id": "006",
+          "fact": "You can occasionally tell other hams that you have amateur radio equipment for sale or trade.",
+          "detail": "The FCC permits notices about apparatus normally used in an amateur station, provided the activity is not conducted on a regular basis. This exception does not turn amateur frequencies into a general marketplace for unrelated goods or routine commercial sales.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
+        },
+        {
+          "id": "007",
+          "fact": "Amateur radio is generally not a private channel for encrypted conversations.",
+          "detail": "FCC rules generally prohibit messages encoded to obscure their meaning. Digital modes and ordinary data encoding are not necessarily encryption, but don't assume a digital signal is private. The rules provide limited exceptions, such as certain control commands for space stations and radio-controlled craft.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
+        },
+        {
+          "id": "008",
+          "fact": "Playing music over an amateur voice transmission is generally prohibited, even as background audio.",
+          "detail": "Keep a nearby broadcast radio or music player from being picked up by your microphone. The FCC rules contain narrow exceptions, but casual music playing is not ordinary amateur voice communication.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
+        },
+        {
+          "id": "009",
+          "fact": "A ham station is not a general-purpose broadcast station.",
+          "detail": "Amateur stations generally may not broadcast or make one-way transmissions, but the rules specifically allow certain one-way transmissions, including brief station adjustments, calls to establish contact, Morse code practice, and information bulletins. Check the rules before planning a one-way transmission.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.111",
+            "title": "FCC authorized transmissions"
+          }
+        },
+        {
+          "id": "010",
+          "fact": "A brief on-air test still needs proper station identification.",
+          "detail": "The FCC permits brief transmissions to adjust a station, but it does not permit unidentified signals. When checking a radio or antenna on the air, transmit only as needed and identify according to the station identification rules. A suitable dummy load can be used for many transmitter tests without radiating a signal.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.119",
+            "title": "FCC station identification rules"
+          }
+        },
+        {
+          "id": "011",
+          "fact": "No amateur station has exclusive ownership of a frequency.",
+          "detail": "Even if a net or group regularly meets on a frequency, operators must cooperate in selecting channels and making effective use of the bands. Listen before transmitting, and if a frequency is occupied, find a clear alternative.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.101",
+            "title": "FCC general operating standards"
+          }
+        },
+        {
+          "id": "012",
+          "fact": "A repeater can be restricted to specific users, even though amateur frequencies are shared.",
+          "detail": "The FCC permits a repeater to limit which stations may use it. Before using an unfamiliar repeater, check its published access policy and operating practices; being able to hear it or access it with a tone does not necessarily mean it is open to everyone.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-C/section-97.205",
+            "title": "FCC repeater rules"
+          }
+        },
+        {
+          "id": "013",
+          "fact": "Stations handling emergency communications have priority on amateur frequencies.",
+          "detail": "If you hear actual emergency traffic, stop transmitting and keep the frequency clear unless you can assist. FCC rules require control operators to give priority to emergency communications; the rule also specifies an exception involving RACES training drills and tests.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.101",
+            "title": "FCC general operating standards"
+          }
+        },
+        {
+          "id": "014",
+          "fact": "FCC amateur radio rules do not specifically ban discussing religion or politics, but they do prohibit obscene or indecent language.",
+          "detail": "A respectful conversation about either subject is not prohibited simply because of its topic. Part 97 specifically prohibits obscene or indecent words or language; other federal law also addresses profane language over radio. Avoid profanity, and remember that advice to steer clear of controversial subjects is an operating convention, not a blanket FCC ban on those topics.",
+          "ref": {
+            "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.113",
+            "title": "FCC prohibited transmissions"
+          }
+        },
+        {
+          "id": "015",
+          "fact": "You can operate a ham radio station remotely, but you're still responsible for how it operates.",
+          "detail": "For example, you can use an internet connection to control your home station while you're away. You must be able to control the station and make sure it follows the rules, just as you would from your shack. Your own license privileges still apply.",
+          "ref": {"url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-B/section-97.109", "title": "regulatory details"}
+        },
+        {
+          "id": "016",
+          "fact": "A remote station needs a safeguard in case its control connection fails while it's transmitting.",
+          "detail": "FCC rules require a way to stop a remotely commanded station from transmitting within three minutes if its control connection fails. The station must also be protected against unauthorized transmissions. Check the reference for additional requirements for the station and the information posted at its location.",
+          "ref": {"url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-C/section-97.213", "title": "FCC telecommand requirements"}
+        },
+        {
+          "id": "017",
+          "fact": "Your U.S. amateur radio license doesn't automatically let you transmit in another country.",
+          "detail": "Some countries allow visiting hams to operate under a reciprocal arrangement, but you may still need to apply for permission or carry specific documents. Before you travel, check whether your license qualifies and what you need to do. Also check the local frequency, power, and identification rules, which may differ from those at home.",
+          "ref": {"url": "https://www.arrl.org/international-operating", "title": "operating internationally"}
         },
         {
           "id": "018",
-          "fact": "A spectrum analyzer's resolution bandwidth affects how well it can distinguish signals that are close together in frequency.",
-          "detail": "Resolution bandwidth (RBW) sets the width of the analyzer's measurement filter. A narrower RBW can reveal two nearby signals that would otherwise appear as one. It can also lower the displayed noise floor, making weak signals easier to see. The tradeoff is that a narrower RBW can slow the sweep. Different analyzers offer different ranges of RBW settings and sweep speeds.",
-          "ref": {"url": "https://www.keysight.com/used/us/en/knowledge/glossary/oscilloscopes/what-is-resolution-bandwidth#c58144", "title": "understanding RBW"},
-          "image": "rbw.png"
+          "fact": "U.S. amateur radio license exams are administered by volunteers working with organizations authorized by the FCC.",
+          "detail": "The FCC sets the rules and issues licenses. The National Conference of Volunteer Examiner Coordinators (NCVEC) brings coordinators together, and its Question Pool Committee develops and maintains the published exam question pools. Volunteer Examiner Coordinators (VECs) accredit volunteer examiners and coordinate testing. Teams of volunteer examiners administer exams and send the results to their VEC, which checks and forwards successful applications to the FCC.",
+          "ref": {"url": "https://www.arrl.org/files/file/VEs/VE%20Manual%20Web%20Final%202022.pdf#page=10", "title": "ARRL VE manual"},
+          "image": "license_org_struct.png"
         }
       ],
       "Safety": [
@@ -1507,7 +1503,123 @@
           "detail": "Whether you're operating at home during a power outage or setting up for Field Day, run the generator outdoors, at least 20 feet from the house and away from windows, doors, vents, and other openings, with its exhaust pointed away from buildings. Never run one inside a home, garage, basement, or shed. Follow the manufacturer's instructions and use working carbon monoxide alarms where people are staying."
         }
       ],
-      "Interference and Troubleshooting": [
+      "Satellite/Space": [
+        {
+          "id": "001",
+          "fact": "It is possible to speak directly with astronauts aboard the International Space Station (ISS) using amateur radio.",
+          "detail": "Many astronauts hold amateur radio licenses and occasionally make contacts with hams on Earth during their free time. A VHF radio, a suitable antenna, and knowledge of when the ISS will pass overhead can be enough to make contact. Opportunities are unpredictable, however, so patience and a little luck are needed."
+        },
+        {
+          "id": "002",
+          "fact": "The Doppler effect causes a satellite's received signal frequency to appear higher as it approaches your station and lower as it moves away.",
+          "detail": "The effect is more pronounced at higher frequencies, making frequency adjustments particularly important during UHF and microwave satellite communications. Some modern transceivers and satellite tracking applications will predict satellite passes, calculate Doppler shifts, and automatically adjust transmit and receive frequencies throughout a pass.",
+          "image": "space_doppler.png"
+        },
+        {
+          "id": "003",
+          "fact": "LEO is short for Low Earth Orbit. A LEO satellite is only above your horizon for a limited time during each pass.",
+          "detail": "A typical amateur radio LEO satellite pass provides about 5 to 15 minutes of operating time. Satellite tracking applications can predict when a satellite will rise above your horizon, where to point your antenna, and when it will disappear below the horizon. Having your radio and antenna ready before the pass begins helps you make the most of this short operating window."
+        },
+        {
+          "id": "004",
+          "fact": "A full-duplex radio is preferred for satellite operation, but it is not always required.",
+          "detail": "Full-duplex operation allows you to hear your own signal coming back through the satellite while transmitting, helping you confirm that you are reaching the satellite and not interfering with others. You can achieve this with a full-duplex transceiver or two separate radios, one for transmitting and one for receiving. It is also possible to work FM satellites with a single half-duplex radio, although you won't be able to monitor your own signal while transmitting."
+        },
+        {
+          "id": "005",
+          "fact": "Amateur radio satellites are shared resources with limited operating time, so brief, efficient contacts allow more stations to participate.",
+          "detail": "Listen before transmitting, keep exchanges concise, and leave pauses for other stations to make calls. On FM satellites, avoid monopolizing the single shared channel. On satellites with linear transponders, find a clear frequency within the passband and use only as much power as necessary to make a reliable contact."
+        },
+        {
+          "id": "006",
+          "fact": "A mismatch in polarization between your antenna and a satellite's antenna can significantly weaken the received signal.",
+          "detail": "As a satellite moves across the sky, its signal polarization relative to your antenna can change, causing the signal to fade or even disappear temporarily. If you're using a handheld Yagi antenna, rotating it can often bring a fading signal back. Circularly polarized antennas can help reduce these variations without requiring constant manual adjustment."
+        },
+        {
+          "id": "007",
+          "fact": "A linear transponder receives an entire range of frequencies (a passband) and retransmits it on another range of frequencies.",
+          "detail": "Unlike an FM satellite repeater, which typically supports only one conversation at a time, a linear transponder allows multiple simultaneous contacts using modes such as SSB and CW. Operators should find a clear frequency within the passband, compensate for Doppler shift, and use only as much transmit power as necessary. Excessive power can consume a disproportionate share of the satellite's limited power and weaken other stations' signals."
+        },
+        {
+          "id": "008",
+          "fact": "Satellite tracking systems can automatically point your antenna at a satellite as it moves across the sky.",
+          "detail": "Motorized antenna rotators can adjust both azimuth (compass direction) and elevation (angle above the horizon). When controlled by satellite tracking software, they keep your directional antenna aimed at the satellite throughout its pass, leaving your hands free to operate the radio. However, a handheld directional antenna, such as a lightweight Yagi, is often sufficient for working amateur radio satellites and is a much less expensive way to get started.",
+          "ref": {
+            "url": "https://www.youtube.com/watch?v=S9gen8hye_E",
+            "title": "timelapse video"
+          }
+        },
+        {
+          "id": "009",
+          "fact": "You don't need an amateur radio license to receive signals from amateur radio satellites or the International Space Station (ISS).",
+          "detail": "With a handheld radio or an inexpensive software-defined radio (SDR), a suitable antenna, and a satellite tracking app, anyone can listen to satellite communications. Some satellites also transmit telemetry that you can decode to learn about their onboard systems and operating conditions. Receiving satellite signals is a fun way to explore space communications before getting licensed or attempting your first satellite contact."
+        },
+        {
+          "id": "010",
+          "fact": "Amateur radio operators can use the Moon as a reflector to communicate with stations far beyond the horizon.",
+          "detail": "Earth-Moon-Earth (EME), or moonbounce, sends a signal from one station to the Moon and back to another station on Earth. Both stations need the Moon above their horizons at the same time. The enormous path loss makes the returning signal very weak, so operators carefully plan their equipment, antenna pointing, and operating times.",
+          "ref": {
+            "url": "https://hamradio.engineering/eme-moonbounce-bouncing-signals-off-the-moon/",
+            "title": "EME basics"
+          },
+          "image": "eme_overview.png"
+        },
+        {
+          "id": "011",
+          "fact": "Weak-signal digital modes have made Moon-bounce contacts possible with more modest stations.",
+          "detail": "Modes such as JT65 and Q65 can decode very weak signals reflected from the Moon. A directional antenna, a low-noise receiving system, accurate timing, and careful pointing can improve your chances. Some operators have made 2-meter EME contacts with a single Yagi and modest power, although results depend on equipment and the station at the other end.",
+          "ref": {
+            "url": "https://www.arrl.org/files/file/QST/This%20Month%20in%20QST/July2016/Schaefer.pdf",
+            "title": "moonbounce with a portable station"
+          },
+          "image": "eme_overview.png"
+        }
+      ],
+      "Statistics": [
+        {
+          "id": "001",
+          "fact": "A call sign's prefix can give you a clue about where a station is licensed.",
+          "detail": "The International Telecommunication Union allocates call sign series to national administrations. For example, a call beginning with JA is generally associated with Japan. A prefix is a useful starting point when logging a contact or chasing an award, but it doesn't always tell you the station's present location. Operators can travel or use a remote station, so check the location when it matters.",
+          "ref": {"url": "https://www.itu.int/en/ITU-R/terrestrial/Pages/by-categories-faq.aspx?categorizedby=15", "title": "ITU call sign information"}
+        },
+        {
+          "id": "002",
+          "fact": "The International Amateur Radio Union represents amateur radio interests around the world.",
+          "detail": "The IARU brings national amateur radio societies together and represents the amateur service in international telecommunications discussions. Its work includes advocating for access to radio spectrum, helping preserve opportunities for hams in different countries to communicate and experiment. The IARU is organized into three geographic regions, each with its own member societies and activities.",
+          "ref": {"url": "https://www.iaru.org/about-us/", "title": "about the IARU"}
+        },
+        {
+          "id": "003",
+          "fact": "Hundreds of thousands of people hold U.S. amateur radio licenses.",
+          "detail": "An October 2026 count of FCC records found about 729,000 individual license holders. That's a large community of potential contacts, although the number of licenses doesn't tell us how often their holders operate. The total changes as licenses are issued, renewed, and expire. In that count, California had the most license holders, at nearly 90,000. You can see information for all the states at the linked ARRL table.",
+          "ref": {"url": "https://www.arrl.org/fcc-license-counts/", "title": "U.S. amateur license statistics"}
+        },
+        {
+          "id": "004",
+          "fact": "Unsurprisingly, Technician is the most common U.S. amateur radio license class.",
+          "detail": "In an October 2026 snapshot, about 358,000 of the 729,000 individual licenses were Technician licenses, nearly half the total. General and Amateur Extra accounted for about 184,000 and 158,000 respectively. Some operators also hold the older Novice and Advanced licenses, which are no longer issued to new applicants. Existing Novice and Advanced license holders can continue to renew their licenses.",
+          "ref": {"url": "https://www.arrl.org/fcc-license-counts/", "title": "licenses held by class"}
+        },
+        {
+          "id": "005",
+          "fact": "Thousands of people earn their first U.S. amateur radio license each year.",
+          "detail": "According to FCC licensing data, annual first-time licenses ranged from about 23,800 to 33,000 between 2010 and 2025. About nine out of ten received Technician as their first license; others passed additional exams before their first license was granted. Some people pass all three exams in one session and receive Amateur Extra as their first license.",
+          "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "new licenses by year"}
+        },
+        {
+          "id": "006",
+          "fact": "Many new Technicians upgrade to General within their first year.",
+          "detail": "Of those who first received a Technician license in 2024, about 21% held a General or higher license within a year; 14% reached that level within 90 days. An upgrade opens additional operating privileges, including access to more HF frequencies, but there's no requirement to upgrade on a particular schedule - or at all. For comparison, about 16% of people first licensed as Technicians in 2010 had upgraded within a year.",
+          "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "license upgrades"}
+        },
+        {
+          "id": "007",
+          "fact": "Some new hams reach Amateur Extra within a year of earning their Technician license.",
+          "detail": "Among people first licensed as Technicians in 2024, about 5% held an Amateur Extra license within a year. Others take longer to upgrade or enjoy the hobby using their existing privileges. The right pace depends on your interests and what you want to do on the air. Some operators find that General gives them all the privileges they need.",
+          "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "license upgrades"}
+        }
+      ],
+      "Troubleshooting": [
         {
           "id": "001",
           "fact": "A rise in your receiver's noise level may be coming from equipment in your own home.",
@@ -1554,91 +1666,49 @@
           "ref": {"url": "https://www.arrl.org/chasing-dx", "title": "split operation"}
         }
 
-      ],
-      "Statistics": [
-        {
-          "id": "001",
-          "fact": "A call sign's prefix can give you a clue about where a station is licensed.",
-          "detail": "The International Telecommunication Union allocates call sign series to national administrations. For example, a call beginning with JA is generally associated with Japan. A prefix is a useful starting point when logging a contact or chasing an award, but it doesn't always tell you the station's present location. Operators can travel or use a remote station, so check the location when it matters.",
-          "ref": {"url": "https://www.itu.int/en/ITU-R/terrestrial/Pages/by-categories-faq.aspx?categorizedby=15", "title": "ITU call sign information"}
-        },
-        {
-          "id": "002",
-          "fact": "The International Amateur Radio Union represents amateur radio interests around the world.",
-          "detail": "The IARU brings national amateur radio societies together and represents the amateur service in international telecommunications discussions. Its work includes advocating for access to radio spectrum, helping preserve opportunities for hams in different countries to communicate and experiment. The IARU is organized into three geographic regions, each with its own member societies and activities.",
-          "ref": {"url": "https://www.iaru.org/about-us/", "title": "about the IARU"}
-        },
-        {
-          "id": "003",
-          "fact": "Hundreds of thousands of people hold U.S. amateur radio licenses.",
-          "detail": "An October 2026 count of FCC records found about 729,000 individual license holders. That's a large community of potential contacts, although the number of licenses doesn't tell us how often their holders operate. The total changes as licenses are issued, renewed, and expire. In that count, California had the most license holders, at nearly 90,000. You can see information for all the states at the linked ARRL table.",
-          "ref": {"url": "https://www.arrl.org/fcc-license-counts/", "title": "U.S. amateur license statistics"}
-        },
-        {
-          "id": "004",
-          "fact": "Unsurprisingly, Technician is the most common U.S. amateur radio license class.",
-          "detail": "In an October 2026 snapshot, about 358,000 of the 729,000 individual licenses were Technician licenses, nearly half the total. General and Amateur Extra accounted for about 184,000 and 158,000 respectively. Some operators also hold the older Novice and Advanced licenses, which are no longer issued to new applicants. Existing Novice and Advanced license holders can continue to renew their licenses.",
-          "ref": {"url": "https://www.arrl.org/fcc-license-counts/", "title": "licenses held by class"}
-        },
-        {
-          "id": "005",
-          "fact": "Thousands of people earn their first U.S. amateur radio license each year.",
-          "detail": "According to FCC licensing data, annual first-time licenses ranged from about 23,800 to 33,000 between 2010 and 2025. About nine out of ten received Technician as their first license; others passed additional exams before their first license was granted. Some people pass all three exams in one session and receive Amateur Extra as their first license.",
-          "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "new licenses by year"}
-        },
-        {
-          "id": "006",
-          "fact": "Many new Technicians upgrade to General within their first year.",
-          "detail": "Of those who first received a Technician license in 2024, about 21% held a General or higher license within a year; 14% reached that level within 90 days. An upgrade opens additional operating privileges, including access to more HF frequencies, but there's no requirement to upgrade on a particular schedule - or at all. For comparison, about 16% of people first licensed as Technicians in 2010 had upgraded within a year.",
-          "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "license upgrades"}
-        },
-        {
-          "id": "007",
-          "fact": "Some new hams reach Amateur Extra within a year of earning their Technician license.",
-          "detail": "Among people first licensed as Technicians in 2024, about 5% held an Amateur Extra license within a year. Others take longer to upgrade or enjoy the hobby using their existing privileges. The right pace depends on your interests and what you want to do on the air. Some operators find that General gives them all the privileges they need.",
-          "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "license upgrades"}
-        }
       ]
     }
   },
   "pending": {
     "category": {
-      "POTA": [
-      ],
-      "Radios": [
-      ],
       "Antennas": [
+      ],
+      "Contesting": [
+      ],
+      "Digital Modes": [
       ],
       "Electronics / RF": [
 
       ],
-      "Instruments and Measurements": [
-      ],
-      "Rules and Regulations": [
+      "Emergency Comms": [
+
       ],
       "Etiquette": [
 
       ],
-      "Practical Operating Knowledge": [
+      "History": [
       ],
-      "Statistics": [
+      "Instruments": [
       ],
-      "Digital Modes": [
+      "Operating": [
+      ],
+      "POTA": [
       ],
       "Propagation": [
 
       ],
-      "Emergency Communications": [
-
+      "Radios": [
       ],
-      "History": [
-      ],
-      "Satellite / Space Operations": [
+      "Rules": [
       ],
       "Safety": [
 
       ],
-      "Interference and Troubleshooting": [
+      "Satellite/Space": [
+      ],
+      "Statistics": [
+      ],
+      "Troubleshooting": [
 
       ]
     }
