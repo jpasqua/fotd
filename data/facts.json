@@ -756,6 +756,12 @@
           "detail": "Resolution bandwidth (RBW) sets the width of the analyzer's measurement filter. A narrower RBW can reveal two nearby signals that would otherwise appear as one. It can also lower the displayed noise floor, making weak signals easier to see. The tradeoff is that a narrower RBW can slow the sweep. Different analyzers offer different ranges of RBW settings and sweep speeds.",
           "ref": {"url": "https://www.keysight.com/used/us/en/knowledge/glossary/oscilloscopes/what-is-resolution-bandwidth#c58144", "title": "understanding RBW"},
           "image": "rbw.png"
+        },
+        {
+          "id": "019",
+          "fact": "Static electricity on an antenna feed line can damage a VNA or antenna analyzer.",
+          "detail": "An outdoor antenna and its feed line can accumulate a static charge, even when the weather seems clear. Before connecting the feed line, follow your instrument's instructions for draining the charge through a suitable bleed path between the center conductor and shield or ground. Don't rely on the instrument's input protection, and don't handle antenna cables during a thunderstorm.",
+          "ref": {"url": "https://vfcomms.com/blogs/upgrading-your-antenna-gear/i-fried-my-vna-so-let-s-talk-about-it", "title": "I fried my VNA"}
         }
       ],
       "Operating": [
