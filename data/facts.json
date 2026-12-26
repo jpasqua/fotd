@@ -761,7 +761,8 @@
           "id": "019",
           "fact": "Static electricity on an antenna feed line can damage a VNA or antenna analyzer.",
           "detail": "An outdoor antenna and its feed line can accumulate a static charge, even when the weather seems clear. Before connecting the feed line, follow your instrument's instructions for draining the charge through a suitable bleed path between the center conductor and shield or ground. Don't rely on the instrument's input protection, and don't handle antenna cables during a thunderstorm.",
-          "ref": {"url": "https://vfcomms.com/blogs/upgrading-your-antenna-gear/i-fried-my-vna-so-let-s-talk-about-it", "title": "I fried my VNA"}
+          "ref": {"url": "https://vfcomms.com/blogs/upgrading-your-antenna-gear/i-fried-my-vna-so-let-s-talk-about-it", "title": "I fried my VNA"},
+          "image": "two_types.jpg"
         }
       ],
       "Operating": [
