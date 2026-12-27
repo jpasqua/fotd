@@ -1624,6 +1624,54 @@
           "fact": "Some new hams reach Amateur Extra within a year of earning their Technician license.",
           "detail": "Among people first licensed as Technicians in 2024, about 5% held an Amateur Extra license within a year. Others take longer to upgrade or enjoy the hobby using their existing privileges. The right pace depends on your interests and what you want to do on the air. Some operators find that General gives them all the privileges they need.",
           "ref": {"url": "https://www.usahamquiz.com/license-statistics", "title": "license upgrades"}
+        },
+        {
+          "id": "008",
+          "fact": "The 2025 ARRL Field Day reported nearly 32,000 participants.",
+          "detail": "ARRL asks groups to count operators, loggers, setup crews, and visitors, taking part in Field Day. The reported figure may not capture everyone who participated, but gives a sense of scale. Submitted data also reported about 1.2 million contacts during the event.",
+          "ref": {"url": "https://www.arrl.org/news/arrl-field-day-2025-saw-growth-in-participants-and-entries", "title": "2025 Field Day results"}
+        },
+        {
+          "id": "009",
+          "fact": "A single weekend contest can generate well over a million contacts.",
+          "detail": "The 2024 ARRL 10-Meter Contest generated more than 2 million reported contacts. Operators submitted 6,661 logs for the December weekend event. Favorable band conditions helped make 10 meters a busy place to operate. The reported contact total isn't necessarily the number of distinct pairs of stations, since the rules allow stations to work each other on both voice and CW.",
+          "ref": {"url": "https://contests.arrl.org/ContestResults/2024/10M-2024-FinalQSTResults.pdf", "title": "2024 10-Meter Contest results"}
+        },
+        {
+          "id": "010",
+          "fact": "Logbook of The World passed one billion uploaded contact records in 2018.",
+          "detail": "At the same milestone, nearly 187 million contacts had been confirmed through matching records. An uploaded record isn't automatically a confirmation: Logbook of The World matches information submitted by both stations. Those confirmations can be used toward participating awards without exchanging paper QSL cards.",
+          "ref": {"url": "https://www.arrl.org/news/arrl-s-logbook-of-the-world-tops-1-billion-qso-records", "title": "one billion LoTW records"}
+        },
+        {
+          "id": "011",
+          "fact": "Amateur radio has helped students on all seven continents connect with astronauts.",
+          "detail": "By October 2024, NASA reported more than 1,700 Amateur Radio on the International Space Station (ARISS) educational events, engaging students and listeners in 63 countries. Students prepare questions and learn about radio and space before a scheduled contact. Local ham clubs often help schools get ready.",
+          "ref": {"url": "https://www.nasa.gov/image-article/hello-earth-space-calling/", "title": "NASA: Hello Earth? Space Calling"}
+        },
+        {
+          "id": "012",
+          "fact": "More than 100 satellites have carried amateur radio into space under an OSCAR designation.",
+          "detail": "AMSAT's list included 128 satellites as of December 2026, beginning with OSCAR I in 1961. OSCAR stands for Orbiting Satellite Carrying Amateur Radio. The number is a historical total, not the number of satellites still in service; check current satellite status before trying to make a contact.",
+          "ref": {"url": "https://www.amsat.org/orbiting-satellites-carrying-amateur-radio/", "title": "AMSAT OSCAR satellite list"}
+        },
+        {
+          "id": "013",
+          "fact": "DXing can take you on an on-air journey to hundreds of places around the world.",
+          "detail": "Hams who enjoy making long-distance contacts can pursue ARRL's DX Century Club (DXCC) award by collecting confirmed contacts with different places, called entities. In January 2026, the DXCC list contained 340 current entities, including countries, qualifying islands, and other separate territories. The list can change over time, and rare entities can be an exciting challenge to find on the air.",
+          "ref": {"url": "https://www.arrl.org/files/file/DXCC/DXCC_Current.pdf", "title": "ARRL DXCC list"}
+        },
+        {
+          "id": "014",
+          "fact": "The 2023 Bouvet Island DXpedition team raised $715,000 in donations/sponsorships and logged ~19,000 contacts.",
+          "detail": "The 3Y0J team operated from tents on the remote subantarctic island, giving hams a chance to contact a particularly sought-after location. Weak signals, rough weather, and the challenge of getting equipment ashore all made the operation difficult. The team was largely limited to two radios and wire dipoles, while a large rock formation obstructed the direct path toward the eastern United States. According to the reference, the closest humans to Bouvet are probably the astronauts on the International Space Station.",
+          "ref": {"url": "https://www.onallbands.com/3y0j-a-dxpedition-to-the-most-remote-uninhabited-island-on-earth/", "title": "Bouvet Island DXpedition"}
+        },
+        {
+          "id": "015",
+          "fact": "Jamboree on the Air has brought together more than 500,000 Scouts and Guides through amateur radio.",
+          "detail": "First held in 1957, Jamboree on the Air (JOTA) takes place on the third full weekend in October. Amateur radio operators help participants learn about radio and contact Scouts and Guides in other places. Wikipedia cites the participation figure, although it doesn't date the estimate. Scouts can take part even before they are licensed under the supervision of a licensed control operator.",
+          "ref": {"url": "https://en.wikipedia.org/wiki/Jamboree_on_the_Air", "title": "Jamboree on the Air"}
         }
       ],
       "Troubleshooting": [
