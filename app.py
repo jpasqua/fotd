@@ -9,6 +9,8 @@ import re
 import secrets
 from urllib.parse import parse_qs, urlsplit
 
+import stats_dashboard
+
 ROOT = Path(__file__).resolve().parent
 FACTS_PATH = ROOT / "data" / "facts.json"
 IMAGE_NAME = re.compile(r"^[\w.-]+\.(?:png|jpe?g|gif|webp)$", re.I)
@@ -116,7 +118,13 @@ def application(environ, start_response):
     headers = [("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff")]
     try:
         if path in ("", "/"):
-            body = (ROOT / "templates" / "index.html").read_bytes()
+            if query.get("view", [""])[0] == "stats":
+                directory = Path(os.environ.get("FOTD_STATS_DIR", str(ROOT / "stats")))
+                section = query.get("section", [None])[0]
+                catalog = facts() if section == "facts" else None
+                body = stats_dashboard.render(directory, catalog, query.get("period", ["all"])[0], section=section)
+            else:
+                body = (ROOT / "templates" / "index.html").read_bytes()
         elif path == "/image-view":
             body = (ROOT / "templates" / "image-view.html").read_bytes()
         elif path == "/api/categories":

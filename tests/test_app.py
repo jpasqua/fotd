@@ -76,6 +76,17 @@ class AppTests(unittest.TestCase):
                                          lambda status, headers: result.append((status, dict(headers)))))
         return result[0], body
 
+    def test_stats_dashboard_route(self):
+        status, body = self.request("/", "view=stats&period=30")
+        self.assertEqual(status[0], "200 OK")
+        self.assertIn(b"Fact usage statistics", body)
+        self.assertIn(b'aria-current="page">Last 30 days', body)
+        status, _ = self.request("/", "view=stats&period=invalid")
+        self.assertEqual(status[0], "400 Bad Request")
+        status, body = self.request("/")
+        self.assertEqual(status[0], "200 OK")
+        self.assertNotIn(b"Fact usage statistics", body)
+
     def test_catalog_has_expected_categories(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "facts.json"

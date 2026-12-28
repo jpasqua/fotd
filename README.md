@@ -60,6 +60,8 @@ For example:
 
 Set `FOTD_STATS_DIR` to choose a different writable directory. Keep statistics outside the web document root; the application process must be able to create and write to the directory. The default `stats/` directory is excluded from Git. Check the application error log if statistics cannot be written.
 
+An unlinked dashboard is available at `?view=stats` on the application URL (for example, `https://kr4ml.net/fotd/?view=stats`). It shows all recorded history by default, with an option for the last 30 UTC calendar days including today. It displays daily activity and category totals in open sections; expand By fact to load its table on demand. Fact text comes from the current catalog, so renamed or removed facts may not match historical records. The dashboard is **public**: anyone who knows its URL can view it. It does not expose the raw log files.
+
 To show totals by UTC date, category, and fact, or export individual events to CSV:
 
 ```sh
@@ -76,6 +78,22 @@ On Namecheap, run the report from the application directory using the app's Pyth
 ```
 
 For CSV output, add `--csv > facts.csv` to the command. The interpreter path and Python version depend on the application configuration; check **Setup Python App** in cPanel for the correct virtual environment path.
+
+## Future Work
+
+### Reduce historical statistics logs
+
+The following is a proposed design, not current behavior. Its goal is to bound the space used by historical event logs while preserving the counts used by the dashboard and text report. The existing JSONL files and reports remain unchanged until this work is implemented.
+
+**Summary format.** Keep a versioned `summary.json` in the configured statistics directory, outside the web document root. Store nonnegative integer counts keyed by UTC date, category, and fact ID; this preserves daily, category, and fact totals and allows the dashboard to calculate both all-history and last-30-UTC-calendar-day views. Preserve category and ID as strings, including leading zeros. Record the names of the monthly JSONL files incorporated into the summary so the same events cannot be counted twice. The fact text remains in the current catalog, not the summary; changed or removed catalog entries have the same historical-label limitations as today. A missing summary represents no reduced data; an unreadable, malformed, or unsupported summary must produce a clear error rather than silently omit counts.
+
+**Reduction.** Provide an explicit, repeatable maintenance command that summarizes only completed UTC-month files, leaving the current month's JSONL file available for appends. Acquire a shared statistics lock used by the writer, reducer, and report readers before inspecting or modifying the relevant files; define a consistent lock order and hold it through the operations that require a consistent snapshot. Never reduce a file that could still be receiving writes. Validate events with the same rules as the existing report; report invalid records and leave an affected source file intact rather than discard data silently.
+
+Build the next summary from the existing summary plus eligible files not already listed as incorporated. Write and flush a temporary file in the same directory, atomically replace the summary, and only then remove the incorporated source files. If interrupted after replacement but before deletion, later runs and reports must skip the listed files and may safely finish cleanup; if interrupted before replacement, the original files remain available. Do not reuse an incorporated monthly filename for new events. Report failures and counts of processed, skipped, and removed files; do not silently remove files on an error. Document a backup and recovery procedure before enabling reduction, since individual events cannot be reconstructed from aggregate counts.
+
+**Reporting.** Use one shared aggregation implementation for the dashboard and `scripts/report_stats.py`: read a consistent snapshot of the summary and all non-incorporated JSONL files, merge their date/category/fact counts, and apply the requested date range before calculating totals. A missing current-month file is valid. Preserve the dashboard's lazy By fact section and existing UTC date semantics. Ensure concurrent writes and reductions cannot create gaps or duplicate counts in a report. Test empty data, month and year boundaries, repeated reduction, invalid data, interruptions at each replacement/cleanup step, and a report concurrent with writing or reduction.
+
+**CSV compatibility.** Aggregated counts cannot reproduce the timestamps of individual historical events. Keep `--csv` honest: once reduced data exists, do not present an event-level export as complete. Provide a clearly labeled aggregated export by date, category, fact ID, and count, and either explicitly limit any retained event-level export to unreduced files or fail with an explanatory message. Document the chosen interface when implementing it.
 
 ## Facts and maintenance
 
