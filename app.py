@@ -11,6 +11,11 @@ from urllib.parse import parse_qs, urlsplit
 import stats_dashboard
 from scripts import stats_store
 
+try:
+    import dashboard_auth_v1 as dashboard_auth
+except Exception:
+    dashboard_auth = None
+
 ROOT = Path(__file__).resolve().parent
 FACTS_PATH = ROOT / "data" / "facts.json"
 IMAGE_NAME = re.compile(r"^[\w.-]+\.(?:png|jpe?g|gif|webp)$", re.I)
@@ -100,13 +105,29 @@ def choose_fact(category=None, previous=None, image_only=False, previous_categor
     return secrets.choice(alternatives or choices)
 
 
+def dashboard_authorization(environ):
+    unavailable = ("503 Service Unavailable", [("Cache-Control", "no-store")],
+                   b"Dashboard authentication is unavailable.\n")
+    try:
+        if dashboard_auth is None:
+            return unavailable
+        password_file = os.environ.get("DASHBOARD_PASSWORD_FILE")
+        if password_file is None:
+            password_file = str(Path.home() / ".dashboard_password")
+        elif not password_file or not Path(password_file).is_absolute():
+            return unavailable
+        return dashboard_auth.check(environ, password_file)
+    except Exception:
+        return unavailable
+
+
 def application(environ, start_response):
     path = environ.get("PATH_INFO", "/")
     if path == "" and environ.get("SCRIPT_NAME"):
         location = environ["SCRIPT_NAME"] + "/"
         if environ.get("QUERY_STRING"):
             location += "?" + environ["QUERY_STRING"]
-        start_response("302 Found", [("Location", location), ("Content-Length", "0")])
+        start_response("302 Found", [("Location", location), ("Cache-Control", "no-store"), ("Content-Length", "0")])
         return [b""]
     query = parse_qs(environ.get("QUERY_STRING", ""), keep_blank_values=True)
     status, content_type = "200 OK", "text/html; charset=utf-8"
@@ -114,6 +135,17 @@ def application(environ, start_response):
     try:
         if path in ("", "/"):
             if query.get("view", [""])[0] == "stats":
+                # Use the same parsed query decision as dashboard dispatch.
+                denial = dashboard_authorization(environ)
+                if denial is not None:
+                    denial_status, denial_headers, denial_body = denial
+                    protected_headers = [(key, value) for key, value in denial_headers
+                                         if key.lower() not in ("cache-control", "content-length", "content-type")]
+                    protected_headers += [("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff"),
+                                          ("Content-Type", "text/plain; charset=utf-8"),
+                                          ("Content-Length", str(len(denial_body)))]
+                    start_response(denial_status, protected_headers)
+                    return [denial_body]
                 directory = Path(os.environ.get("FOTD_STATS_DIR", str(ROOT / "stats")))
                 section = query.get("section", [None])[0]
                 catalog = facts() if section == "facts" else None

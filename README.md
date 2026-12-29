@@ -60,7 +60,7 @@ For example:
 
 Set `FOTD_STATS_DIR` to choose a different writable directory. Keep statistics outside the web document root; the application process must be able to create and write to the directory. The default `stats/` directory is excluded from Git. Check the application error log if statistics cannot be written.
 
-An unlinked dashboard is available at `?view=stats` on the application URL (for example, `https://kr4ml.net/fotd/?view=stats`). It shows all recorded history by default, with an option for the last 30 UTC calendar days including today. It displays daily activity and category totals in open sections; expand By fact to load its table on demand. Fact text comes from the current catalog, so renamed or removed facts may not match historical records. The dashboard is **public**: anyone who knows its URL can view it. It does not expose the raw log files.
+An unlinked dashboard is available at `?view=stats` on the application URL (for example, `https://kr4ml.net/fotd/?view=stats`). It shows all recorded history by default, with an option for the last 30 UTC calendar days including today. It displays daily activity and category totals in open sections; expand By fact to load its table on demand. Fact text comes from the current catalog, so renamed or removed facts may not match historical records. The dashboard requires a password for every view and on-demand section; it does not expose the raw log files. See Dashboard password setup below.
 
 To show totals by UTC date, category, and fact, or export individual events to CSV:
 
@@ -78,6 +78,55 @@ On Namecheap, run the report from the application directory using the app's Pyth
 ```
 
 For CSV output, add `--csv > facts.csv` to the command. The interpreter path and Python version depend on the application configuration; check **Setup Python App** in cPanel for the correct virtual environment path.
+
+## Dashboard password setup
+
+The unlinked statistics dashboard uses HTTP Basic authentication for all periods and on-demand sections. Enter any nonempty username and the shared password. Public widget pages, images, and APIs remain accessible without credentials. There is no public-dashboard mode: a missing or invalid hash or unavailable authentication component closes the dashboard while leaving the public app available. The bundled, standard-library-only `dashboard_auth_v1` component is version **0.1.0**; it is copied into this repository and runs without the results processor or any third-party dependency. For component updates and distribution, see the bundled [component policy](dashboard_auth_v1/README.md).
+
+**Use HTTPS for dashboard access.** Basic authentication sends credentials on each request. Configure a valid HTTPS certificate, redirect HTTP to HTTPS at the hosting layer, and prevent direct public access to the WSGI backend. Do not enter credentials on an HTTP URL. The app does not enforce HTTPS itself, because it may run behind a proxy.
+
+### Create, reuse, or rotate the password
+
+By default, the app reads `.dashboard_password` in the application process's home directory, the same default used by the ExamTools Results Processor. If that file already exists and both processes can read it, **reuse it as-is**: no creation command is needed. Confirm the application process's home and the file's readability without printing its contents. Never overwrite the existing file merely to connect this app.
+
+To create a new file only when one does not already exist, run the following from the application directory with its Python environment active. First check that the path is absent; if it exists, stop and reuse it or deliberately choose a separate path instead:
+
+```sh
+test ! -e "$HOME/.dashboard_password" && python -m dashboard_auth_v1 "$HOME/.dashboard_password"
+```
+
+Choose a long, unique password; the utility prompts twice without echoing it. It stores a salted hash, creates an owner-only file, and atomically replaces the destination. Keep the hash outside the repository and web document root, readable by the application process and inaccessible to untrusted users. The creation check is not a lock: avoid concurrent creation at the same path.
+
+To rotate intentionally, run `python -m dashboard_auth_v1 "$HOME/.dashboard_password"` again, or supply the absolute path of the configured file. **Rotating a shared file changes the password for every app that uses it.** The app reads the hash on each dashboard request, so rotation takes effect without an app restart; browsers may retain old credentials, so test in a fresh private session. Do not print or log passwords, hashes, or Authorization headers.
+
+To use a different file, set `DASHBOARD_PASSWORD_FILE` to its absolute path in the app process environment. An explicitly set empty, relative, missing, unreadable, or invalid file fails closed; it does not fall back to the default. Ensure the app process can read the selected file. A bad configuration returns HTTP 503 for the dashboard; missing or wrong credentials return 401.
+
+### Local HTTPS test
+
+For a local-only test, create a temporary directory and a separate test password file; do not point this test at the shared production hash. The following uses OpenSSL and Python's standard library, binds only to loopback, and uses a short-lived self-signed certificate:
+
+```sh
+FOTD_TEST_DIR=$(mktemp -d)
+export FOTD_TEST_DIR
+python3 -m dashboard_auth_v1 "$FOTD_TEST_DIR/password"
+openssl req -x509 -newkey rsa:2048 -nodes -keyout "$FOTD_TEST_DIR/key.pem" -out "$FOTD_TEST_DIR/cert.pem" -days 1 -subj '/CN=localhost'
+export DASHBOARD_PASSWORD_FILE="$FOTD_TEST_DIR/password"
+# Optional: export FOTD_STATS_DIR=/tmp/fotd-test-stats
+python3 -c 'import os, ssl; from wsgiref.simple_server import make_server; from app import application; s=make_server("127.0.0.1", 8002, application); c=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); c.load_cert_chain(os.environ["FOTD_TEST_DIR"] + "/cert.pem", os.environ["FOTD_TEST_DIR"] + "/key.pem"); s.socket=c.wrap_socket(s.socket, server_side=True); s.serve_forever()'
+```
+
+Open `https://127.0.0.1:8002/?view=stats` and accept the self-signed certificate warning only for this isolated local test. Verify that the public widget opens without credentials, an incorrect password is rejected, and the correct password opens both periods and the By fact section. Stop the server with Control-C and remove the temporary directory when finished. This development server is not a production HTTPS setup.
+
+### Existing Namecheap Setup Python App installation
+
+1. Back up the statistics directory and host-specific configuration, note the current deployed revision and branch, and preserve any server-side changes before updating. Verify that HTTPS is configured with a valid certificate and the HTTP URL redirects to HTTPS. Do not assume a code update waits for a Passenger restart before being picked up.
+2. From the app root, obtain the reviewed code using the existing Git update procedure in this README. Confirm that `dashboard_auth_v1/__init__.py`, `__main__.py`, and `README.md` are present. The copy is app-local; no external component path or third-party package is needed.
+3. Identify the application process's actual home directory. If its `.dashboard_password` is the existing shared results-processor file and the process can read it, leave the file untouched and reuse it. Otherwise create a separate hash outside the web root as described above. Do not overwrite a shared hash unless intentionally rotating all apps that use it.
+4. The default path requires no environment setting. For a different path, configure `DASHBOARD_PASSWORD_FILE` to the absolute path in **Setup Python App**, apply the setting, and restart the app. On the existing results-processor installation, a variable shown in cPanel did **not** reach the process or WSGI request; its home-directory default worked. Verify the effective path on the running FOTD app: in a controlled test use a separate readable test hash with a different password, confirm only its password works, then restore the intended configuration and restart. Do not print the environment if it may contain secrets. If cPanel does not pass the override, arrange for the host/process manager to set it or use the shared home-directory default.
+5. Verify the HTTPS certificate and HTTP redirect without entering credentials, and ensure the WSGI backend cannot be reached directly over public HTTP. In fresh private browser sessions, check the public widget and API without credentials, then confirm the dashboard prompts, rejects a wrong password, and accepts the intended password for all history, 30 days, and the expanded By fact section. If correct credentials fail, verify that the web server forwards the `Authorization` header to Passenger; do not log or disclose the header. Test missing configuration separately in an isolated environment, not by disturbing the shared production file.
+6. If intentionally testing rotation, remember that it affects every app sharing the hash. Without restarting, verify that the old password fails and the new one succeeds using fresh private sessions. Check cPanel and web-server logs for errors and verify credentials and Authorization headers are not recorded.
+
+The component does not implement rate limiting, and each protected request performs password verification. Verify Namecheap's throttling, backend isolation, header forwarding, logging, and performance for this installation; those controls have not been confirmed here. If suitable controls are unavailable, assess password-guessing and resource-exhaustion risks before exposing the dashboard.
 
 ## Reducing historical statistics
 
@@ -108,10 +157,9 @@ python3 scripts/report_stats.py /tmp/fotd-test-stats
 python3 scripts/reduce_stats.py /tmp/fotd-test-stats
 python3 scripts/report_stats.py /tmp/fotd-test-stats --aggregate-csv
 python3 scripts/report_stats.py /tmp/fotd-test-stats --csv
-FOTD_STATS_DIR=/tmp/fotd-test-stats PORT=8002 python3 app.py
 ```
 
-Open `http://127.0.0.1:8002/?view=stats` to inspect the dashboard; it should show six facts for all history and three for the last 30 days. Run reduction again to verify that no files are incorporated twice. To test archiving, stop the app, move an incorporated file listed in the test directory's `summary.json` to a separate archive, and confirm that the dashboard and aggregate report retain its counts while individual-event CSV reports the missing file. Restore the file to test complete event export. Choose a new directory name for a fresh dataset.
+Follow the local HTTPS instructions under Dashboard password setup, setting `FOTD_STATS_DIR=/tmp/fotd-test-stats` before starting the server. The dashboard should show six facts for all history and three for the last 30 days. Run reduction again to verify that no files are incorporated twice. To test archiving, stop the app, move an incorporated file listed in the test directory's `summary.json` to a separate archive, and confirm that the dashboard and aggregate report retain its counts while individual-event CSV reports the missing file. Restore the file to test complete event export. Choose a new directory name for a fresh dataset.
 
 ## Facts and maintenance
 
@@ -178,7 +226,7 @@ As with Ham Question of the Day, use cPanel's **Setup Python App** and Passenger
    ```
 
 5. Check `python --version` if verifying the selected environment.
-6. Save the startup settings and click **Restart** in Setup Python App. Once the domain certificate is installed, test the public HTTPS URL and use cPanel's **Namecheap SSL** tool to enable an HTTPS redirect. Verify the widget inside an iframe too: web server headers must permit framing, without conflicting `X-Frame-Options` or CSP `frame-ancestors` restrictions.
+6. Save the startup settings and click **Restart** in Setup Python App. Once the domain certificate is installed, test the public HTTPS URL and use cPanel's **Namecheap SSL** tool to enable an HTTPS redirect. Follow **Dashboard password setup** to configure and verify authentication and header forwarding. Verify the widget inside an iframe too: web server headers must permit framing, without conflicting `X-Frame-Options` or CSP `frame-ancestors` restrictions.
 7. For a 500 error, reproduce it and check **Metrics → Errors** in cPanel for Passenger/Python messages.
 
 ### Updating the app

@@ -77,12 +77,13 @@ class AppTests(unittest.TestCase):
         return result[0], body
 
     def test_stats_dashboard_route(self):
-        status, body = self.request("/", "view=stats&period=30")
-        self.assertEqual(status[0], "200 OK")
-        self.assertIn(b"Fact usage statistics", body)
-        self.assertIn(b'aria-current="page">Last 30 days', body)
-        status, _ = self.request("/", "view=stats&period=invalid")
-        self.assertEqual(status[0], "400 Bad Request")
+        with patch.object(app.dashboard_auth, "check", return_value=None):
+            status, body = self.request("/", "view=stats&period=30")
+            self.assertEqual(status[0], "200 OK")
+            self.assertIn(b"Fact usage statistics", body)
+            self.assertIn(b'aria-current="page">Last 30 days', body)
+            status, _ = self.request("/", "view=stats&period=invalid")
+            self.assertEqual(status[0], "400 Bad Request")
         status, body = self.request("/")
         self.assertEqual(status[0], "200 OK")
         self.assertNotIn(b"Fact usage statistics", body)
