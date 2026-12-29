@@ -2,7 +2,7 @@
 from collections import Counter
 import datetime as dt
 from html import escape
-from scripts.report_stats import events
+from scripts.stats_store import snapshot
 
 
 def render(directory, catalog=None, period='all', now=None, section=None):
@@ -11,13 +11,13 @@ def render(directory, catalog=None, period='all', now=None, section=None):
     today = (now or dt.datetime.now(dt.timezone.utc)).date()
     first = today - dt.timedelta(days=29)
     days, categories, facts = Counter(), Counter(), Counter()
-    for timestamp, category, fact_id in events(directory):
-        day = dt.datetime.fromisoformat(timestamp).date()
+    for (date, category, fact_id), count in snapshot(directory).items():
+        day = dt.date.fromisoformat(date)
         if period == '30' and not first <= day <= today:
             continue
-        days[day.isoformat()] += 1
-        categories[category] += 1
-        facts[(category, fact_id)] += 1
+        days[day.isoformat()] += count
+        categories[category] += count
+        facts[(category, fact_id)] += count
     if section not in (None, 'facts'):
         raise ValueError('Invalid statistics section.')
     if section == 'facts':

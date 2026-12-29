@@ -79,21 +79,39 @@ On Namecheap, run the report from the application directory using the app's Pyth
 
 For CSV output, add `--csv > facts.csv` to the command. The interpreter path and Python version depend on the application configuration; check **Setup Python App** in cPanel for the correct virtual environment path.
 
-## Future Work
+## Reducing historical statistics
 
-### Reduce historical statistics logs
+Reduction is an optional, explicit maintenance operation. Stop the app and any reporting or reduction processes before running it. A monthly file is eligible only when its entire UTC month is older than the last 30 UTC calendar days, including today. All individual log files retain their original names and contents. For example, on January 31, December is eligible, but January stays unreduced even though January 1 is outside the protected window.
 
-The following is a proposed design, not current behavior. Its goal is to bound the space used by historical event logs while preserving the counts used by the dashboard and text report. The existing JSONL files and reports remain unchanged until this work is implemented.
+The fixed-name `summary.json` stores daily counts by category and fact ID, plus the exact filenames already incorporated. The dashboard and text and aggregate CSV reports combine the summary with unincorporated logs; a newly discovered older monthly file is incorporated on the next run. Do not edit incorporated logs or reuse their names: changes are not detected. A shared `.stats.lock` coordinates writers, readers, and reduction, but stopping the app and other processes remains required for reduction.
 
-**Summary format.** Keep a versioned `summary.json` in the configured statistics directory, outside the web document root. Store nonnegative integer counts keyed by UTC date, category, and fact ID; this preserves daily, category, and fact totals and allows the dashboard to calculate both all-history and last-30-UTC-calendar-day views. Preserve category and ID as strings, including leading zeros. Record the names of the monthly JSONL files incorporated into the summary so the same events cannot be counted twice. The fact text remains in the current catalog, not the summary; changed or removed catalog entries have the same historical-label limitations as today. A missing summary represents no reduced data; an unreadable, malformed, or unsupported summary must produce a clear error rather than silently omit counts.
+Back up the complete statistics directory before reduction or manual archiving. Substitute `FOTD_STATS_DIR` for `stats` when applicable:
 
-**Reduction.** Provide an explicit, repeatable maintenance command that summarizes only completed UTC-month files, leaving the current month's JSONL file available for appends. Acquire a shared statistics lock used by the writer, reducer, and report readers before inspecting or modifying the relevant files; define a consistent lock order and hold it through the operations that require a consistent snapshot. Never reduce a file that could still be receiving writes. Validate events with the same rules as the existing report; report invalid records and leave an affected source file intact rather than discard data silently.
+```sh
+python3 scripts/reduce_stats.py stats
+python3 scripts/report_stats.py stats --aggregate-csv > fact-totals.csv
+```
 
-Build the next summary from the existing summary plus eligible files not already listed as incorporated. Write and flush a temporary file in the same directory, atomically replace the summary, and only then remove the incorporated source files. If interrupted after replacement but before deletion, later runs and reports must skip the listed files and may safely finish cleanup; if interrupted before replacement, the original files remain available. Do not reuse an incorporated monthly filename for new events. Report failures and counts of processed, skipped, and removed files; do not silently remove files on an error. Document a backup and recovery procedure before enabling reduction, since individual events cannot be reconstructed from aggregate counts.
+Reduction validates all eligible logs before updating the summary; an invalid record or a timestamp outside its filename's UTC month stops the operation without changing the summary. The command flushes a temporary summary and atomically replaces `summary.json`. If interrupted, rerun it: the old or new summary's file list prevents double-counting. An unreadable or unsupported summary stops reports and reduction with an error. Aggregate CSV contains UTC date, category, fact ID, and count.
 
-**Reporting.** Use one shared aggregation implementation for the dashboard and `scripts/report_stats.py`: read a consistent snapshot of the summary and all non-incorporated JSONL files, merge their date/category/fact counts, and apply the requested date range before calculating totals. A missing current-month file is valid. Preserve the dashboard's lazy By fact section and existing UTC date semantics. Ensure concurrent writes and reductions cannot create gaps or duplicate counts in a report. Test empty data, month and year boundaries, repeated reduction, invalid data, interruptions at each replacement/cleanup step, and a report concurrent with writing or reduction.
+You may manually move incorporated monthly logs to an archive outside the statistics directory to save space; check the `files` list in `summary.json` first. Keep the archive and summary backed up together. The dashboard and aggregate reports continue to include archived months. Individual-event CSV (`--csv`) requires every incorporated monthly log to be present and fails with the missing filenames if any have been archived; restore those logs to export the full history. Moving an unincorporated log removes its events from reports, so do not archive it before reduction.
 
-**CSV compatibility.** Aggregated counts cannot reproduce the timestamps of individual historical events. Keep `--csv` honest: once reduced data exists, do not present an event-level export as complete. Provide a clearly labeled aggregated export by date, category, fact ID, and count, and either explicitly limit any retained event-level export to unreduced files or fail with an explanatory message. Document the chosen interface when implementing it.
+For recovery, stop the app and maintenance processes, preserve the damaged directory, and restore a consistent backup of the summary and logs. A backup predating later events cannot recover them by itself. Restart the app and check reports before reducing again. CSV redirection replaces an existing output file, even if the command fails.
+
+### Synthetic test data
+
+The generator creates a new, separate directory containing six synthetic events using fact IDs from the current catalog. Three events fall within the last 30 UTC calendar days and three fall earlier; the dates include old eligible months and both sides of the 30-day boundary. It refuses to overwrite an existing directory.
+
+```sh
+python3 scripts/create_test_stats.py /tmp/fotd-test-stats
+python3 scripts/report_stats.py /tmp/fotd-test-stats
+python3 scripts/reduce_stats.py /tmp/fotd-test-stats
+python3 scripts/report_stats.py /tmp/fotd-test-stats --aggregate-csv
+python3 scripts/report_stats.py /tmp/fotd-test-stats --csv
+FOTD_STATS_DIR=/tmp/fotd-test-stats PORT=8002 python3 app.py
+```
+
+Open `http://127.0.0.1:8002/?view=stats` to inspect the dashboard; it should show six facts for all history and three for the last 30 days. Run reduction again to verify that no files are incorporated twice. To test archiving, stop the app, move an incorporated file listed in the test directory's `summary.json` to a separate archive, and confirm that the dashboard and aggregate report retain its counts while individual-event CSV reports the missing file. Restore the file to test complete event export. Choose a new directory name for a fresh dataset.
 
 ## Facts and maintenance
 

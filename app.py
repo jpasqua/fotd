@@ -1,6 +1,5 @@
 """Embeddable Ham Fact of the Day widget, implemented as a WSGI app."""
 import datetime as dt
-import fcntl
 import json
 import mimetypes
 import os
@@ -10,6 +9,7 @@ import secrets
 from urllib.parse import parse_qs, urlsplit
 
 import stats_dashboard
+from scripts import stats_store
 
 ROOT = Path(__file__).resolve().parent
 FACTS_PATH = ROOT / "data" / "facts.json"
@@ -22,12 +22,7 @@ def record_fact(fact):
     event = {"v": 1, "at": now.isoformat(timespec="seconds"),
              "c": fact["category"], "id": fact["id"]}
     directory = Path(os.environ.get("FOTD_STATS_DIR", str(ROOT / "stats")))
-    directory.mkdir(parents=True, exist_ok=True)
-    with (directory / f"facts-{now:%Y-%m}.jsonl").open("a", encoding="utf-8") as log:
-        fcntl.flock(log, fcntl.LOCK_EX)
-        log.write(json.dumps(event, separators=(",", ":"), ensure_ascii=False) + "\n")
-        log.flush()
-        fcntl.flock(log, fcntl.LOCK_UN)
+    stats_store.append(directory, event)
 
 
 def image_for(item):
@@ -146,7 +141,7 @@ def application(environ, start_response):
             body = json.dumps(fact).encode()
             try:
                 record_fact(fact)
-            except OSError as exc:
+            except (OSError, ValueError) as exc:
                 errors = environ.get("wsgi.errors")
                 if errors is not None:
                     print(f"Unable to record fact statistics: {exc}", file=errors)
