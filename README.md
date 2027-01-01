@@ -81,13 +81,13 @@ For CSV output, add `--csv > facts.csv` to the command. The interpreter path and
 
 ## Dashboard password setup
 
-The unlinked statistics dashboard uses HTTP Basic authentication for all periods and on-demand sections. Enter any nonempty username and the shared password. Public widget pages, images, and APIs remain accessible without credentials. There is no public-dashboard mode: a missing or invalid hash or unavailable authentication component closes the dashboard while leaving the public app available. The bundled, standard-library-only `dashboard_auth_v1` component is version **0.1.0**; it is copied into this repository and runs without the results processor or any third-party dependency. For component updates and distribution, see the bundled [component policy](dashboard_auth_v1/README.md).
+The unlinked statistics dashboard uses HTTP Basic authentication for all periods and on-demand sections. Enter any nonempty username and the shared password. Public widget pages, images, and APIs remain accessible without credentials. There is no public-dashboard mode: a missing or invalid hash or unavailable authentication component closes the dashboard while leaving the public app available. The bundled, standard-library-only `dashboard_auth_v1` component is version **0.1.0**; it is copied into this repository and runs without any third-party dependency. For component updates and distribution, see the bundled [component policy](dashboard_auth_v1/README.md).
 
 **Use HTTPS for dashboard access.** Basic authentication sends credentials on each request. Configure a valid HTTPS certificate, redirect HTTP to HTTPS at the hosting layer, and prevent direct public access to the WSGI backend. Do not enter credentials on an HTTP URL. The app does not enforce HTTPS itself, because it may run behind a proxy.
 
 ### Create, reuse, or rotate the password
 
-By default, the app reads `.dashboard_password` in the application process's home directory, the same default used by the ExamTools Results Processor. If that file already exists and both processes can read it, **reuse it as-is**: no creation command is needed. Confirm the application process's home and the file's readability without printing its contents. Never overwrite the existing file merely to connect this app.
+By default, the app reads `.dashboard_password` in the application process's home directory, the same default used by other related apps. If that file already exists and is readable, **reuse it as-is**: no creation command is needed. Confirm the application process's home and the file's readability without printing its contents. There is no need to overwrite the existing file in order to use this app.
 
 To create a new file only when one does not already exist, run the following from the application directory with its Python environment active. First check that the path is absent; if it exists, stop and reuse it or deliberately choose a separate path instead:
 
