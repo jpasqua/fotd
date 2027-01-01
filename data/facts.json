@@ -79,6 +79,37 @@
           "detail": "Its short, flexible design is convenient to carry, but it can be much less effective than a larger antenna, especially on the 2-meter band. It may work fine for a nearby repeater or simplex contact, but weak signals can be difficult to hear or reach. Moving to a clearer location or using a suitable external antenna can improve both transmit and receive performance.",
           "ref": {"url": "https://newhams.info/2025/04/24/factory-ht-antenna-rubber-ducky/", "title": "handheld rubber duck antennas"},
           "image": "rubber_ducky.png"
+        },
+        {
+          "id": "014",
+          "fact": "The best antenna for hearing a weak station isn't always the one you use to transmit.",
+          "detail": "A separate receive antenna may pick up less noise, making a weak station easier to hear, even if its signal is weaker than it is on your transmitting antenna. What matters is the strength of the desired signal compared with the noise, called the signal-to-noise ratio. This can be especially helpful on the lower HF bands, where atmospheric and local electrical noise are often significant.",
+          "ref": {"url": "https://www.arrl.org/shop/files/pdfs/Rec%20Ant%20Chap%201.pdf", "title": "receiving antennas"}
+        },
+        {
+          "id": "015",
+          "fact": "A small loop antenna can help you hear signals in a noisy location.",
+          "detail": "A small receiving loop picks up less signal from some directions than others. These weak directions are called nulls. Try turning the loop while listening to the noise; at some angles, the noise may become much quieter. That can make a weak station easier to hear. If the station is in the same direction as the noise, though, turning the loop may weaken both.",
+          "ref": {"url": "https://www.electronics-notes.com/articles/antennas-propagation/loop-antennas/small-loop-antennas.php"}
+        },
+        {
+          "id": "016",
+          "fact": "Some compact receive-only antennas use an amplifier to make their signals more useful to a receiver.",
+          "detail": "An active antenna combines an antenna element with an amplifier, often mounted close to the element. It can be a convenient way to receive a wide range of frequencies in a small space. The amplifier boosts noise as well as the desired signal, so it doesn't necessarily improve the signal-to-noise ratio. Check the manufacturer's instructions before transmitting nearby; many active antennas are designed for receiving only.",
+          "ref": {"url": "https://en.wikipedia.org/wiki/Active_antenna"}
+        },
+        {
+          "id": "017",
+          "fact": "An omnidirectional antenna doesn't radiate equally in every direction.",
+          "detail": "It covers all compass directions about equally. A simple vertical antenna, such as a half-wave dipole, has an idealized pattern shaped like a doughnut: strongest out to the sides and very weak directly above and below. This applies to receiving as well as transmitting. Nearby objects and the way the antenna is mounted can distort the pattern. An isotropic antenna, which would radiate equally in every direction, is a theoretical reference, not a real antenna.",
+          "ref": {"url": "https://en.wikipedia.org/wiki/Omnidirectional_antenna"},
+          "image": "omni.png"
+        },
+        {
+          "id": "018",
+          "fact": "Nearby metal objects can change how an antenna behaves.",
+          "detail": "Gutters, metal roofs, vehicle bodies, and other conductors can affect an antenna's impedance and radiation pattern. If an antenna behaves differently after installation than it did during testing, its surroundings may be part of the reason. Check and adjust it in its intended operating location. Nearby metal can also be useful; for example, a vehicle’s metal roof can serve as a ground plane for a properly mounted mobile vertical antenna.",
+          "ref": {"url": "https://noji.com/hamradio/uvarc/shack/UVARC-Shack-2204.pdf#page=11", "title": "nearby conductors and antennas"}
         }
       ],
       "Contesting": [
