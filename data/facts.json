@@ -1018,7 +1018,15 @@
           "detail": "At marathons, bicycle rides, festivals, and other events, hams may staff checkpoints, relay reports to event organizers, or help get assistance to a participant. These events give operators a chance to serve their communities and practice working together under real conditions. If you'd like to help, ask a local radio club or public service group about upcoming events and volunteer training.",
           "ref": {"url": "https://www.arrl.org/files/file/On%20the%20Air%20Email/AR%20Event.pdf", "title": "your first public service event"},
           "image": "marathon_volunteer.png"
+        },
+        {
+          "id": "033",
+          "fact": "Amateur radio bands are slices of a much larger radio-frequency spectrum.",
+          "detail": "The radio spectrum is divided into broad frequency ranges with names like HF (high frequency), VHF (very high frequency), and UHF (ultra high frequency). Hams have access to specific bands within these ranges: for example, 20 meters is in HF, 2 meters is in VHF, and 70 centimeters is in UHF. Other parts of the spectrum are used for broadcasting, aviation, satellite communication, and many other purposes. Some bands are shared with other services, and operating privileges depend on your location and license.",
+          "ref": {"url": "https://birdrf.com/radio-frequency-bands-guide", "title": "radio frequency bands"},
+          "image": "bands_within_bands.png"
         }
+
       ],
       "POTA": [
         {
@@ -1515,7 +1523,7 @@
         {
           "id": "003",
           "fact": "Grounding in a ham station can serve three different purposes: electrical safety, lightning protection, and RF operation.",
-          "detail": "A safety ground helps protect against electric shock if equipment develops a fault. Lightning protection must handle much greater electrical surges, while an RF ground or counterpoise provides a return path for certain antennas, such as a quarter-wave vertical. A ground that's effective for one purpose isn't necessarily adequate for another. Your station's needs depend on its equipment and antennas; consult a qualified professional about electrical safety and lightning protection.",
+          "detail": "A safety ground helps protect against electric shock if equipment develops a fault. Lightning protection must handle much greater electrical surges, while an RF ground or counterpoise provides a return path for certain antennas, such as a quarter-wave vertical. These are distinct types of ground. Your station's needs depend on its equipment and antennas; consult a qualified professional about electrical safety and lightning protection.",
           "ref": {"url": "https://www.arrl.org/grounding", "title": "station grounding"}
         },
         {
