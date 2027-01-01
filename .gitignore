@@ -24,3 +24,6 @@ tmp/
 
 # Local usage statistics
 stats/
+
+# Editable source assets
+/data/sources/
