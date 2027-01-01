@@ -104,7 +104,8 @@
           "id": "004",
           "fact": "A contest exchange is the information two stations trade to complete a contact.",
           "detail": "It might include a signal report, state, grid square, or a serial number that goes up with each contact. What you send may differ from what you receive. Listen to a few contacts before calling so you know what to expect.",
-          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "ARRL contest basics"}
+          "ref": {"url": "https://www.arrl.org/contest-basics", "title": "ARRL contest basics"},
+          "image": "exchange.png"
         },
         {
           "id": "005",
@@ -383,6 +384,19 @@
           "fact": "A quartz crystal's electrical behavior near resonance can be modeled using a resistor, an inductor, and two capacitors.",
           "detail": "In this model, the resistor, inductor, and one capacitor are connected in series, with the second capacitor in parallel across them. The series branch represents the crystal's mechanical vibration and losses, while the parallel capacitor represents capacitance associated with its electrodes and package. The model helps explain the crystal's closely spaced series and parallel resonances and its sharp frequency selectivity, which make it an excellent choice for oscillators and filters.",
           "ref": {"url": "https://www.youtube.com/watch?v=Nu_qwvDuMGg", "title": "crystal waveform explained"}
+        },
+        {
+          "id": "022",
+          "fact": "The 50-ohm rating of coax describes how it carries a traveling RF signal, not its DC resistance.",
+          "detail": "Most ham radios are designed for a 50-ohm load, and many coaxial feed lines have a 50-ohm characteristic impedance. For a wave traveling along a 50-ohm line, the ratio of voltage to current is 50 ohms. An ohmmeter won't measure that rating: with the far end disconnected, it will normally show an open circuit between the center conductor and shield. Matching the antenna system to the line helps limit reflections.",
+          "ref": {"url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/9706057.pdf#page=2", "title": "let's talk transmission lines"}
+        },
+        {
+          "id": "023",
+          "fact": "A coaxial cable can be modeled as a long series of tiny inductors and capacitors.",
+          "detail": "The cable's conductors have inductance along their length, and the insulation between them forms capacitance. A lumped-element model represents these distributed properties as small series inductors and capacitors between the conductors. Together they determine the line's characteristic impedance: for a low-loss line, it's approximately the square root of inductance per unit length divided by capacitance per unit length. The conductor dimensions and insulating material determine these distributed properties, and therefore the cable's characteristic impedance.",
+          "ref": {"url": "https://www.arrl.org/files/file/Technology/tis/info/pdf/8411019.pdf#page=1", "title": "coaxial cable construction and use"},
+          "image": "lumped_model.png"
         }
       ],
       "Emergency Comms": [
@@ -1188,6 +1202,19 @@
           "detail": "During geomagnetic activity, signals can scatter from the disturbed upper atmosphere associated with the aurora. In the Northern Hemisphere, operators often point a directional antenna north and listen for activity on bands such as 6 or 2 meters. Auroral signals can sound rough or distorted, so CW is often easier to understand than voice.",
           "ref": {"url": "https://www.arrl.org/arrlletterissue?issue=1996-11-15", "title": "auroral propagation"},
           "image": "auroral_scatter.png"
+        },
+        {
+          "id": "014",
+          "fact": "When an HF signal “bounces” off the ionosphere, it is refracted (bent) back toward Earth, rather than reflecting like light from a mirror.",
+          "detail": "The signal's frequency, its launch angle, and the current ionospheric conditions all affect whether the bending is sufficient to return it to Earth. The signal may then reflect from the ground or water back into the ionosphere, allowing it to make another hop and travel farther.",
+          "ref": {"url": "https://www.arrl.org/files/file/Technology/pdf/119962.pdf#page=3", "title": "radio waves and the ionosphere"}
+        },
+        {
+          "id": "015",
+          "fact": "An HF signal can travel a long distance without touching the ground between ionospheric hops.",
+          "detail": "In chordal-hop propagation, a signal can be bent by the ionosphere more than once before it returns to Earth. It avoids ground reflections between those bends, which can preserve more of its energy. It also makes fewer trips through the lower ionosphere, where some of its energy might otherwise be absorbed, especially during the day. With less loss along the way, a distant signal may be stronger than expected. Other propagation paths can also produce strong signals, so strength alone doesn’t prove a signal took a chordal path.",
+          "ref": {"url": "https://ly4a.com/2026/11/05/chordal-hop-propagation-hf-f-layer-ducting-ground-reflection-loss-guide/", "title": "chordal-hop propagation"},
+          "image": "chordal_hop.png"
         }
       ],
       "Radios": [
@@ -1508,6 +1535,30 @@
           "id": "011",
           "fact": "A generator used to power a ham radio station can produce deadly carbon monoxide, a gas you can't see or smell.",
           "detail": "Whether you're operating at home during a power outage or setting up for Field Day, run the generator outdoors, at least 20 feet from the house and away from windows, doors, vents, and other openings, with its exhaust pointed away from buildings. Never run one inside a home, garage, basement, or shed. Follow the manufacturer's instructions and use working carbon monoxide alarms where people are staying."
+        },
+        {
+          "id": "012",
+          "fact": "Your equipment may be exposing your neighbors to RF power.",
+          "detail": "An RF exposure evaluation should consider places beyond your own property. A neighbor's yard, window, or balcony may be close to your antenna even when the antenna is safely out of reach in your own yard. In the United States, the general-public, or 'uncontrolled,' exposure limits normally apply to neighbors. These limits are more restrictive than the controlled limits. Consider where people could reasonably be when evaluating your station.",
+          "ref": {"url": "https://www.arrl.org/rf-exposure-calculator", "title": "calculate exposure"}
+        },
+        {
+          "id": "013",
+          "fact": "RF exposure can add up when several transmitters share a site.",
+          "detail": "At a shared tower or a busy Field Day site, a person may be exposed to signals from several stations at once. Each signal might be within its own exposure limit, but their combined contribution could exceed the applicable limits. An evaluation should consider significant sources, including other radio services; operators may need to coordinate measurements or calculations and corrective actions.",
+          "ref": {"url": "https://www.arrl.org/files/file/Technology/RFsafetyCommittee/RF%20Exposure%20and%20You.pdf#page=105", "title": "multiple-transmitter sites"}
+        },
+        {
+          "id": "014",
+          "fact": "A high-gain antenna can create significant RF exposure even when transmitter power is modest.",
+          "detail": "A beam or dish concentrates radio energy in some directions more than others. When evaluating your station, consider the antenna's gain, where it may be pointed, and how close people could get, as well as the transmitter power. Pay particular attention to the main beam, but consider other directions too.",
+          "ref": {"url": "https://www.arrl.org/rf-exposure-calculator", "title": "RF exposure calculator"}
+        },
+        {
+          "id": "015",
+          "fact": "The Zero Falls Alliance places the risk of fatal injury inherent in amateur radio tower climbing  at least 4 times the risk faced by professional telecommunication tower climbers.",
+          "detail": "‘100% fall protection’ means being protected from falls the entire time you're exposed to a fall hazard. A climber using a suitable two-lanyard system connects the next lanyard before disconnecting the previous one. Proper equipment, anchor points, a rescue plan, and training are essential; if the work is beyond your training or equipment, enlist a qualified climber.",
+          "ref": {"url": "https://www.onallbands.com/amateur-radio-tower-safety-part-5-climbing-with-positioning-gear/", "title": "amateur radio tower safety"}
         }
       ],
       "Satellite/Space": [
@@ -1733,7 +1784,6 @@
       "Digital Modes": [
       ],
       "Electronics / RF": [
-
       ],
       "Emergency Comms": [
 
@@ -1750,14 +1800,12 @@
       "POTA": [
       ],
       "Propagation": [
-
       ],
       "Radios": [
       ],
       "Rules": [
       ],
       "Safety": [
-
       ],
       "Satellite/Space": [
       ],
